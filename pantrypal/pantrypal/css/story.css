@@ -1,0 +1,198 @@
+/* The opening, the scrolling shelf and the PantryPal app
+   1 Opening   2 Kit links   3 The shelf   4 The app   5 Phones   6 Without motion */
+
+/* 1 Opening ------------------------------------------------------------------- */
+
+.hero-shelf {
+  position: relative;
+  /* Leaves room under the picture for the headline and buttons on most screens */
+  height: clamp(max(300px, 32.4vw), 100vh - var(--bar) - var(--header) - 206px, 66vw);
+  height: clamp(max(300px, 32.4vw), 100svh - var(--bar) - var(--header) - 206px, 66vw);
+  background: var(--pine);
+  overflow: hidden;
+}
+.hero-shelf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* The sign and the liners switch on once, as the page opens */
+.hero-lit img { animation: switch-on 1.5s 0.5s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+@keyframes switch-on { from { opacity: 0; } }
+
+.hero-offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(24px, 2.4vw, 34px); }
+.hero-offer h1 span { display: block; }
+.hero-buy { display: grid; gap: 18px; }
+
+@media (max-width: 760px) {
+  .hero-shelf { height: 76.2vw; }
+  .hero-offer { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 26px 30px; }
+  .hero-buy .btn { flex: 1 1 0; padding-inline: 0.8rem; white-space: nowrap; }
+}
+
+/* 2 Kit links ----------------------------------------------------------------- */
+
+.range { border-block: 1px solid var(--line); }
+.range ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.range li + li { border-left: 1px solid var(--line); }
+.range a { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; height: 100%; padding: 14px clamp(12px, 1.6vw, 24px); text-decoration: none; }
+.range li:first-child a { padding-left: 0; }
+.range li:last-child a { padding-right: 0; }
+.range img { width: 64px; height: 72px; border-radius: 3px; background: var(--studio); object-fit: cover; }
+.range b { display: block; font: 600 1.02rem/1.35 var(--display); }
+.range small { color: var(--muted); font-size: 0.9rem; }
+.range i { font: 500 1.02rem/1.35 var(--display); font-variant-numeric: tabular-nums; }
+.range a:hover b { text-decoration: underline 1px; text-underline-offset: 0.2em; }
+
+@media (max-width: 1100px) {
+  .range ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .range li:nth-child(odd) { border-left: 0; }
+  .range li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .range li:nth-child(odd) a { padding-left: 0; }
+  .range li:nth-child(even) a { padding-right: 0; }
+}
+@media (max-width: 560px) {
+  .range a { grid-template-columns: 52px 1fr; gap: 2px 12px; }
+  .range img { grid-row: span 2; width: 52px; height: 62px; }
+  .range span { align-self: end; line-height: 1.3; }
+  .range i { align-self: start; }
+}
+@media (max-width: 339px) {
+  .range ul { grid-template-columns: minmax(0, 1fr); }
+  .range a { grid-template-columns: 52px minmax(0, 1fr) auto; padding: 10px 0; }
+  .range li + li { border-top: 1px solid var(--line); border-left: 0; }
+  .range span, .range i { align-self: center; }
+}
+
+/* 3 The shelf ------------------------------------------------------------------ */
+
+/* The section is tall and the picture stays put, so scrolling plays it */
+.story { --wall: #a9afa1; position: relative; height: 660vh; background: var(--wall); }
+.story-stage { position: sticky; top: var(--header); height: calc(100vh - var(--header)); height: calc(100svh - var(--header)); overflow: hidden; }
+.story-view { position: absolute; inset: 0; }
+.story-still, .story-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+/* On very wide windows the picture melts into the wall on both sides */
+.story-canvas.is-wide { -webkit-mask: linear-gradient(90deg, transparent var(--edge), #000 calc(var(--edge) + 160px) calc(100% - var(--edge) - 160px), transparent calc(100% - var(--edge))); mask: linear-gradient(90deg, transparent var(--edge), #000 calc(var(--edge) + 160px) calc(100% - var(--edge) - 160px), transparent calc(100% - var(--edge))); }
+.has-picture .story-still { visibility: hidden; }
+.story-end { position: absolute; top: calc(100% - 100vh - 24vh); }
+
+.story-copy { position: absolute; z-index: 2; top: clamp(28px, 7vh, 76px); left: max(var(--side), (100vw - 1320px) / 2); width: min(35rem, 46vw); }
+.step { position: absolute; inset: 0 0 auto; display: grid; gap: 8px; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+.step.is-on { opacity: 1; visibility: visible; transition: opacity 0.35s 0.12s, visibility 0s; }
+.step h2, .step h3 { font-size: clamp(1.7rem, 2.75vw, 2.5rem); line-height: 1.16; letter-spacing: -0.02em; }
+.step p { max-width: 30rem; font-size: clamp(1.0625rem, 1.25vw, 1.175rem); }
+
+.story-hits button { position: absolute; padding: 0; border: 0; border-radius: 10px; background: none; color: transparent; font-size: 0; }
+.story-hits button:hover { box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); }
+.story-hits button:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 2px; border-radius: 10px; }
+
+.story-do { position: absolute; z-index: 2; left: max(var(--side), (100vw - 1320px) / 2); bottom: clamp(18px, 4vh, 40px); display: flex; gap: 12px; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+.is-live .story-do { opacity: 1; visibility: visible; transition: opacity 0.3s, visibility 0s; }
+.story-do .btn-line { background: rgb(255 255 255 / 0.9); }
+.story-do .btn-line:hover { background: var(--charcoal); }
+
+/* How far along the story is */
+.story-bar { position: absolute; z-index: 3; inset: auto 0 0; height: 3px; background: rgb(35 39 44 / 0.14); }
+.story-bar i { display: block; height: 100%; background: var(--charcoal); transform: scaleX(0); transform-origin: left; }
+
+/* 4 The app -------------------------------------------------------------------- */
+
+/* The phone stands to the right of the shelf, and comes up as the first jar is read. css/app.css has its looks.
+   --up changes while scrolling. Keeping it to the phone itself saves working out everything inside again. */
+@property --up { syntax: "<number>"; inherits: false; initial-value: 1; }
+.story .phone {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: max(1.75vw, min((100vw - 1320px) / 2, 13vw));
+  bottom: 0;
+  width: auto;
+  height: min(700px, 100% - 44px, 58vw);
+  margin-block: auto;
+  --cast: 0 26px 52px -6px rgb(28 40 32 / 0.42);
+  opacity: max(0.001, var(--up, 1) * 2.5); /* never quite 0, so browsers get it ready before it's needed */
+  will-change: transform, opacity;
+  transform: translateY(calc((1 - var(--up, 1)) * 60px));
+}
+/* Until people can use it, scrolling over the phone scrolls the page */
+.story:not(.is-live) .page { overflow: hidden; }
+
+/* 5 Phones ---------------------------------------------------------------------- */
+
+/* Words on top, the shelf in the middle, the app below. js/story.js checks for the same size. */
+@media (max-aspect-ratio: 6/5) {
+  .story-copy { top: 0; left: 0; width: 100%; height: 150px; }
+  .step { inset: 20px var(--side) auto; gap: 5px; }
+  .step h2, .step h3 { font-size: 1.4rem; }
+  .step p { font-size: 1rem; line-height: 1.45; }
+  .story-do { top: 110px; right: var(--side); bottom: auto; left: var(--side); gap: 10px; }
+  .story-do .btn { flex: 1; min-height: 42px; padding: 0.3rem 0.25rem; font-size: clamp(0.84rem, 3.9vw, 0.94rem); white-space: nowrap; }
+  .story-bar { inset: 0 0 auto; }
+
+  .story .phone {
+    top: auto;
+    right: max(0px, (100vw - 500px) / 2);
+    left: max(0px, (100vw - 500px) / 2);
+    height: clamp(246px, 33svh, 290px);
+    opacity: 1;
+    transform: translateY(calc((1 - var(--up, 1)) * 105%));
+  }
+}
+@media (max-width: 379px) {
+  .step-more { display: none; }
+  .story-do { top: 103px; }
+}
+@media (max-width: 339px) {
+  .story-do .btn { min-width: 0; line-height: 1.2; text-wrap: balance; white-space: normal; }
+}
+/* A phone held sideways */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .story-copy { top: 16px; }
+  .step h2, .step h3 { font-size: 1.35rem; }
+  .step p { font-size: 0.98rem; line-height: 1.45; }
+  .step-more { display: none; }
+  .story-do { bottom: 14px; }
+  .story-do .btn { min-height: 42px; padding: 0.3rem 0.9rem; font-size: 0.92rem; }
+  .story .phone { width: min(262px, 35.5vw); height: calc(100% - 20px); border-radius: 20px; }
+  .story .banner { font-size: 12px; }
+  .story .banner b { font-size: 12.5px; }
+  .story .banner img { width: 28px; height: 28px; }
+}
+@media (max-height: 350px) and (min-aspect-ratio: 1/1) {
+  .story-copy { top: 9px; }
+  .step { gap: 3px; }
+  .story-do { bottom: 6px; }
+  .story-do .btn { min-height: 40px; }
+  .story .page-head h3 { font-size: 16px; }
+  .story .page-do .do { padding: 5px 8px; font-size: 12px; }
+  .story .page-do .more, .story .banner img { display: none; }
+  .story .feature { grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr); }
+  .story .feature div { padding: 4px 9px; }
+}
+
+/* 6 Without motion: every step is on the page at once, then the shelf to try ---------- */
+
+.story.is-still { height: auto; padding-block: var(--section); }
+.is-still .story-stage { position: relative; top: 0; display: grid; grid-template: "words" "shelf" "do" "app" / minmax(0, 1fr); height: auto; overflow: visible; }
+.story.is-still .story-copy { position: static; grid-area: words; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 40px); width: min(1320px, 100% - 2 * var(--side)); height: auto; margin: 0 auto 28px; padding: 0; }
+.story.is-still .step { position: static; align-content: start; opacity: 1; visibility: visible; }
+.is-still .step:first-child, .is-still .step:last-child { grid-column: 1 / -1; }
+.is-still .step:last-child { margin-top: 20px; }
+.is-still .step h2 { font-size: clamp(1.7rem, 2.75vw, 2.5rem); }
+.is-still .step h3 { font-size: 1.2rem; }
+.is-still .step img { margin-bottom: 8px; }
+.is-still .step p { font-size: 1.0625rem; }
+.is-still .story-view { position: relative; grid-area: shelf; width: 100%; aspect-ratio: 16 / 9; max-height: 80vh; }
+.is-still .story-do { position: static; grid-area: do; justify-content: center; width: min(1320px, 100% - 2 * var(--side)); margin: 20px auto 0; opacity: 1; visibility: visible; }
+.story.is-still .phone { grid-area: shelf; opacity: 1; transform: none; }
+.is-still .story-bar { display: none; }
+.is-still .story-end { top: auto; bottom: 90vh; }
+.step .story-end { position: relative; top: -24px; bottom: auto; display: block; }
+@media (max-width: 1000px) { .story.is-still .story-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .story.is-still .story-copy { grid-template-columns: minmax(0, 1fr); } }
+@media (max-aspect-ratio: 6/5) {
+  .is-still .story-view { aspect-ratio: 5 / 4; max-height: none; }
+  .story.is-still .phone { position: relative; right: auto; left: auto; grid-area: app; justify-self: center; width: min(480px, 100% - 2 * var(--side)); height: 330px; margin-block: 20px 0; border-radius: 20px; }
+}
+
+/* Without JavaScript there's no app, so what needs it goes too */
+.story .phone:empty,
+.story-do:has(+ .phone:empty),
+.story-copy:has(~ .phone:empty) .step:last-child { display: none; }
+

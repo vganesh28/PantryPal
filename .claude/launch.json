@@ -4,7 +4,7 @@
     {
       "name": "pantrypal",
       "runtimeExecutable": "node",
-      "runtimeArgs": [".claude/preview.js", "pantrypal", "8140"],
+      "runtimeArgs": [".claude/preview.js", "pantrypal/pantrypal", "8140"],
       "port": 8140
     }
   ]

@@ -1,0 +1,154 @@
+/* Everything else on the page
+   1 Inside a liner   2 The light   3 Savings   4 Film   5 Reviews
+   6 About            7 Questions   8 Contact */
+
+/* 1 Inside a liner ------------------------------------------------------------------ */
+
+.inside { background: #d3d5d2; overflow: hidden; }
+.inside-head { position: relative; z-index: 1; padding-top: var(--section); }
+.inside-head h2 { margin-bottom: 10px; }
+.inside-head .lead { color: var(--charcoal); }
+.inside-view { position: relative; width: min(1500px, 100%); margin: clamp(-56px, -3vw, 0px) auto 0; }
+/* The photo fades into the section on every side */
+.inside-view img {
+  width: 100%;
+  -webkit-mask: linear-gradient(transparent, #000 9% 90%, transparent), linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+  mask: linear-gradient(transparent, #000 9% 90%, transparent), linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.inside-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.inside-lines path { fill: none; stroke: var(--charcoal); vector-effect: non-scaling-stroke; }
+.inside-lines .is-light { stroke: var(--white); }
+.inside-lines circle { fill: var(--charcoal); stroke: var(--white); stroke-width: 1.5; }
+.inside-parts h3 { font-size: 1.1rem; }
+.inside-parts p { color: #454c49; font-size: 0.98rem; line-height: 1.5; }
+@media (min-width: 1181px) {
+  /* The labels keep to the same side margins as the heading */
+  .inside-parts li { --edge: max(var(--side), (100% - 1320px) / 2); position: absolute; top: calc(var(--ly) * 1%); transform: translateY(-0.75em); }
+  .inside-parts .is-left { left: var(--edge); width: calc(18.4% - var(--edge)); }
+  .inside-parts .is-right { left: 81.5%; width: calc(18.5% - var(--edge)); }
+}
+@media (max-width: 1180px) {
+  .inside-lines { display: none; }
+  .inside-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 24px; width: calc(100% - 2 * var(--side)); margin: 0 auto; padding-bottom: 44px; }
+}
+@media (max-width: 640px) {
+  .inside-view img { aspect-ratio: 1.1; object-fit: cover; }
+  .inside-parts { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+}
+
+/* 2 The light --------------------------------------------------------------------------- */
+
+.lights { padding-block: var(--section); }
+.lights h2 { margin-bottom: clamp(20px, 2.4vw, 34px); }
+.lights-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); }
+.lights img { width: 100%; border-radius: 3px; }
+.lights figcaption { padding-top: 16px; }
+.lights figcaption p { max-width: 30em; margin-top: 4px; color: var(--muted); }
+@media (max-width: 640px) { .lights-in { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+/* 3 Savings ------------------------------------------------------------------------------- */
+
+.savings { padding-block: var(--section); background: var(--mist); }
+.savings-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(40px, 7vw, 110px); align-items: center; }
+.savings .lead { margin: 10px 0 28px; }
+.savings .field + .field { margin-top: 18px; }
+.savings .field label { display: flex; justify-content: space-between; }
+.savings .field output { font-family: var(--display); font-variant-numeric: tabular-nums; }
+.savings-say dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; align-items: end; }
+.savings-say dt { color: var(--muted); }
+.savings-say dd b { font: 600 clamp(1.8rem, 3vw, 2.6rem)/1.25 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.savings-bar { height: 12px; margin: 14px 0 18px; border-radius: 2px; background: var(--green); overflow: hidden; }
+.savings-bar i { display: block; height: 100%; border-right: 2px solid var(--mist); background: var(--charcoal); transition: width 0.3s; }
+.savings-say .fine { margin-top: 12px; }
+@media (max-width: 860px) { .savings-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 339px) { .savings-say dd b { display: block; } }
+
+/* 4 Film ------------------------------------------------------------------------------------- */
+
+.film { padding-block: var(--section); }
+.film h2 { margin-bottom: clamp(18px, 2vw, 28px); }
+.film-frame { position: relative; border-radius: 3px; background: var(--pine); overflow: hidden; }
+.film video { width: 100%; aspect-ratio: 16 / 9; }
+.film-play { position: absolute; inset: 0; display: grid; place-items: start; width: 100%; padding: clamp(14px, 3vw, 40px); border: 0; background: none; }
+.film-play .btn { pointer-events: none; }
+.film-play:hover .btn { background: #dfe3e0; }
+.film-play:focus-visible { outline: 3px solid var(--white); outline-offset: -8px; }
+@media (max-width: 560px) {
+  .film-play { padding: 10px; }
+  .film-play .btn { min-height: 42px; padding: 0.25rem 0.8rem; font-size: 0.92rem; }
+}
+
+/* 5 Reviews ------------------------------------------------------------------------------------ */
+
+.reviews { padding-block: 0 var(--section); }
+.reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px clamp(24px, 3vw, 48px); margin-top: 24px; }
+.reviews blockquote { margin: 4px 0 10px; font-size: 1.1rem; }
+.reviews li > :last-child { color: var(--muted); }
+
+/* 6 About ---------------------------------------------------------------------------------------- */
+
+.about-pic { width: 100%; height: clamp(240px, 38vw, 620px); background: #a9b6a4; object-fit: cover; object-position: 60% 60%; }
+.about > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(44px, 5vw, 76px); padding-block: clamp(44px, 5vw, 76px) var(--section); }
+.about-who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px clamp(32px, 5vw, 80px); }
+.about-who .lead { margin-bottom: 14px; color: inherit; }
+.about-values h3, .team h3 { padding-bottom: 14px; border-bottom: 2px solid var(--charcoal); font-size: clamp(1.3rem, 1.9vw, 1.7rem); }
+.about-values ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 44px); padding-top: 22px; }
+.about-values p { margin-top: 4px; color: var(--muted); }
+
+.team-in { columns: 4; column-gap: clamp(24px, 3vw, 44px); padding-top: 24px; }
+.team section { break-inside: avoid; padding-bottom: 28px; }
+.team h4 { margin-bottom: 8px; }
+.team li { padding: 6px 0; color: var(--muted); font-size: 0.98rem; line-height: 1.4; }
+.team li b { display: block; color: var(--charcoal); font-weight: 600; }
+@media (max-width: 1000px) { .team-in { columns: 3; } .about-values ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .about-who { grid-template-columns: minmax(0, 1fr); }
+  .about-values ul { gap: 18px; }
+  .team-in { columns: 2; }
+}
+@media (max-width: 420px) { .team-in { column-gap: 18px; } .team li { font-size: 0.93rem; } .about-values ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 339px) { .team-in { column-gap: 12px; } .team li { font-size: 0.9rem; } }
+
+/* 7 Questions --------------------------------------------------------------------------------------- */
+
+.faq { padding-block: var(--section); background: var(--mist); }
+.faq-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 32px clamp(36px, 6vw, 100px); align-items: start; }
+.faq-side { position: sticky; top: calc(var(--header) + 32px); display: grid; gap: 12px; }
+.faq-side nav { display: grid; justify-items: start; margin-top: 10px; }
+.faq-side nav a { padding: 6px 0; text-decoration: none; }
+.faq-side nav a:hover { text-decoration: underline; }
+.faq-main { display: grid; gap: 40px; }
+.faq-main section { scroll-margin-top: 28px; }
+.faq h3 { padding-bottom: 10px; border-bottom: 2px solid var(--charcoal); }
+.faq details { border-bottom: 1px solid #cfd4d0; }
+.faq details > :not(summary) { max-width: 44em; padding: 0 40px 20px 0; }
+/* Each question is a jar. The picture has the glass and a minus. The two moving parts are drawn here:
+   the oak lid, which tips open, and the bar that makes the minus a plus. */
+.faq summary { padding-right: 56px; background: url("../assets/img/jar.svg") no-repeat right 4px center / 26px 34px; }
+.faq summary::before, .faq summary::after { content: ""; position: absolute; top: 50%; right: 17px; background: var(--charcoal); transition: transform 0.28s var(--ease); }
+.faq summary::before { width: 18px; height: 5px; margin: -14px -9px 0 0; border-radius: 1.5px; background: #96693d; transform-origin: 0 100%; }
+.faq summary::after { width: 11px; height: 2px; margin: 4px -5.5px 0 0; border-radius: 1px; transform: rotate(90deg); }
+.faq summary:hover::before { transform: translateY(-1.5px); }
+.faq [open] summary::before { transform: translate(-1px, -1px) rotate(-24deg); }
+.faq [open] summary::after { transform: none; }
+.faq details div p + p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+@media (max-width: 860px) {
+  .faq-in { grid-template-columns: minmax(0, 1fr); }
+  .faq-side { position: static; }
+  .faq-side nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .faq details > :not(summary) { padding-right: 0; }
+}
+
+/* 8 Contact ------------------------------------------------------------------------------------------- */
+
+.contact { padding-block: var(--section); }
+.contact-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(40px, 8vw, 130px); }
+.contact form { display: grid; gap: 18px; max-width: 620px; margin-top: 24px; }
+.contact .lead { margin-top: 8px; }
+.contact form .btn { justify-self: start; }
+.contact-done { display: grid; gap: 14px; justify-items: start; max-width: 620px; margin-top: 22px; padding: 18px 20px; border-radius: var(--corner); background: var(--mist); }
+.contact-side { display: grid; gap: 22px; align-content: start; padding-top: 6px; }
+.contact-side dt { font: 600 1.1rem/1.4 var(--display); }
+@media (max-width: 760px) { .contact-in { grid-template-columns: minmax(0, 1fr); } .contact form .btn { justify-self: stretch; } }

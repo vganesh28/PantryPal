@@ -1,0 +1,3 @@
+// node settle.mjs penne:1.81:7.2 beans:1.81:3.9 ... : works out how each jarful lies and keeps it in cache/
+import fs from 'node:fs'; import { settle, KINDS } from './pack.mjs';
+for (const a of process.argv.slice(2)) { const [name, R, H, seed = 1] = a.split(':'), f = `cache/${name}-${(+R).toFixed(2)}-${(+H).toFixed(2)}-${seed}.json`; if (fs.existsSync(f) && !process.env.AGAIN) { console.log('have', f); continue; } const t = Date.now(), k = KINDS[name], s = +R / 1.81, o = settle({ ...k, R: +R, H: +H, core: k.core ? k.core * s : 0, seed: +seed }); fs.writeFileSync(f, JSON.stringify(o.list)); console.log(f, 'pieces', o.n, 'top at', o.high.toFixed(2), 'wanted', H, 'overlap', o.overlap.toFixed(3), ((Date.now() - t) / 1000).toFixed(1) + ' s'); }

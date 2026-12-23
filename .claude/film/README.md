@@ -1,10 +1,10 @@
 # How the PantryPal film was made
 
-The finished film is `pantrypal/assets/video/pantrypal-film.mp4` (1920 by 1080, 30 frames a second, 31.25 seconds).
+The finished film is `pantrypal/pantrypal/assets/video/pantrypal-film.mp4` (1920 by 1080, 24 frames a second, 28 seconds). Its captions are `pantrypal-film.vtt` beside it.
 
-1. `scenes.js` has the sets, the words on screen, the timing (`CUT`) and the eight shots. `camera.js` is the lens and lighting. `film.html` loads them.
-2. `node render.js film 1920 24 0 938` draws every frame into `frames/`. `node render.js test a 960 16 2.5,7.4` draws test frames into `test/`.
-3. `python sound.py` makes the soundtrack from `events.json`, which step 2 writes.
-4. `encode.sh 26 frames "hqdn3d=1.2:1.2:2.5:2.5," s` joins the two.
+It uses the pictures from `../pictures`, so make those first. The app in it is the site's own, from `pantrypal/pantrypal/js/app-screens.js`.
 
-Written to run in a folder called `film` next to a copy of `pantrypal/` called `site`, with playwright-core and ffmpeg installed. Change the path to playwright-core at the top of `render.js` to match your machine.
+1. `python flow.py 261 288` works out the in-between pictures for a stretch where almost nothing moves. It needs OpenCV.
+2. `film.html` has the scenes, the words and the timing. `node shoot.js test 0,300,600` draws a few frames into `test/`. `node shoot.js frames 0 670` draws them all into `frames/`.
+3. `python sound.py` makes the music and sounds from `events.json`, which step 2 writes.
+4. `bash encode.sh 21` joins the two into `out.mp4`. It needs ffmpeg.

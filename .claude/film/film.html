@@ -1,14 +1,199 @@
-<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>film</title><link rel="stylesheet" href="/site/css/base.css"><style>body{margin:0;background:#000}canvas{display:block;width:960px}</style><body>
-<script src="lib/three.js"></script><script src="lib/stage.js"></script><script src="lib/groceries.js"></script><script src="lib/cabinet.js"></script><script src="lib/parts.js"></script><script src="camera.js"></script><script src="scenes.js"></script>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PantryPal film</title>
+<link rel="stylesheet" href="/site/css/base.css">
+<link rel="stylesheet" href="/site/css/app.css">
+<link rel="stylesheet" href="/site/css/story.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #173329; }
+  .layer { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+  .layer > img, .layer > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; transform-origin: 50% 50%; }
+  .words { position: absolute; left: 110px; top: 92px; max-width: 980px; font: 600 62px/1.16 Poppins; letter-spacing: -.02em; color: #23272c; opacity: 0; text-wrap: balance; }
+  .words.on-dark { left: 850px; top: 84px; color: #fff; }
+  #story .phone { position: absolute; top: 58px; right: 100px; width: 460px; filter: drop-shadow(0 34px 34px rgb(28 40 32 / .36)); opacity: 0; }
+  /* Every picture is drawn on its own, so what moves is worked out from the time instead */
+  #film *, #film *::before, #film *::after { animation: none !important; transition: none !important; }
+  #kits { background: #dfdfde; }
+  #kits figure { position: absolute; top: 236px; width: 440px; margin: 0; text-align: center; opacity: 0; }
+  #kits figure img { position: static; width: 440px; height: 528px; object-fit: cover; -webkit-mask: linear-gradient(transparent, #000 12% 90%, transparent), linear-gradient(90deg, transparent, #000 7% 93%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  #kits figcaption { margin-top: 20px; font: 600 32px/1.3 Poppins; }
+  #kits small { display: block; color: #59615e; font: 400 25px/1.4 Inter; }
+  #end > img { left: 50%; width: 2340px; height: 1056px; object-fit: fill; transform-origin: 50% 0; filter: brightness(1.07); }
+  #end .band { position: absolute; left: 0; right: 0; bottom: 0; height: 236px; background: #fff; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 80px; padding: 0 110px; }
+  #end h2 { font: 600 62px/1.14 Poppins; letter-spacing: -.02em; color: #23272c; }
+  #end p { font: 400 33px/1.45 Inter; color: #23272c; justify-self: end; text-align: right; }
+</style>
+<div id="film">
+  <div class="layer" id="along"><img src="/out/final/along.png"></div>
+  <div class="layer" id="story"><canvas width="1920" height="1080"></canvas><div class="phone" data-phone></div></div>
+  <div class="layer" id="kits"></div>
+  <div class="layer" id="end">
+    <img id="off" src="/out/final/film-end-off.png"><img id="lit" src="/out/final/film-end.png">
+    <div class="band"><h2>Know what you have.<br>Cook what you love!</h2><p>Kits from $179<br>with free shipping</p></div>
+  </div>
+  <div id="words"></div>
+</div>
+<script src="/site/js/store-data.js"></script>
 <script>
-(async () => {
-  const q = new URLSearchParams(location.search), w = +q.get("w") || 1920, h = Math.round((w * 9) / 16); Pantry.pause = async () => {};
-  await Promise.all(["600", "700", "800"].map((k) => document.fonts.load(k + " 40px Poppins"))); await document.fonts.load("600 40px Inter");
-  const cam = new FilmCamera(w, h), r = cam.renderer; await Pantry.stock(r, false);
-  const holder = { scene: new THREE.Scene(), renderer: r }; await Pantry.Stage.prototype.reflections.call(holder);
-  const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d"), b = g.createRadialGradient(256, 256, 0, 256, 256, 256); [[0, 1], [0.16, 0.96], [0.3, 0.7], [0.42, 0.52], [0.5, 0.6], [0.56, 0.44], [0.76, 0.2], [0.93, 0.05], [1, 0]].forEach(([at, v]) => b.addColorStop(at, `rgb(${v * 255},${v * 250},${v * 236})`)); g.fillStyle = b; g.fillRect(0, 0, 512, 512);
-  const map = new THREE.CanvasTexture(c); map.env = holder.scene.environment; const look = Film.build(map);
-  window.shoot = async (t, n, shutter) => { await cam.frame(t, look, n, shutter); const blob = await new Promise((go) => cam.canvas.toBlob(go, "image/jpeg", 0.97)); await fetch("/save", { method: "POST", body: blob, headers: { "x-name": String(t) } }); return r.info.render.triangles; };
-  window.ready = true;
-})().catch((e) => { document.title = "failed"; console.error(e.stack || e); });
+  PantryPal.product = (id) => PantryPal.products.find((p) => p.id === id);
+  PantryPal.today = new Date(2026, 2, 2); // a Monday
 </script>
+<script src="/site/js/app-screens.js"></script>
+<script src="/site/js/app.js"></script>
+<script>
+  const FPS = 24, app = PantryPal.app;
+  const $ = (s) => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = (x) => x * x * (3 - 2 * x);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const out = (x) => 1 - Math.pow(1 - x, 3);
+
+  /* The pictures play one per frame, and a jar lands every 16.35 of them. That sets the beat of the music too. */
+  const BEAT = 16.35 / FPS, beat = (k) => (Math.round(k * 16.35)) / FPS, PIC = 74;
+  const CUT = { along: [0, beat(5)], story: [beat(5), beat(26)], kits: [beat(26), beat(31)], end: [beat(31), beat(41)] };
+  const pic = (n) => Math.min(288, n - PIC);
+  const when = (p) => (p * 327 + PIC) / FPS; // the moment the story reaches a point p
+
+  const WORDS = [
+    [0.5, 3.1, "What’s in your pantry right now?", 1],
+    [3.8, 7.3, "PantryPal is a smart liner for the shelves you already own."],
+    [7.7, 10.9, "It reads each barcode as you put food away."],
+    [11.2, 13.4, "It measures what you use."],
+    [14, 17.4, "Amber means use it soon."],
+    [18, 20.9, "Kits for 2 to 8 shelves, from $179."],
+  ];
+  WORDS.forEach(([, , w, dark]) => {
+    const d = document.createElement("div");
+    d.className = "words" + (dark ? " on-dark" : "");
+    d.textContent = w;
+    $("#words").append(d);
+  });
+
+  ["starter", "standard", "family", "walkin"].forEach((id, i) => {
+    const p = PantryPal.products[i], f = document.createElement("figure");
+    f.style.left = 65 + i * 450 + "px";
+    f.innerHTML = `<img src="/site/${p.image}"><figcaption>${p.name}<small>${p.shelves} shelves, $${p.price}</small></figcaption>`;
+    $("#kits").append(f);
+  });
+
+  /* The app keeps step with the pictures, on the same timings as the page */
+  const LAND = { pasta: 0.3, tomato: 0.35, oats: 0.4, beans: 0.45, rice: 0.5 };
+  const COOK = { pasta: 0.585, tomato: 0.603, beans: 0.64, rice: 0.658 };
+  const READ = 0.07;
+  const DAYS = [0.745, 0.8];
+  function moment(p, t) {
+    const m = app.fresh();
+    m.on = app.ids.filter((id) => p >= LAND[id] + READ);
+    if (!m.on.length) return null;
+    m.touched = m.on[m.on.length - 1];
+    if (p < COOK.pasta) m.note = { kind: "check", title: app.items[m.touched].name, text: "Barcode read. It's on Shelf 1." };
+    Object.keys(COOK).forEach((id) => {
+      if (p < COOK[id] + 0.085) return;
+      m.left[id] -= 20;
+      m.touched = id;
+      m.note = id === "rice"
+        ? { kind: "list", title: "Rice: running low", text: "Added to your list." }
+        : { kind: "check", title: `You used some ${app.items[id].name.toLowerCase()}`, text: `${m.left[id]}% left` };
+    });
+    const days = Math.round(seg(p, ...DAYS) * 5);
+    if (days) {
+      app.pass(m, days);
+      m.touched = null;
+      m.note = t < beat(23) - 0.25 ? app.warning(m) : null;
+    }
+    if (t > beat(23)) m.tab = "recipes";
+    return m;
+  }
+
+  /* The app's own movements: messages slide in, bars slide down, a changed row lights up, a new screen comes up */
+  function move(ph, p, t) {
+    const read = Object.values(LAND).map((q) => when(q + READ)), used = Object.values(COOK).map((q) => when(q + 0.085));
+    const amber = when(DAYS[0] + (DAYS[1] - DAYS[0]) * 0.7), since = (list) => t - Math.max(...list.filter((q) => q <= t + 1e-6), -99);
+    const last = since([...read, ...used]), into = (s, y) => ((s.style.opacity = clamp(y * 1.6)), (s.style.transform = `translateY(${(1 - out(clamp(y))) * (s.className === "banner" ? -90 : 16)}px)`));
+    const toast = ph.querySelector(".toast"), banner = ph.querySelector(".banner"), row = ph.querySelector(".is-new"), page = ph.querySelector(".page");
+    if (toast) into(toast, last / 0.25);
+    if (banner) into(banner, Math.min((t - amber) / 0.4, (beat(23) - 0.25 - t) / 0.2));
+    if (row) {
+      const glow = 1 - seg(last, 0.5, 1.3), bar = row.querySelector(".fill"), now = parseFloat(row.querySelector(".level b").textContent) / 100;
+      row.style.background = `rgb(223 243 234 / ${glow})`;
+      const left = since(used) < 1 ? mix(now + 0.2, now, ease(seg(since(used), 0, 0.45))) : now;
+      bar.style.setProperty("--left", left);
+      bar.style.setProperty("--after", left);
+    }
+    const up = t > beat(23) ? out(seg(t, beat(23), beat(23) + 0.35)) : 1;
+    page.style.opacity = up;
+    page.style.transform = `translateY(${(1 - up) * 14}px)`;
+  }
+
+  /* Only the last few pictures stay in memory */
+  let recent = [];
+  const load = async (src) => {
+    const kept = recent.find((r) => r.src === src);
+    if (kept) return kept.img;
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    recent = [...recent.slice(-8), { src, img }];
+    return img;
+  };
+
+  window.EVENTS = {
+    fps: FPS, beat: BEAT, cut: CUT, end: CUT.end[1],
+    stop: when(0.185), light: when(0.21), amber: when(0.787), meals: beat(23),
+    land: Object.values(LAND).map((p) => when(p + 0.075)), read: Object.values(LAND).map((p) => when(p + READ)),
+    lift: Object.values(COOK).map(when), back: Object.values(COOK).map((p) => when(p + 0.085)),
+    kits: [0, 1, 2, 3].map((i) => CUT.kits[0] + 0.1 + i * 0.16), sign: beat(32), band: beat(34.4),
+  };
+
+  window.seek = async (n) => {
+    const t = n / FPS;
+    const on = (id, a, b, fade = 0) => {
+      const v = t < a - fade || t >= b ? 0 : fade ? seg(t, a - fade, a) : 1;
+      $("#" + id).style.opacity = v;
+      return v > 0;
+    };
+    if (on("along", ...CUT.along)) {
+      const k = seg(t, ...CUT.along);
+      $("#along img").style.transform = `scale(${mix(1.2, 1.1, ease(k))}) translate(${mix(3.4, -3.4, k)}%, 0)`;
+    }
+    if (on("story", ...CUT.story, 0.35)) {
+      const f = pic(n), c = $("#story canvas").getContext("2d");
+      const page = (k) => load(`/out/story/${String(k).padStart(3, "0")}.png`);
+      const img = await (f % 3 ? load(`/out/film/${String(f).padStart(3, "0")}.png`).catch(() => page(Math.round(f / 3))) : page(f / 3));
+      const push = 1 + 0.035 * ease(seg(t, (288 + PIC) / FPS, CUT.story[1] + 0.3));
+      c.drawImage(img, 960 - 960 * push, (1080 - 1080 * push) * 0.66, 1920 * push, 1080 * push);
+      const p = f / 327, m = moment(p, t), ph = $("#story .phone");
+      if (m) app.show(m);
+      const up = ease(seg(p, 0.37, 0.42));
+      ph.style.opacity = clamp(up * 2.5);
+      ph.style.transform = `translateY(${(1 - up) * 60}px)`;
+      if (m) move(ph, p, t);
+    }
+    if (on("kits", ...CUT.kits, 0.3))
+      document.querySelectorAll("#kits figure").forEach((f, i) => {
+        const u = out(seg(t, CUT.kits[0] + 0.05 + i * 0.16, CUT.kits[0] + 0.75 + i * 0.16));
+        f.style.opacity = u;
+        f.style.transform = `translateY(${(1 - u) * 36}px)`;
+      });
+    if (on("end", ...CUT.end, 0.3)) {
+      const lit = ease(seg(t, beat(32), beat(33.4))), band = ease(seg(t, beat(34.4), beat(36.2)));
+      /* The picture fills the frame, then shrinks to fit above the white band as that comes up */
+      const z = mix(1080 / 1030, 1920 / 2340, band) * mix(1.05, 1, ease(seg(t, CUT.end[0] - 0.3, beat(36.2))));
+      $("#lit").style.opacity = lit;
+      ["#off", "#lit"].forEach((s) => ($(s).style.transform = `translateX(-50%) scale(${z})`));
+      $("#end .band").style.transform = `translateY(${(1 - band) * 240}px)`;
+    }
+    document.querySelectorAll(".words").forEach((d, i) => {
+      const [a, b] = WORDS[i];
+      d.style.opacity = Math.min(seg(t, a, a + 0.35), 1 - seg(t, b - 0.25, b));
+      d.style.transform = `translateY(${(1 - out(seg(t, a, a + 0.5))) * 14}px)`;
+    });
+    await Promise.all([...document.images].filter((i) => i.closest(".layer").style.opacity > 0 && !i.complete).map((i) => i.decode()));
+  };
+
+  Promise.all([...["600 40px Poppins", "400 20px Inter", "600 20px Inter"].map((f) => document.fonts.load(f)), ...["food", "pasta", "soup", "rice", "bowls"].map((f) => Object.assign(new Image(), { src: `/site/assets/app/${f}.webp` }).decode())]).then(() => (window.ready = true));
+</script>
+</html>

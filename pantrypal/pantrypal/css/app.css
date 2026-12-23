@@ -1,0 +1,283 @@
+/* The PantryPal app
+   One phone, drawn by js/app-screens.js and used in the shelf story, in the row of screens under it and
+   next to PantryPal+. Sizes are for a screen 320 wide. --z scales them to the phone.
+   1 The phone   2 Pages and tabs   3 Lists   4 Pictures   5 The light   6 Recipes and pages you open
+   7 Notices   8 Where a whole phone doesn't fit   9 The row of screens */
+
+/* 1 The phone --------------------------------------------------------------------- */
+
+.phone {
+  --soft: #59625e;
+  --hair: #e5e8e4;
+  --ground: #f1f3f0;
+  --leaf: #14684a;    /* what you can tap */
+  --glow: var(--green);
+  position: relative;
+  width: 338px;
+  aspect-ratio: 338 / 706;
+  border-radius: 16% / 7.66%;
+  background: #0b0c0d;
+  box-shadow: inset 0 0 0 1px #8b9195, inset 0 0 0 3px #2a2d30, var(--cast, 0 0 transparent);
+  color: var(--charcoal);
+}
+.phone.is-amber { --glow: var(--amber); }
+/* The buttons on its sides */
+.phone::before, .phone::after { content: ""; position: absolute; z-index: -1; width: 5px; background: #3b3f43; border-radius: 2px; }
+.phone::before { top: 21%; left: -2px; height: 15%; }
+.phone::after { top: 25%; right: -2px; height: 11%; }
+
+.phone-in { contain: strict; position: absolute; inset: 1.27% 2.66%; border-radius: 13.9% / 6.55%; background: var(--ground); font: 400 14px/1.4 var(--body); overflow: hidden; zoom: var(--z, 1); }
+.phone button { font: inherit; }
+.phone button:focus-visible, .phone .page:focus-visible { outline-offset: -3px; }
+.phone .ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.phone-time { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 46px; padding: 4px 24px 0 30px; background: linear-gradient(var(--ground) 62%, rgb(241 243 240 / 0)); pointer-events: none; }
+.has-photo .phone-time { background: none; }
+.phone-time b { font-size: 14.5px; font-weight: 650; letter-spacing: -0.01em; }
+.phone-time svg { width: 62px; fill: currentColor; }
+.phone-time::after { content: ""; position: absolute; top: 10px; left: 50%; width: 88px; height: 26px; margin-left: -44px; border-radius: 13px; background: #0b0c0d; }
+
+/* 2 Pages and tabs -------------------------------------------------------------------- */
+
+.phone-page { position: absolute; z-index: 0; inset: 0; }
+.page { position: absolute; inset: 0; padding: 50px 14px 92px; overflow: hidden auto; scrollbar-width: none; animation: page-in 0.28s var(--ease); }
+.page::-webkit-scrollbar { display: none; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+.page.is-open { animation-name: page-open; }
+@keyframes page-open { from { opacity: 0; transform: translateX(28px); } }
+
+.page-head { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 2px 4px 0; }
+.phone h3 { font: 600 28px/1.2 var(--display); letter-spacing: -0.028em; }
+.page-head p, .page-head time { color: var(--soft); font-size: 13.5px; }
+.page-head p { grid-column: 1 / -1; }
+.phone h4 { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 4px 8px; font: 600 16px/1.3 var(--display); letter-spacing: -0.012em; }
+.phone h4 span { color: var(--soft); font: 400 12.5px/1.3 var(--body); letter-spacing: 0; }
+.phone small { color: var(--soft); font-size: 12.5px; line-height: 1.35; }
+.phone em { color: #7a4c00; font-style: normal; font-weight: 600; }
+
+.phone-tabs { position: absolute; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 76px; padding: 7px 8px 0; border-top: 1px solid var(--hair); background: #fff; }
+.phone-tabs::after { content: ""; position: absolute; bottom: 7px; left: 50%; width: 112px; height: 4.5px; margin-left: -56px; border-radius: 3px; background: var(--charcoal); }
+.phone-tabs button { position: relative; display: grid; justify-items: center; align-content: start; gap: 1px; height: 52px; padding: 3px 0 0; border: 0; border-radius: 12px; background: none; color: #6b7470; font-size: 11px; font-weight: 550; line-height: 1.3; }
+.phone-tabs [aria-current] { color: var(--leaf); font-weight: 650; }
+.phone-tabs [aria-current] .ico { fill: #d6eee3; }
+.phone-tabs em { position: absolute; top: 0; left: 50%; min-width: 17px; margin-left: 5px; padding: 0 4px; border: 1.5px solid #fff; border-radius: 10px; background: var(--charcoal); color: #fff; font-size: 10.5px; font-weight: 650; line-height: 16px; text-align: center; }
+.phone-tabs em .sr-only { inset: 0 auto auto 0; }
+
+/* 3 Lists ------------------------------------------------------------------------------- */
+
+.lists > :first-child { margin-top: 12px; }
+.phone .lists > h4:first-child { margin-top: 18px; }
+
+.phone .rows { border-radius: 16px; background: #fff; overflow: hidden; }
+.phone .rows li + li .row { border-top: 1px solid var(--hair); }
+.phone .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 11px; align-items: center; width: 100%; padding: 6px 12px 6px 7px; border: 0; background: none; text-align: left; }
+button.row:hover { background: #f8f9f7; }
+.row-name { display: grid; }
+.row-name b { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.side { color: var(--soft); font-size: 12.5px; }
+
+.level { display: grid; gap: 5px; justify-items: end; font-variant-numeric: tabular-nums; }
+.level b { font-size: 13px; font-weight: 600; line-height: 1.2; }
+/* How full it is. The lighter part is what a recipe would use. */
+.fill { position: relative; display: block; width: 58px; height: 5px; border-radius: 3px; background: #e4e8e4; overflow: hidden; }
+.fill::before, .fill::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: #35b883; transform: translateX(calc((var(--left) - 1) * 100%)); transition: transform 0.6s var(--ease), background-color 0.3s; }
+.fill::before { opacity: 0.38; }
+.fill::after { transform: translateX(calc((var(--after) - 1) * 100%)); }
+.fill.is-low::before, .fill.is-low::after { background: var(--amber); }
+
+/* What just changed */
+.rows .is-new { animation: is-new 1.8s 0.1s backwards; }
+@keyframes is-new { 0%, 40% { background: #dff3ea; } }
+
+.tick { display: grid; place-items: center; width: 23px; height: 23px; margin: 0 1px 0 6px; border: 1.7px solid #a9b2ad; border-radius: 50%; color: transparent; transition: background-color 0.2s, border-color 0.2s; }
+.tick .ico { width: 17px; height: 17px; stroke-width: 2.4; }
+[data-tick].row { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.is-got .tick { border-color: var(--leaf); background: var(--leaf); color: #fff; }
+.is-got .pic, .is-got .row-name, .is-got .side { opacity: 0.5; }
+.is-got .row-name b { text-decoration: line-through 1.2px; }
+
+/* 4 Pictures ---------------------------------------------------------------------------------- */
+
+/* Every jar at every level is one picture: a row for each jar, six levels across */
+.pic { position: relative; display: block; width: 42px; height: 51px; border-radius: 9px; background: #b4beb0; overflow: hidden; }
+.pic::before { content: ""; position: absolute; top: 50%; left: 0; width: 100%; aspect-ratio: 42 / 51; background: url("../assets/app/food.webp") calc(var(--col) * 20%) calc(var(--row) * 20%) / 600% 600%; transform: translateY(-50%); }
+.pic.is-plain { display: grid; place-items: center; background: #dcebe3; color: var(--leaf); }
+.pic.is-plain::before { display: none; }
+.row img { width: 56px; height: 51px; border-radius: 9px; object-fit: cover; }
+.photo { position: relative; margin: -50px -14px 0; background: #b4beb0; }
+.photo img { width: 100%; height: 262px; object-fit: cover; object-position: 50% 60%; }
+
+/* 5 The light ------------------------------------------------------------------------------------ */
+
+/* The strip in the front edge of the liner. It shines down on whatever is under it. */
+.light { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding: 21px 12px 11px 14px; border-radius: 16px; background: #fff; overflow: hidden; }
+.light::before, .photo.is-shelf::after { content: ""; position: absolute; z-index: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--glow) 72%, #fff); box-shadow: 0 0 5px var(--glow), 0 5px 20px 5px color-mix(in srgb, var(--glow) 55%, transparent); transition: background-color 0.5s, box-shadow 0.5s; }
+.light::before { inset: 9px 14px auto; }
+.light p { position: relative; z-index: 2; display: grid; }
+.light b { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.phone .light button { position: relative; z-index: 2; flex: none; padding: 6px 12px; border: 0; border-radius: 16px; background: var(--leaf); color: #fff; font-size: 12.5px; font-weight: 600; }
+
+/* 6 Recipes and pages you open -------------------------------------------------------------------- */
+
+.phone .do { display: block; width: 100%; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--leaf); color: #fff; font-size: 14.5px; font-weight: 600; }
+.phone .do:hover, .phone .light button:hover { background: #0f5239; }
+.phone .do:disabled { background: #dfe3df; color: #6b7470; }
+
+.feature { margin-top: 12px; border-radius: 16px; background: #fff; overflow: hidden; }
+.feature > button { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.feature img { width: 100%; height: 172px; object-fit: cover; }
+.feature div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 11px 14px 14px; }
+.feature p { grid-column: 1 / -1; color: var(--soft); font-size: 12.5px; }
+.feature h4 { margin: 0; font-size: 17.5px; }
+.feature .do { grid-column: 1 / -1; margin-top: 11px; }
+.feature + .rows { margin-top: 12px; }
+
+.back { position: absolute; z-index: 2; top: 50px; left: 12px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.92); }
+.photo.is-shelf::after { inset: auto 0 -2px; border-radius: 0; }
+.about { padding: 20px 4px 0; }
+.about h3 { font-size: 24px; }
+.much { display: flex; align-items: baseline; gap: 7px; color: var(--soft); }
+.much b { color: var(--charcoal); font-size: 15px; }
+.about .fill { width: 100%; height: 8px; margin: 9px 0 14px; border-radius: 4px; }
+.about .much + .do { margin-top: 12px; }
+.about dl { margin-top: 14px; border-radius: 16px; background: #fff; }
+.about dl div { display: flex; justify-content: space-between; padding: 9px 14px; }
+.about dl div + div { border-top: 1px solid var(--hair); }
+.about dt { color: var(--soft); }
+.about dd { font-weight: 550; }
+.phone .card { padding: 11px 14px; border-radius: 16px; background: #fff; }
+.phone ol.card { display: grid; gap: 9px; margin: 0; padding-left: 34px; }
+.phone ol.card li::marker { color: var(--soft); font-weight: 600; }
+
+.phone .is-buy { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.phone .is-buy button, .add button { flex: none; padding: 5px 0; border: 0; background: none; color: var(--leaf); font-size: 14px; font-weight: 600; }
+.add { display: flex; padding: 0 14px 0 16px; }
+.rows li + li .add { border-top: 1px solid var(--hair); }
+.add input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; background: none; font: inherit; font-size: 14.5px; }
+.add input::placeholder { color: var(--soft); opacity: 1; }
+.add input:focus { outline: 0; }
+.add:focus-within { box-shadow: inset 0 0 0 2px var(--leaf); border-radius: 0 0 16px 16px; }
+.add input:placeholder-shown + button { visibility: hidden; }
+
+.page-do { position: sticky; bottom: -8px; margin-top: 16px; }
+
+.is-week li { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; }
+.is-week li + li { border-top: 1px solid var(--hair); }
+.phone .is-week li + li .row { border-top: 0; }
+.phone .is-week .row { gap: 10px; padding-right: 6px; padding-left: 0; }
+.day { padding-left: 11px; font-size: 13px; font-weight: 600; }
+.is-open.row > i { width: 56px; height: 51px; border: 1.5px dashed #b9c1bc; border-radius: 9px; }
+.people { display: flex; align-self: center; }
+.people i { display: grid; place-items: center; width: 27px; height: 27px; margin-left: -7px; border: 2px solid var(--ground); border-radius: 50%; background: #c9b08c; font-size: 11px; font-style: normal; font-weight: 650; }
+.people i:nth-child(2) { background: #a7b7a2; }
+.people i:nth-child(3) { background: #d9c7a8; }
+.aside { padding: 12px 4px 0; color: var(--soft); font-size: 13px; }
+.aside a { color: var(--leaf); font-weight: 600; }
+
+/* 7 Notices --------------------------------------------------------------------------------------------- */
+
+.toast { position: absolute; right: 10px; bottom: 85px; left: 10px; display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 10px; border-radius: 14px; background: #23272c; color: #d5dad7; font-size: 12.5px; line-height: 1.35; animation: notice 0.35s var(--ease); }
+.toast b, .banner b { display: block; font-size: 13.5px; font-weight: 600; }
+.toast b { color: #fff; }
+.toast i { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--green); color: #14201a; }
+.toast.is-list i { background: var(--amber); }
+.toast .ico { width: 18px; height: 18px; stroke-width: 2.2; }
+@keyframes notice { from { opacity: 0; transform: translateY(14px); } }
+
+.phone .banner { position: absolute; top: 8px; right: 8px; left: 8px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px 11px 10px; border: 0; border-radius: 20px; background: #fdfdfc; box-shadow: 0 8px 26px rgb(23 51 41 / 0.24), 0 0 0 0.5px rgb(23 51 41 / 0.1); font-size: 12.5px; line-height: 1.35; text-align: left; animation: banner 0.45s var(--ease); }
+.banner small { align-self: start; font-size: 11.5px; }
+@keyframes banner { from { opacity: 0; transform: translateY(-110%); } }
+
+/* 8 Where a whole phone doesn't fit ------------------------------------------------------------------------- */
+
+/* A sheet at the bottom, with the lists as rows of pictures that slide sideways. js/app-screens.js decides
+   when, and works out --tile, the height left for the pictures. */
+.phone.is-short { aspect-ratio: auto; border-radius: 20px 20px 0 0; background: var(--ground); box-shadow: 0 -10px 36px -8px rgb(28 40 32 / 0.4); }
+.phone.is-short::before, .phone.is-short::after, .is-short .phone-time, .is-short .phone-tabs::after, .is-short .light::before { display: none; }
+.is-short .phone-in { inset: 0; border-radius: inherit; }
+.is-short .phone-in::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: color-mix(in srgb, var(--glow) 72%, #fff); box-shadow: 0 0 5px var(--glow), 0 3px 22px 4px color-mix(in srgb, var(--glow) 60%, transparent); transition: background-color 0.5s, box-shadow 0.5s; }
+
+.is-short .page { padding: 13px 0 0; overflow: hidden; }
+.is-short .page-head { padding: 0 16px; }
+.phone.is-short h3 { font-size: 18px; line-height: 24px; }
+.is-short .page-head p { font-size: 13px; line-height: 19px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.is-short .light { margin: 0; padding: 0 16px; border-radius: 0; background: none; }
+/* The second part drops away where there's no room for both */
+.is-short .light p, .is-short .toast span { display: flex; flex-wrap: wrap; column-gap: 6px; min-width: 0; height: 19px; overflow: hidden; }
+.phone.is-short .light p > * { font-size: 13px; line-height: 19px; }
+.phone.is-short .light button { display: none; }
+
+.is-short .lists { display: flex; gap: 9px; margin-top: 8px; padding: 0 16px; overflow: auto hidden; scrollbar-width: none; }
+.is-short .lists::-webkit-scrollbar, .phone.is-short h4 { display: none; }
+.phone.is-short .lists > * { margin-top: 0; }
+.phone.is-short .rows { display: flex; flex: none; gap: 9px; border-radius: 0; background: none; overflow: visible; }
+.phone.is-short .row { position: relative; display: block; width: max(90px, var(--tile) * 0.8236); padding: 0; border: 0; background: none; }
+.phone.is-short .rows li + li .row { border: 0; }
+.phone.is-short .row > .pic, .phone.is-short .row > img, .phone.is-short .is-open.row > i { width: 100%; height: var(--tile); border-radius: 12px; }
+.is-short .row-name { margin-top: 5px; }
+.is-short .row-name b { font-size: 12.5px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone.is-short .row small, .is-short .add, .phone.is-short .is-buy { display: none; }
+.is-short .level { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 7px; line-height: 14px; }
+.is-short .level b { font-size: 12px; }
+.is-short .level .fill { flex: 1; }
+.is-short .side { font-size: 12px; line-height: 14px; }
+.is-short .rows .is-new { animation: none; }
+.is-short .is-new .pic { box-shadow: 0 0 0 2.5px var(--leaf); }
+.is-short .tick { position: absolute; z-index: 1; top: 6px; right: 6px; margin: 0; border-color: #7d8883; background: #fff; box-shadow: 0 1px 5px rgb(35 39 44 / 0.28); }
+.is-short .is-got .tick { border-color: var(--leaf); background: var(--leaf); }
+.phone.is-short .is-meals .row, .phone.is-short .is-week .row { width: 140px; }
+.phone.is-short .is-week li { position: relative; display: block; border: 0; }
+.is-short .day { position: absolute; z-index: 1; top: 6px; left: 6px; padding: 1px 7px; border-radius: 6px; background: #fff; font-size: 11.5px; }
+.is-short .people { grid-area: 1 / 2 / 3; }
+.is-short .aside { flex: none; align-self: center; width: 170px; padding: 0; }
+
+.is-short .feature { display: grid; grid-template-columns: minmax(0, 0.71fr) minmax(0, 1fr); flex: none; width: min(284px, 100%); height: calc(var(--tile) + 35px); margin: 0; border-radius: 12px; }
+.is-short .feature img { height: 100%; }
+.is-short .feature div { display: flex; flex-direction: column; justify-content: center; align-items: stretch; padding: 6px 12px; }
+.phone.is-short .feature h4 { display: block; font-size: 14.5px; line-height: 1.25; }
+.is-short .feature p { display: none; }
+.phone.is-short .do { min-height: 40px; padding: 5px 10px; border-radius: 10px; font-size: 13px; }
+.is-short .page-do { position: absolute; top: 12px; right: 14px; bottom: auto; margin: 0; }
+
+.is-short .page.is-open { top: 4px; display: grid; grid-template-columns: 40% minmax(0, 1fr); padding: 0; }
+.is-short .page.is-open > :nth-child(n + 3), .is-short .about dl { display: none; }
+.is-short .photo { height: calc(var(--tile) + 104px); margin: 0; }
+.is-short .photo img { height: 100%; }
+.is-short .photo.is-shelf::after { display: none; }
+.is-short .back { top: 10px; left: 10px; width: 40px; height: 40px; }
+.is-short .about { display: flex; flex-direction: column; justify-content: center; height: calc(var(--tile) + 100px); padding: 10px 16px; }
+.is-short .about > * { flex: none; }
+.is-short .about > .much { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+
+.is-short .phone-tabs { height: 46px; padding-top: 1px; }
+.is-short .phone-tabs button { gap: 0; height: 44px; padding-top: 3px; font-size: 10.5px; }
+.is-short .phone-tabs .ico { width: 22px; height: 22px; }
+
+/* What just happened, on the line under the title */
+.is-short .toast { top: 36px; right: 0; bottom: auto; left: 0; gap: 7px; padding: 0 16px; border-radius: 0; background: var(--ground); color: var(--soft); font-size: 13px; line-height: 19px; animation: none; }
+.is-short .toast b { color: var(--charcoal); font-size: 13px; }
+.is-short .toast i { width: 16px; height: 16px; }
+.is-short .toast .ico { width: 12px; height: 12px; stroke-width: 3; }
+.is-short .toast .more, .is-short .banner small { display: none; }
+
+/* 9 The row of screens -------------------------------------------------------------------------------------------- */
+
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); padding-block: clamp(12px, 1.4vw, 20px) 0; }
+.shot { display: grid; justify-items: center; align-content: start; height: clamp(520px, 47vw, 650px); padding: clamp(24px, 2.4vw, 36px) clamp(18px, 2vw, 32px) 0; border-radius: var(--corner); background: #bcc6b7; overflow: hidden; }
+.shot:nth-child(2) { background: var(--pine); color: var(--white); }
+.shot:nth-child(3) { background: #dfc9a4; }
+.shot > div:first-child { justify-self: start; min-height: 6.6rem; }
+.shot > div:first-child h3 { margin-bottom: 6px; font-size: clamp(1.25rem, 1.75vw, 1.6rem); }
+.shot > div:first-child p { font-size: 1rem; line-height: 1.5; }
+.shot .phone { width: min(100%, 318px); margin-top: 24px; }
+
+@media (max-width: 860px) {
+  .shots { display: flex; padding-inline: var(--side); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shot { flex: none; width: min(300px, 82vw); height: 560px; scroll-snap-align: start; }
+}
+
+/* Without JavaScript there's no app, so the panels are only as tall as their words */
+.shot .phone:empty { display: none; }
+.shot:has(.phone:empty) { height: auto; padding-bottom: 28px; }
+.shot:has(.phone:empty) > div:first-child { min-height: 0; }

@@ -1,126 +1,107 @@
-# The film's soundtrack: a small band (ukulele, marimba, bass, shaker, kick, snaps) at 96 beats a minute, plus a sound for every action,
-# placed from events.json, which the film itself wrote. Everything is made here from scratch.
-import json, wave, numpy as np
-D=json.load(open('events.json')); C=D['cut']; B=D['beat']; EV=D['events']; END=C['end']
-SR=48000; L=int(END*SR)+1; rs=np.random.default_rng(11); tt=lambda d:np.arange(int(d*SR))/SR; note=lambda m:440*2**((m-69)/12)
-bus={k:np.zeros((L,2),np.float32) for k in('band','fx')}
-def add(b,sig,at,gain=1.,pan=0.):
-    i=int(round(at*SR)); 
-    if i<0: sig=sig[-i:]; i=0
-    n=min(len(sig),L-i)
-    if n>0: bus[b][i:i+n,0]+=sig[:n]*gain*np.cos((pan+1)*np.pi/4)*1.3; bus[b][i:i+n,1]+=sig[:n]*gain*np.sin((pan+1)*np.pi/4)*1.3
-def band(x,lo,hi):
-    X=np.fft.rfft(x); fr=np.fft.rfftfreq(len(x),1/SR); g=np.exp(-(np.log(np.maximum(fr,1)/np.sqrt(lo*hi))/(np.log(hi/lo)/2))**4); return np.fft.irfft(X*g,len(x)).astype(np.float32)
-noise=lambda d:rs.standard_normal(int(d*SR)).astype(np.float32)
-def pluck(f,d=1.2,bright=.5,damp=.994): # a plucked string
-    P=SR/f; p=int(P); n=int(d*SR); y=np.zeros(n+p+2,np.float32); x=band(rs.uniform(-1,1,p+1).astype(np.float32),f*.8,min(9000,f*(4+14*bright))); y[:p+1]=x/np.abs(x).max(); y[:p+1]-=y[:p+1].mean(); i=p+1; fr=P-p
-    while i<n: m=min(p-1,n-i); a=y[i-p:i-p+m]; b=y[i-p-1:i-p-1+m]; y[i:i+m]=damp*(a*(1-.5*fr-.12)+b*(.5*fr+.12)); i+=m
-    y=y[:n]; t=np.arange(n)/SR; return y*np.minimum(1,(d-t)/.05)
-def marimba(f,d=1.1): t=tt(d); return (np.sin(2*np.pi*f*t)*np.exp(-t*5.5)+.30*np.sin(2*np.pi*f*3.93*t)*np.exp(-t*18)+.08*np.sin(2*np.pi*f*9.2*t)*np.exp(-t*45))*np.minimum(1,t/.0015)
-def bell(f,d=2.4): t=tt(d); return sum(a*np.sin(2*np.pi*f*r*t)*np.exp(-t*k) for r,a,k in((1,1,2.0),(2,.42,2.9),(3.01,.20,4.2),(4.2,.09,6.5)))*np.minimum(1,t/.003)*np.minimum(1,(d-t)/.05)
-def bass(f,d): t=tt(d); e=np.minimum(1,t/.006)*np.exp(-t*1.9)*np.minimum(1,(d-t)/.04); return (np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)+.12*np.sin(6*np.pi*f*t))*e
-def kick(): t=tt(.32); return np.sin(2*np.pi*(48*t+ (120-48)*(1-np.exp(-t*34))/34))*np.exp(-t*13)+.15*band(noise(.32),1800,5000)*np.exp(-t*220)
-def snap(): t=tt(.16); return band(noise(.16),1300,3400)*(np.exp(-t*55)+.7*np.exp(-np.abs(t-.011)*260))
-def shake(d=.07): t=tt(d); return band(noise(d),5200,11500)*np.sin(np.pi*np.minimum(1,t/d))**1.5
-def tok(p=150,d=.2,w=1.): t=tt(d); return np.sin(2*np.pi*(p*t-p*.18*t*t/d))*np.exp(-t*34)+.35*w*band(noise(d),500,2200)*np.exp(-t*75)
-def clack(): t=tt(.12); return band(noise(.12),1500,5200)*np.exp(-t*110)+.6*np.sin(2*np.pi*230*t)*np.exp(-t*70)+.7*np.roll(band(noise(.12),2400,6500)*np.exp(-t*160),int(.028*SR))
-def grains(d,lo,hi,rate,size): # something pouring
-    n=int(d*SR); g=(rs.random(n)<rate/SR).astype(np.float32)*rs.uniform(.25,1,n).astype(np.float32); g=np.convolve(g,np.exp(-np.arange(size*5)/size),'full')[:n]; t=np.arange(n)/SR; x=band(noise(d)[:n]*(.06+g),lo,hi); return x/np.abs(x).max()*np.minimum(1,t/.05)*np.minimum(1,(d-t)/.16)
-def whoosh(d,lo,hi,peak=.6): t=tt(d); u=t/d; e=np.where(u<peak,(u/peak)**2,((1-u)/(1-peak))**1.6); return band(noise(d),lo,hi)*e
-def hum(d,k=1): t=tt(d); return (np.sin(2*np.pi*120*t)+.5*np.sin(2*np.pi*240*t+1)+.25*np.sin(2*np.pi*360*t)+.12*band(noise(d),2000,5000))*k
-at=lambda w,**q:[e for e in EV if e['what']==w and all(e.get(k)==v for k,v in q.items())]; T=lambda w,**q:at(w,**q)[0]['t']
-ON,OFF,SIGN,AMB=T('lights'),T('off'),T('sign'),T('amber')
+# The film's soundtrack, made here from scratch: a quiet piano, a soft pad and bass at 88 beats a minute,
+# and a small real-world sound for everything that happens. Times come from events.json, which film.html wrote.
+import json, sys, time as clock, wave, functools, numpy as np
+E = json.load(open('events.json')); B = E['beat']; END = E['end']; SR = 48000; L = int(END * SR) + 1
+rs = np.random.default_rng(7); hz = lambda m: 440 * 2 ** ((m - 69) / 12); time = lambda d: np.arange(int(d * SR)) / SR
+bus = {k: np.zeros((L, 2), np.float32) for k in ('dry', 'room')}
 
-# ---------------- in the dark: sneaking about
-t=tt(ON+.1); add('fx',(np.sin(2*np.pi*58*t)+.4*np.sin(2*np.pi*116*t))*np.minimum(1,t/.6)*np.minimum(1,(ON-t).clip(0)/.05),0,.022)
-add('fx',clack(),T('click'),.34,-.1)
-for b,m in((0,45),(1,45),(2,48),(3,44),(4,45),(5,45),(6,43)): 
-    s=1.25-B*0+b*B; 
-    if s<4.2: add('band',pluck(note(m),.32,.25,.985),s,.30,-.15); add('band',shake(.05),s+B/2,.035,.3)
-add('band',pluck(note(69),.22,.5,.975),T('potato')-.28,.26,-.1); add('band',pluck(note(75),.30,.5,.975),T('potato'),.30,-.1) # the potato's double take
-for e in at('bag'): k=e['i']; add('fx',band(noise(.16),900,4200)*np.exp(-tt(.16)*30),e['t']-.02,.10,-.15+.15*k); add('band',marimba(note((57,60,64)[k]),.8),e['t'],.26,-.15+.15*k); add('band',pluck(note((45,48,52)[k]),.7,.3),e['t'],.24)
-add('fx',whoosh(.6,500,5000,.97),ON-.6,.16)
+def add(sig, at, gain=1.0, pan=0.0, wet=0.35):
+    i = int(round(at * SR)); n = min(len(sig), L - i)
+    if i < 0 or n <= 0: return
+    s = sig[:n] if sig.ndim == 2 else np.stack([sig[:n] * np.cos((pan + 1) * np.pi / 4), sig[:n] * np.sin((pan + 1) * np.pi / 4)], 1) * 1.3
+    bus['dry'][i:i + n] += s * gain; bus['room'][i:i + n] += s * gain * wet
+def band(x, lo, hi):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X * np.exp(-(np.log(np.maximum(f, 1) / np.sqrt(lo * hi)) / (np.log(hi / lo) / 2)) ** 4), len(x)).astype(np.float32)
+noise = lambda d: rs.standard_normal(int(d * SR)).astype(np.float32)
 
-# ---------------- lights on: the band
-CH=[(ON,'C'),(7.5,'F'),(8.75,'C'),(10,'G'),(11.25,'C'),(12.5,'Am'),(13.75,'F'),(15,'C'),(16.25,'F'),(17.5,'G'),(18.75,'Am'),(20,'Em'),(AMB,'F'),(21.875,'G'),(22.5,'C'),(23.75,'F'),(25,'Am'),(25.625,'F'),(26.25,'G'),(SIGN,'C'),(28.125,'F'),(28.75,'C'),(OFF,None)]
-V=dict(C=(48,[60,64,67,72],[64,67,72,76]),F=(41,[60,65,69,72],[65,69,72,77]),G=(43,[59,62,67,71],[62,67,71,74]),Am=(45,[60,64,69,72],[64,69,72,76]),Em=(40,[59,64,67,71],[64,67,71,76]))
-def chord(s): 
-    c=[n for a,n in CH if a<=s+1e-4][-1]; return V[c]
-steps=int(round((OFF-ON)/(B/4)))
-for i in range(steps):
-    s=ON+i*B/4; q=i%16; sw=.018 if i%2 else 0; h=(rs.random()-.5)*.006; s2=s+sw+h; r,uke,mar=chord(s)
-    calm=18.75<=s<20.6; build=25<=s<SIGN; dinner=22.5<=s<25; quiet=8.75<=s<11.2
-    if q in(0,6,8,14) and not calm: add('band',bass(note(r if q in(0,8) else r+(7 if q==6 else 12)),B*(1.1 if q in(0,8) else .55)),s,.27)
-    if calm and q in(0,8): add('band',bass(note(r),B*1.8),s,.22)
-    if q in(0,8,10) and not calm and not quiet and not dinner: add('band',kick(),s,.42)
-    if q in(0,8) and(quiet or dinner): add('band',kick(),s,.32)
-    if q in(4,12) and not calm and not quiet: add('band',snap(),s,.24,.12)
-    if not calm: add('band',shake(.05+.02*(i%4==2)),s2,.075 if i%4==2 else .034,.35)
-    if q in(0,3,6,8,11,14) and not calm: # strum: down on the beat, up off it
-        order=uke if q in(0,8,6) else uke[::-1]
-        for k,m in enumerate(order): add('band',pluck(note(m),.55 if q!=0 else .8,.6,.991),s2+k*.011,.105 if q in(0,8) else .078,-.32)
-    if calm and i%2==0: add('band',marimba(note(mar[(i//2)%4]),.7),s2,.085,.25)
-    if build and i%2==0: add('band',marimba(note(mar[(i//2)%4]+(12 if s>26.2 else 0)),.5),s2,.07+.012*(i-120)/8 if i>120 else .07,.25)
-# a tune, whenever nobody is busy
-def tune(start,seq,g=.15):
-    for b,m in seq: add('band',marimba(note(m),1.0),start+b*B,g,.18); add('band',bell(note(m+12),.7),start+b*B,g*.16,.3)
-tune(8.75,[(.0,76),(.75,79),(1.5,81),(2,79),(3,74),(3.5,71)],.12); tune(22.5,[(0,76),(.75,79),(1.5,81),(2,84),(2.75,81),(3.25,79)],.15); tune(SIGN+B,[(0,84),(.75,83),(1.5,79),(2,76),(2.5,79),(3,84)],.13)
+@functools.lru_cache(None)
+def piano(m, d=3.0, v=0.6): # hammers wrapped in felt: few overtones, a soft knock, two strings a hair apart
+    f = hz(m); t = time(d); out = []
+    for det in (-0.35, 0.35):
+        y = np.zeros(len(t))
+        for n in range(1, 13):
+            fn = f * n * np.sqrt(1 + 0.00035 * n * n) * 2 ** (det * (1 + 0.2 * n) / 1200 * 2)
+            if fn > 10000: break
+            a = n ** -1.15 * np.exp(-(n - 1) * (0.62 - 0.52 * v)); k = (0.55 + 0.0011 * f) * (1 + 0.30 * (n - 1))
+            y += a * np.sin(2 * np.pi * fn * t + rs.uniform(0, 0.6)) * (0.72 * np.exp(-t * k * 1.9) + 0.28 * np.exp(-t * k * 0.45))
+        out.append(y)
+    knock = band(noise(d), 120, 700) * np.exp(-t * 70) * 0.10
+    e = np.minimum(1, t / (0.007 - 0.003 * v)) * np.minimum(1, (d - t) / 0.25)
+    return np.stack([out[0] + 0.35 * out[1] + knock, out[1] + 0.35 * out[0] + knock], 1).astype(np.float32) * e[:, None]
+def pad(notes, d): # slow strings-like chord under everything
+    t = time(d); e = np.minimum(1, t / 0.9) ** 1.5 * np.minimum(1, (d - t) / 0.9) ** 1.5; y = np.zeros((len(t), 2))
+    for m in notes:
+        for side in (0, 1):
+            for c in (-5, 0, 6):
+                f = hz(m) * 2 ** ((c + rs.uniform(-1.5, 1.5)) / 1200); ph = rs.uniform(0, 6.28, 3); wob = 1 + 0.12 * np.sin(2 * np.pi * rs.uniform(0.11, 0.23) * t + ph[2])
+                y[:, side] += wob * (np.sin(2 * np.pi * f * t + ph[0]) + 0.26 * np.sin(4 * np.pi * f * t + ph[1]) + 0.07 * np.sin(6 * np.pi * f * t))
+    return (y / len(notes) / 3 * e[:, None]).astype(np.float32)
+def bass(m, d): t = time(d); f = hz(m); return (np.sin(2 * np.pi * f * t) + 0.22 * np.sin(4 * np.pi * f * t)) * np.minimum(1, t / 0.03) * np.exp(-t * 0.55) * np.minimum(1, (d - t) / 0.12)
+def kick(): t = time(0.34); return np.sin(2 * np.pi * (46 * t + 44 * (1 - np.exp(-t * 30)) / 30)) * np.exp(-t * 11) * np.minimum(1, t / 0.003)
+def brush(d=0.09): t = time(d); return band(noise(d), 3200, 9000) * np.sin(np.pi * np.minimum(1, t / d)) ** 2
+def bell(m, d=2.6): t = time(d); f = hz(m); return sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * k) for r, a, k in ((1, 1, 1.7), (2.0, 0.30, 2.8), (3.01, 0.10, 4.5))) * np.minimum(1, t / 0.006) * np.minimum(1, (d - t) / 0.2)
+def setdown(p, ring): # a full glass jar put down on a firm mat
+    t = time(0.5); y = np.sin(2 * np.pi * (p * t - p * 0.25 * t * t)) * np.exp(-t * 32) + 0.30 * band(noise(0.5), 250, 1400) * np.exp(-t * 70)
+    return y + sum(a * np.sin(2 * np.pi * ring * r * t) * np.exp(-t * k) for r, a, k in ((1, 0.085, 26), (1.62, 0.05, 34), (2.41, 0.03, 45)))
+def rustle(d, lo, hi, peak=0.5): t = time(d); u = t / d; return band(noise(d), lo, hi) * np.where(u < peak, u / peak, (1 - u) / (1 - peak)) ** 1.6
 
-# ---------------- lights on
-add('fx',clack(),ON,.5); add('band',kick(),ON,.35)
-for m,g in((60,.13),(67,.11),(72,.12),(76,.10)): add('band',bell(note(m),1.8),ON,g,(m-68)/20)
-PENT=[60,62,64,67,69,72,74,76,79,81,84]
-for j,e in enumerate(sorted(at('tidy'),key=lambda e:e['t'])): # ninety-one things finding their place
-    k=min(10,int(e['x']*7)+(3-e['row'])*2); add('fx',tok(120+rs.random()*120+(3-e['row'])*40,.12),e['t'],.055+.012*min(4,e['w']/2),e['x']*1.5-.75)
-    if j%4==0: add('fx',marimba(note(PENT[k]+12),.5),e['t'],.055,e['x']*1.5-.75)
-add('fx',whoosh(1.2,300,2600,.55),ON+.35,.16)
-# the liner
-s=T('slide'); add('fx',whoosh(.92,350,2300,.35),s,.36,.35); add('fx',tok(95,.3),s+.70,.42)
-g=T('glow'); t=tt(.62); add('fx',np.sin(2*np.pi*np.cumsum(note(72+7*(t/.62)))/SR)*np.sin(np.pi*t/.62)**1.4,g,.085); add('fx',bell(note(79),1.4),g+.55,.13,.15)
-# scanning and landing
-for e in at('scan'): 
-    t=tt(.085); 
-    for k,f in enumerate((1568,2093)): add('fx',np.sin(2*np.pi*f*t)*np.sin(np.pi*t/.085)**.6,e['t']-.05+k*.075,.05,.1)
-for e in at('land'): k=e['i']; p=-.5+.25*k; add('fx',tok(135,.24),e['t'],.5,p); add('fx',marimba(note((72,76,79,81,84)[k]),1.1),e['t'],.30,p); add('fx',whoosh(.5,500,2600,.7),e['t']-.52,.08,.3)
-# pouring
-for e in at('pour'): b=e['id']=='beans'; add('fx',grains(e['d']+.2,500 if b else 2600,3400 if b else 9000,260 if b else 2600,110 if b else 26),e['t']+.12,.26 if b else .24,-.05)
-for e in at('back'): add('fx',tok(140,.24),e['t']-.03,.40,0 if e['id']=='beans' else .2); add('fx',marimba(note(67 if e['id']=='beans' else 64),.9),e['t']-.03,.16)
-t0=T('pour',id='rice')+.5; add('fx',bell(note(83),.9),t0+.12,.075,.45); add('fx',bell(note(88),1.0),t0+.24,.065,.45) # the phone: rice is on the list
-# two nights
-for k in(0,1): add('fx',whoosh(.72,180,1100,.5),T('days')+.06+k*.69,.26,.2-.4*k)
-for k in range(int((AMB-C['days'])/(B/2))): add('fx',tok(900 if k%2 else 700,.05,.6),C['days']+k*B/2,.075,-.2)
-add('fx',bell(note(76),1.9),AMB,.25,-.1); add('fx',bell(note(72),2.1),AMB+B/2,.25,.1)
-# dinner
-t=tt(2.3); add('fx',band(noise(2.3),2500,8000)*np.minimum(1,t/.4)*np.minimum(1,(2.3-t)/.5)*(.7+.3*np.sin(t*9)),C['dinner'],.016)
-for q,m in((.62,72),(.92,79)): add('fx',tok(170,.2),C['dinner']+q,.36,.4); add('fx',marimba(note(m),.9),C['dinner']+q,.2,.4)
-# the sign: one light-up, once
-add('fx',whoosh(1.9,350,5200,.97),SIGN-1.85,.17)
-OFFS=[0,.42,.18,.58,.3,.5,.08,.66,.36]
-for i,o in enumerate(OFFS): s=SIGN+o*.55; t=tt(.3); add('fx',hum(.3)*(np.sin(t*61)>.1)*np.exp(-t*2),s,.045,(i-4)/6); add('fx',bell(note((72,76,79,84,79,76,88,84,91)[i]),1.1),s,.055,(i-4)/6)
-for m,g in((48,.16),(60,.14),(67,.12),(72,.14),(76,.13),(79,.11),(84,.09)): add('fx',bell(note(m),2.2),SIGN,g,(m-68)/26)
-d=END-SIGN; t=tt(d); add('fx',hum(d)*np.minimum(1,t/.5)*np.where(t>OFF-SIGN,2.2,1)*np.minimum(1,(d-t)/.35),SIGN,.0055)
-# goodnight
-add('fx',clack(),OFF,.5)
-for m,g in((60,.10),(67,.08),(76,.07)): add('band',bell(note(m),1.7),OFF,g)
-for k,e in enumerate(at('blink')): add('fx',pluck(note((81,88)[k]),.25,.7,.97),e['t']+.03,.24,.05)
+# ---- music. Each line: from beat, bass note, chord
+CHORDS = [(0, 41, (57, 60, 64, 67)), (4, 45, (55, 60, 64, 71)), (8, 38, (57, 60, 65, 69)), (12, 41, (57, 60, 64, 69)), (16, 40, (55, 60, 64, 67)), (20, 45, (57, 60, 64, 71)),
+          (24, 41, (57, 60, 64, 67)), (28, 43, (55, 60, 62, 67)), (32, 36, (55, 60, 64, 67)), (36, 41, (57, 60, 65, 69)), (38, 36, (55, 60, 64, 67))]
+LAST = END / B
+for i, (b, low, notes) in enumerate(CHORDS):
+    to = CHORDS[i + 1][0] if i + 1 < len(CHORDS) else LAST; d = (to - b) * B
+    add(pad(notes, d + 1.0), max(0, b * B - 0.35), 0.17, wet=0.5)
+    add(bass(low, min(d, 4 * B)), b * B, 0.15 if b < 8 else 0.22, wet=0.05)
+    if b >= 8 and to - b >= 4: add(bass(low, 1.4 * B), (b + 2.5) * B, 0.15, wet=0.05)
+    for k, m in enumerate(notes): add(piano(m, 3.2, 0.42), b * B + k * 0.016, 0.075, wet=0.45)
+chord = lambda b: [c for c in CHORDS if c[0] <= b + 1e-6][-1][2]
+for i in range(int(8 * 2), int(31 * 2)): # a light, even figure while the shelf fills up
+    b = i / 2; c = chord(b); m = (c[0], c[2], c[1], c[3], c[2], c[3], c[1], c[2])[i % 8] + 12; swell = 0.5 + 0.5 * min(1, (b - 8) / 6)
+    add(piano(m, 1.5, 0.35), b * B + rs.uniform(-0.004, 0.004), 0.050 * swell * (1.25 if i % 4 == 0 else 1), 0.25 if i % 2 else -0.25, wet=0.5)
+for b, m, v in ((0.5, 76, .55), (2, 79, .5), (3, 76, .45), (5, 72, .5), (6, 74, .5), (7, 71, .45), (9, 72, .5), (10, 77, .5), (11, 76, .45), (24.5, 72, .5), (25.5, 76, .55), (27, 79, .55), (28.5, 79, .5), (29.5, 77, .5), (30.5, 74, .5),
+                (32, 79, .62), (33, 84, .62), (34.5, 83, .55), (35.5, 79, .5), (36, 81, .55), (37, 77, .5), (38, 76, .55)): add(piano(m, 3.4, v), b * B, 0.15, 0.08, wet=0.5)
+for i in range(12 * 2, 31 * 2): # soft time-keeping
+    b = i / 2
+    if 20 <= b < 22: continue
+    if i % 4 == 0: add(kick(), b * B, 0.20, wet=0.03)
+    add(brush(0.10 if i % 4 == 2 else 0.06), b * B, 0.075 if i % 4 == 2 else 0.034, 0.2, wet=0.3)
 
-# ---------------- mix
-n=np.arange(L)/SR; duck=np.ones(L)
-for e in at('land')+at('pour'): duck-= .16*np.exp(-((n-e['t']-.08)/.16)**2)
-bus['band']*=duck[:,None]
-def room(x,sec,k,seed):
-    q=np.random.default_rng(seed); r=np.arange(int(sec*SR))/SR; nf=2**int(np.ceil(np.log2(L+len(r)))); out=np.zeros_like(x)
-    for c in(0,1): ir=q.standard_normal(len(r)).astype(np.float32)*np.exp(-r*6.9/sec); ir=band(ir,250,7000); ir/=np.sqrt((ir**2).sum()); out[:,c]=np.fft.irfft(np.fft.rfft(x[:,c],nf)*np.fft.rfft(ir,nf),nf)[:L]
-    return x+out*k
-mix=room(bus['band'],.7,.16,3)*.92+room(bus['fx'],1.0,.17,4)
-X=np.fft.rfft(mix,axis=0); f=np.fft.rfftfreq(L,1/SR); X*=(1/np.sqrt(1+(34/np.maximum(f,1))**6))[:,None]; mix=np.fft.irfft(X,L,axis=0).astype(np.float32)
-mix*=np.minimum(1,(END-n)/.12).clip(0)[:,None]
-drive=1.0/np.quantile(np.abs(mix),.9995); mix=np.tanh(mix*drive*.95); mix*=.89/np.abs(mix).max()
-w=wave.open('film.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype('<i2').tobytes()); w.close()
+print('music', round(clock.process_time(), 1), 's', flush=True)
+# ---- what you see
+t0 = E['cut']['story'][0]; add(rustle(E['stop'] - t0 + 0.1, 500, 3800, 0.78), t0 - 0.05, 0.035, -0.1); add(setdown(92, 900), E['stop'], 0.26, -0.1)
+for m, g in ((76, .075), (83, .05)): add(bell(m), E['light'], g, 0.1, wet=0.7)
+for i, (t, r) in enumerate(zip(E['land'], E['read'])):
+    add(setdown((128, 112, 120, 134, 140)[i], (2100, 1750, 1900, 2350, 2050)[i]), t, 0.26, -0.5 + i * 0.2)
+    add(bell((76, 79, 81, 84, 88)[i], 0.9), t + 0.10, 0.045, 0.45, wet=0.6)
+for i, (u, d) in enumerate(zip(E['lift'], E['back'])):
+    add(rustle(0.22, 900, 5000), u, 0.018, -0.4 + i * 0.2); add(setdown((128, 112, 134, 140)[i], (2100, 1750, 2350, 2050)[i]), d - 0.04, 0.17, (-0.5, -0.3, 0.1, 0.3)[i])
+for m, g in ((69, .085), (76, .05), (57, .06)): add(bell(m, 3.4), E['amber'], g, 0, wet=0.8)
+add(bell(84, 0.8), E['meals'], 0.035, 0.45, wet=0.6)
+for i, t in enumerate(E['kits']): add(bell((72, 76, 79, 84)[i], 1.2), t + 0.1, 0.035, -0.45 + i * 0.3, wet=0.6)
+click = lambda: band(noise(0.1), 1200, 4200) * np.exp(-time(0.1) * 120) + 0.5 * np.sin(2 * np.pi * 180 * time(0.1)) * np.exp(-time(0.1) * 60)
+add(click(), E['sign'], 0.12, wet=0.5); d = END - E['sign']; t = time(d); add((np.sin(2 * np.pi * 120 * t) + 0.4 * np.sin(2 * np.pi * 240 * t)) * np.minimum(1, t / 0.7), E['sign'], 0.0035, wet=0.2)
+add(rustle(0.8, 300, 2600, 0.6), E['band'], 0.022, wet=0.5)
 
-# ---------------- check: loudness by section, and that each sound starts where its picture does
-m=mix.mean(1); db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
-names=list(C); print(' '.join(f"{a} {db(m[int(C[a]*SR):int(C[b]*SR)]):.1f}" for a,b in zip(names,names[1:])),'| peak',round(float(np.abs(mix).max()),3))
-fx=bus['fx'].mean(1); hop=48; env=np.sqrt(np.convolve(fx**2,np.ones(240)/240,'same')[::hop]); 
-for w_,o in(('click',0),('lights',0),('land',0),('back',-.03),('amber',0),('off',0),('sign',0)):
-    for e in at(w_): i=int((e['t']+o)*1000); seg=env[max(0,i-60):i+90]; rise=np.diff(seg); print(w_,round(e['t'],2),'starts',f"{int(np.argmax(rise))-60:+d} ms",end='; ')
+# ---- a medium room around it, then an even, quiet level
+n = int(2.2 * SR); tt = np.arange(n) / SR; ir = np.stack([band(rs.standard_normal(n).astype(np.float32), 180, 5200) for _ in (0, 1)], 1) * np.exp(-tt * 3.4)[:, None]; ir[:int(0.018 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
+N = 1 << int(np.ceil(np.log2(L + n))); wet = np.stack([np.fft.irfft(np.fft.rfft(bus['room'][:, c], N) * np.fft.rfft(ir[:, c], N), N)[:L] for c in (0, 1)], 1)
+mix = bus['dry'] + wet * 0.55; f = np.fft.rfftfreq(L, 1 / SR); cut = 1 / np.sqrt(1 + (32 / np.maximum(f, 0.1)) ** 6) * (1 - 0.22 * np.exp(-(np.log2(np.maximum(f, 1) / 300) / 0.9) ** 2)) * (1 + 0.75 / (1 + (1900 / np.maximum(f, 1)) ** 2)) # less mud, more air
+mix = np.stack([np.fft.irfft(np.fft.rfft(mix[:, c]) * cut, L) for c in (0, 1)], 1)
+sweep = lambda x, w: (lambda c: (c[w:] - c[:-w]) / w)(np.cumsum(np.concatenate([[0.0], np.pad(x, (w // 2, w - w // 2 - 1), 'edge')])))
+loud = np.sqrt(sweep((mix ** 2).mean(1), int(0.4 * SR)).clip(0)); level = np.sqrt(np.mean(loud[loud > loud.max() * 0.1] ** 2)); mix *= 0.115 / level
+peak = np.abs(mix).max(1); need = np.minimum(1, 0.82 / np.maximum(peak, 1e-6)); k = 96; m = np.pad(need, (0, -L % k), constant_values=1).reshape(-1, k).min(1); m = np.minimum.reduce([np.roll(m, s) for s in range(-4, 5)])
+need = sweep(np.repeat(m, k)[:L], 3 * k); mix *= need[:, None]
+t = np.arange(L) / SR; mix *= (np.minimum(1, t / 0.05) * np.minimum(1, (END - t) / 1.6).clip(0) ** 1.3)[:, None]
+w = wave.open('sound.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix.clip(-1, 1) * 32767).astype('<i2').tobytes()); w.close()
+db = lambda x: 20 * np.log10(max(x, 1e-9)); print('length', round(L / SR, 2), 'peak', round(db(np.abs(mix).max()), 1), 'dB, level', round(db(np.sqrt((mix ** 2).mean())), 1), 'dB, quietest gain', round(float(need.min()), 2))
+S = np.abs(np.fft.rfft(mix.mean(1))) ** 2; tot = S.sum(); print({f'{a}-{b} Hz': f'{100 * S[(f >= a) & (f < b)].sum() / tot:.1f}%' for a, b in ((20, 80), (80, 250), (250, 800), (800, 2500), (2500, 6000), (6000, 16000))})
+print('level by second', [round(db(np.sqrt((mix[i * SR:(i + 1) * SR] ** 2).mean()))) for i in range(int(END))])
+
+if 'show' in sys.argv: # a picture of the sound: time across, pitch up, one white line for each thing that happens
+    from PIL import Image
+    H, hop = 4096, int(SR / 60); win = np.hanning(H); m = mix.mean(1); cols = [np.abs(np.fft.rfft(m[i:i + H] * win)) for i in range(0, L - H, hop)]; A = 20 * np.log10(np.array(cols).T + 1e-6)
+    rows = np.geomspace(40, 16000, 420) / (SR / H); im = np.stack([A[int(r)] for r in rows])[::-1]; im = ((im + 45) / 75).clip(0, 1) * 255; rgb = np.stack([im, im * 0.75, 255 - im * 0.6], -1) * (im[..., None] / 255) ** 0.6
+    for t in [*E['land'], *E['back'], E['stop'], E['light'], E['amber'], E['sign']]: rgb[:26, min(rgb.shape[1] - 1, int(t * 60))] = 255
+    Image.fromarray(rgb.astype(np.uint8)).save('sound.png')

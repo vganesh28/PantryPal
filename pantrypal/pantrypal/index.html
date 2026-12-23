@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PantryPal: the smart liner for the shelves you already own</title>
+  <meta name="description" content="PantryPal tracks your food, tells you what to use first and writes your grocery list. Kits from $179 with free shipping.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PantryPal">
+  <meta property="og:title" content="PantryPal: know what you have, cook what you love">
+  <meta property="og:description" content="The smart liner for the shelves you already own. Kits from $179 with free shipping.">
+  <meta property="og:url" content="https://vganesh28.github.io/PantryPal/pantrypal/pantrypal/">
+  <meta property="og:image" content="https://vganesh28.github.io/PantryPal/pantrypal/pantrypal/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/story.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script src="js/store-data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/app-screens.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/story.js" defer></script>
+  <script src="js/shop.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="bar">Free shipping on every kit, and the app is included.</p>
+
+  <header class="header" data-header>
+    <div class="wrap header-in">
+      <a class="logo" href="#top"><img src="assets/brand/logo.svg" width="170" height="38" alt="PantryPal, back to the top"></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#how-it-works">How it works</a>
+        <a href="#app">App</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="icon-link" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener" aria-label="PantryPal on Instagram, opens in a new tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="cart-btn" href="#checkout" data-open-cart><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"/></svg><span>Cart</span> <b data-cart-count>0</b></a>
+        <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Opening: the name in lights over a stocked shelf, and the offer on the counter below -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-shelf">
+        <picture><source media="(max-width: 760px)" srcset="assets/img/hero-phone-off.webp"><img src="assets/img/hero-off.webp" width="2880" height="931" alt="" fetchpriority="high"></picture>
+        <picture class="hero-lit"><source media="(max-width: 760px)" srcset="assets/img/hero-phone.webp"><img src="assets/img/hero.webp" width="2880" height="931" alt="The PantryPal name in lit letters above an oak shelf. Jars, cans and boxes stand on three smart liners with a green light along the front." fetchpriority="high"></picture>
+      </div>
+      <div class="wrap hero-offer">
+        <h1 id="hero-title">Know what you have. <span>Cook what you love!</span></h1>
+        <div class="hero-buy">
+          <p>PantryPal is a smart liner for the shelves you already own. It tracks your food, tells you what to use first and writes your grocery list.</p>
+          <div class="btn-row"><a class="btn" href="#shop">Shop kits</a><a class="btn btn-line" href="#how-it-works">See how it works</a></div>
+        </div>
+      </div>
+      <nav class="range" aria-label="Kits">
+        <ul class="wrap">
+          <li><a href="#kit" data-pick="starter"><img src="assets/img/kit-starter-small.webp" width="72" height="72" alt=""><span><b>Starter Kit</b><small>2 shelves</small></span><i data-price="starter">$179</i></a></li>
+          <li><a href="#kit" data-pick="standard"><img src="assets/img/kit-standard-small.webp" width="72" height="72" alt=""><span><b>Standard Kit</b><small>3 shelves</small></span><i data-price="standard">$199</i></a></li>
+          <li><a href="#kit" data-pick="family"><img src="assets/img/kit-family-small.webp" width="72" height="72" alt=""><span><b>Family Kit</b><small>5 shelves</small></span><i data-price="family">$299</i></a></li>
+          <li><a href="#kit" data-pick="walkin"><img src="assets/img/kit-walkin-small.webp" width="72" height="72" alt=""><span><b>Walk-In Kit</b><small>8 shelves</small></span><i data-price="walkin">$499</i></a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- How it works: one shelf, played by scrolling. It ends on a shelf and an app people can try. -->
+    <section class="story is-still" id="how-it-works" data-nav="how-it-works" data-story aria-labelledby="how-title">
+      <div class="story-stage" data-stage>
+        <div class="story-view" data-view>
+          <img class="story-still" src="assets/story/still.webp" width="1600" height="900" loading="lazy" alt="Five labeled jars of food standing on a white PantryPal liner on an oak shelf" data-story-still>
+          <canvas class="story-canvas" data-canvas aria-hidden="true"></canvas>
+          <div class="story-hits" data-hits hidden>
+            <button type="button" data-use="pasta">Use some pasta</button>
+            <button type="button" data-use="tomato">Use some tomato sauce</button>
+            <button type="button" data-use="oats">Use some oats</button>
+            <button type="button" data-use="beans">Use some black beans</button>
+            <button type="button" data-use="rice">Use some rice</button>
+          </div>
+        </div>
+        <div class="story-copy" data-copy-box>
+          <div class="step is-on" data-step="0"><h2 id="how-title">How PantryPal works</h2><p>One liner, one shelf and a week of groceries.</p></div>
+          <div class="step" data-step="1"><h3>Slide it onto a shelf.</h3><p>The liner lies flat on the shelf you have. There's nothing to drill and nothing to mount.</p></div>
+          <div class="step" data-step="2"><h3>Put the groceries away.</h3><p>A camera in the front edge reads each barcode, so there's nothing to type.</p></div>
+          <div class="step" data-step="3"><h3>Cook like you normally do.</h3><p>Four weight sensors measure what you take, so the app always knows how much is left.</p></div>
+          <div class="step" data-step="4"><h3>Amber means use it soon.</h3><p>When something gets close to its date, the light changes and the app suggests a meal that uses it.</p></div>
+          <div class="step" data-step="5"><h3>Try it yourself.</h3><p>Tap a jar to use some, or cook a meal in the app.<span class="step-more"> The shelf and the grocery list keep up.</span></p></div>
+        </div>
+        <div class="story-do" data-do><button class="btn" type="button" data-app-skip>Skip ahead 5 days</button><button class="btn btn-line" type="button" data-app-restock>Restock the shelf</button></div>
+        <div class="phone" data-phone role="group" aria-label="The PantryPal app"></div>
+        <p class="story-bar" aria-hidden="true"><i data-story-bar></i></p>
+      </div>
+      <span class="story-end" id="app" data-nav="app"></span>
+    </section>
+
+    <!-- The app's screens. js/app.js draws what's on the phones. -->
+    <section class="does" aria-label="What the app does">
+      <ul class="wrap shots" tabindex="0">
+        <li class="shot"><div><h3>See what's left</h3><p>Every item and how much of it you have, from the store, your desk or the couch.</p></div>
+          <div class="phone" data-screen="pantry" role="img" aria-label="The Pantry screen, with a photo of every item and how full it is. The tomato sauce needs using within 6 days."></div></li>
+        <li class="shot"><div><h3>Shop from a finished list</h3><p>When something runs low, it's already on your grocery list.</p></div>
+          <div class="phone" data-screen="grocery" role="img" aria-label="The Grocery list screen, with pasta, rice and granola added because they're running low, and eggs and spinach added by hand"></div></li>
+        <li class="shot"><div><h3>Cook what needs cooking</h3><p>Recipe ideas start with whatever is closest to its date.</p></div>
+          <div class="phone" data-screen="recipes" role="img" aria-label="The Recipes screen, starting with a tomato basil pasta that uses up the tomato sauce"></div></li>
+      </ul>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop" id="shop" data-nav="shop" aria-labelledby="shop-title">
+      <div class="wrap">
+        <div class="shop-head">
+          <div>
+            <h2 id="shop-title">Shop kits</h2>
+            <p class="lead">Count your shelves. Each one gets its own liner.</p>
+          </div>
+          <fieldset class="count" data-count>
+            <legend>How many shelves do you have?</legend>
+            <div class="count-in">
+              <label><input type="radio" name="shelves" value="1"><span>1</span></label>
+              <label><input type="radio" name="shelves" value="2"><span>2</span></label>
+              <label><input type="radio" name="shelves" value="3"><span>3</span></label>
+              <label><input type="radio" name="shelves" value="4"><span>4</span></label>
+              <label><input type="radio" name="shelves" value="5"><span>5</span></label>
+              <label><input type="radio" name="shelves" value="6"><span>6</span></label>
+              <label><input type="radio" name="shelves" value="7"><span>7</span></label>
+              <label><input type="radio" name="shelves" value="8"><span>8</span></label>
+            </div>
+            <p class="count-say" role="status" data-count-say></p>
+          </fieldset>
+        </div>
+
+        <ul class="kits">
+          <li class="kit" data-kit="starter">
+            <a class="kit-pic" href="#kit" data-pick="starter" tabindex="-1" aria-hidden="true"><img src="assets/img/kit-starter.webp" width="1000" height="1200" loading="lazy" alt=""></a>
+            <h3><a href="#kit" data-pick="starter">Starter Kit</a></h3>
+            <p class="kit-what">2 shelves, 1 camera</p>
+            <p class="kit-price"><b data-price="starter">$179</b> <span><span data-each="starter">$89.50</span> per shelf</span></p>
+            <button class="btn" type="button" data-add="starter"><span data-label>Add to cart</span><span class="sr-only">: Starter Kit</span></button>
+          </li>
+          <li class="kit" data-kit="standard">
+            <a class="kit-pic" href="#kit" data-pick="standard" tabindex="-1" aria-hidden="true"><img src="assets/img/kit-standard.webp" width="1000" height="1200" loading="lazy" alt=""></a>
+            <h3><a href="#kit" data-pick="standard">Standard Kit</a></h3>
+            <p class="kit-what">3 shelves, 2 cameras</p>
+            <p class="kit-price"><b data-price="standard">$199</b> <span><span data-each="standard">$66.33</span> per shelf</span></p>
+            <button class="btn" type="button" data-add="standard"><span data-label>Add to cart</span><span class="sr-only">: Standard Kit</span></button>
+          </li>
+          <li class="kit" data-kit="family">
+            <a class="kit-pic" href="#kit" data-pick="family" tabindex="-1" aria-hidden="true"><img src="assets/img/kit-family.webp" width="1000" height="1200" loading="lazy" alt=""></a>
+            <h3><a href="#kit" data-pick="family">Family Kit</a></h3>
+            <p class="kit-what">5 shelves, 3 cameras</p>
+            <p class="kit-price"><b data-price="family">$299</b> <span><span data-each="family">$59.80</span> per shelf</span></p>
+            <button class="btn" type="button" data-add="family"><span data-label>Add to cart</span><span class="sr-only">: Family Kit</span></button>
+          </li>
+          <li class="kit" data-kit="walkin">
+            <a class="kit-pic" href="#kit" data-pick="walkin" tabindex="-1" aria-hidden="true"><img src="assets/img/kit-walkin.webp" width="1000" height="1200" loading="lazy" alt=""></a>
+            <h3><a href="#kit" data-pick="walkin">Walk-In Kit</a></h3>
+            <p class="kit-what">8 shelves, 4 cameras</p>
+            <p class="kit-price"><b data-price="walkin">$499</b> <span><span data-each="walkin">$62.38</span> per shelf</span></p>
+            <button class="btn" type="button" data-add="walkin"><span data-label>Add to cart</span><span class="sr-only">: Walk-In Kit</span></button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- One kit up close -->
+    <section class="detail" id="kit" data-detail aria-labelledby="kit-title">
+      <div class="wrap detail-in">
+        <div class="spin" data-spin>
+          <img src="assets/img/kit-starter.webp" width="1000" height="1200" loading="lazy" alt="Starter Kit: a cabinet with two stocked shelves, a PantryPal liner on each" data-spin-still>
+          <canvas data-spin-canvas hidden aria-hidden="true"></canvas>
+          <div class="spin-turn"><label for="turn">Drag to look around</label><input type="range" id="turn" min="0" max="100" value="70" data-turn></div>
+        </div>
+        <div class="buy">
+          <h2 id="kit-title" data-kit-name>Starter Kit</h2>
+          <p class="buy-price"><b data-kit-price>$179</b> <span>Free shipping</span></p>
+          <p data-kit-about>For the two shelves you reach for most. A good fit for apartments and small pantries.</p>
+
+          <fieldset class="picks">
+            <legend>Kit</legend>
+            <div class="picks-in">
+              <label><input type="radio" name="kit" value="starter" checked><span><b>Starter</b> 2 shelves</span></label>
+              <label><input type="radio" name="kit" value="standard"><span><b>Standard</b> 3 shelves</span></label>
+              <label><input type="radio" name="kit" value="family"><span><b>Family</b> 5 shelves</span></label>
+              <label><input type="radio" name="kit" value="walkin"><span><b>Walk-In</b> 8 shelves</span></label>
+            </div>
+          </fieldset>
+
+          <label class="buy-plus"><input type="checkbox" data-plus><span><b data-plus-label>Add PantryPal+ for $3.99 a month</b> Weekly meal plans and one pantry for the whole household. Optional.</span></label>
+
+          <div class="buy-go">
+            <div class="stepper" role="group" aria-label="Quantity">
+              <button type="button" data-qty="-1" aria-label="One fewer" disabled>&minus;</button>
+              <output data-qty-out>1</output>
+              <button type="button" data-qty="1" aria-label="One more">+</button>
+            </div>
+            <button class="btn" type="button" data-add="starter" data-main-add><span data-label>Add to cart</span> <span class="buy-sum" data-sum>$179</span></button>
+          </div>
+          <noscript><p class="fine">The cart needs JavaScript. Turn it on in your browser, or email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</p></noscript>
+
+          <details class="fold" open>
+            <summary>What's included</summary>
+            <dl class="specs">
+              <div><dt>Smart liners</dt><dd data-fact="shelves">2</dd></div>
+              <div><dt>Weight sensors in each liner</dt><dd>4</dd></div>
+              <div><dt>Barcode cameras</dt><dd data-fact="cameras">1</dd></div>
+              <div><dt>PantryPal hub</dt><dd>1</dd></div>
+              <div><dt>Door sensor</dt><dd>1</dd></div>
+              <div><dt>Light strips</dt><dd data-fact="strips">1</dd></div>
+              <div><dt>Battery packs</dt><dd data-fact="batteries">1</dd></div>
+              <div><dt><span class="nowrap">USB-C</span> cable</dt><dd>1</dd></div>
+              <div><dt>PantryPal app</dt><dd>Free</dd></div>
+            </dl>
+          </details>
+          <details class="fold" id="fit">
+            <summary>Will it fit my shelf?</summary>
+            <form class="fit" data-fit>
+              <p>A liner is 24 inches wide, 14 inches deep and about an inch high. Measure one shelf to check.</p>
+              <div class="fit-in">
+                <div class="field"><label for="shelf-w">Width, in inches</label><input class="input" type="number" id="shelf-w" min="1" max="120" step="0.5" value="36" inputmode="decimal"></div>
+                <div class="field"><label for="shelf-d">Depth, in inches</label><input class="input" type="number" id="shelf-d" min="1" max="48" step="0.5" value="16" inputmode="decimal"></div>
+              </div>
+              <svg class="fit-view" data-fit-view aria-hidden="true"></svg>
+              <p class="fit-say" role="status" data-fit-say></p>
+            </form>
+          </details>
+          <details class="fold">
+            <summary>Shipping and returns</summary>
+            <p>Every kit ships free. To send one back, email us your order number and we'll set it up. Returned kits are refurbished and donated to local food pantries. <a href="#returns">How returns work</a></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's in the box -->
+    <section class="box" id="box" aria-labelledby="box-title">
+      <div class="box-view">
+        <img src="assets/img/box.webp" srcset="assets/img/box-1100.webp 1100w, assets/img/box.webp 2200w" sizes="100vw" width="2200" height="1240" loading="lazy" alt="The charcoal PantryPal box behind a liner, the hub, a battery pack, a door sensor, a coiled light strip and a USB-C cable">
+        <div class="wrap box-words">
+          <h2 id="box-title">What's in the box</h2>
+          <p>Every kit has all of these parts. Larger kits add liners and cameras.</p>
+        </div>
+        <ul class="box-parts">
+          <li style="--x: 31; --y: 78.5"><b>Smart liner</b> One for each shelf</li>
+          <li style="--x: 63.9; --y: 57"><b>Hub</b> Connects to the app</li>
+          <li style="--x: 77.3; --y: 57"><b>Battery pack</b> Recharges over <span class="nowrap">USB-C</span></li>
+          <li style="--x: 62; --y: 75.2"><b>Door sensor</b> Notices when the pantry opens</li>
+          <li style="--x: 74.7; --y: 79.4"><b>Light strip</b> Green or amber</li>
+          <li style="--x: 87.4; --y: 75.2"><b><span class="nowrap">USB-C</span> cable</b> Charges the battery</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- What's inside a liner -->
+    <section class="inside" id="inside" aria-labelledby="inside-title">
+      <div class="wrap inside-head">
+        <h2 id="inside-title">What's inside a liner</h2>
+        <p class="lead">It's 24 by 14 inches and about an inch high. The top is flat, so food stands right on it. The parts that do the work sit underneath.</p>
+      </div>
+      <div class="inside-view">
+        <img src="assets/img/inside.webp" srcset="assets/img/inside-1100.webp 1100w, assets/img/inside.webp 2200w" sizes="100vw" width="2200" height="1520" loading="lazy" alt="A liner with its white top lifted off. Inside the tray are four weight sensors, a circuit board, a battery pack and a light bar with a small camera in the middle.">
+        <svg class="inside-lines" viewBox="0 0 1100 760" aria-hidden="true">
+          <path d="M214 342H340L363 365M214 460H297M214 627H452L489 580M886 228H800M886 405H665L650 419M886 654H706L683 622"/>
+          <path class="is-light" d="M363 365L387 389M297 460H425L487 505M650 419L622 443"/>
+          <circle cx="389" cy="391" r="4.5"/><circle cx="488" cy="506" r="4.5"/><circle cx="490" cy="578" r="4.5"/><circle cx="798" cy="228" r="4.5"/><circle cx="621" cy="443" r="4.5"/><circle cx="682" cy="621" r="4.5"/>
+        </svg>
+        <ul class="inside-parts">
+          <li class="is-right" style="--ly: 30"><h3>Flat top</h3><p>Recycled plastic that wipes clean.</p></li>
+          <li class="is-right" style="--ly: 53.3"><h3>Battery pack</h3><p>Recharges over <span class="nowrap">USB-C</span>, so there's no cord on the shelf.</p></li>
+          <li class="is-right" style="--ly: 86"><h3>Status light</h3><p>Green or amber at a glance.</p></li>
+          <li class="is-left" style="--ly: 45"><h3>Four weight sensors</h3><p>One in each corner. They notice every scoop.</p></li>
+          <li class="is-left" style="--ly: 60.5"><h3>Barcode reader</h3><p>Decodes barcodes on the liner itself.</p></li>
+          <li class="is-left" style="--ly: 82.5"><h3>Camera</h3><p>Looks out from the front edge. No pictures leave your home.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The light -->
+    <section class="lights" id="light" aria-labelledby="light-title">
+      <div class="wrap">
+        <h2 id="light-title">One light tells you what you need to know</h2>
+        <div class="lights-in">
+          <figure><img src="assets/img/light-green.webp" width="1500" height="1130" loading="lazy" alt="The front edge of a liner glowing green under full jars"><figcaption><h3>Green means good</h3><p>Nothing on that shelf needs attention.</p></figcaption></figure>
+          <figure><img src="assets/img/light-amber.webp" width="1500" height="1130" loading="lazy" alt="The same edge glowing amber"><figcaption><h3>Amber means use it this week</h3><p>Something is close to its date. The app says which item, and what to make with it.</p></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="compare" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <h2 id="compare-title">Compare the kits</h2>
+        <div>
+          <table>
+            <caption class="sr-only">What each PantryPal kit includes and costs</caption>
+            <thead><tr><td></td><th scope="col">Starter<span> Kit</span></th><th scope="col">Standard<span> Kit</span></th><th scope="col">Family<span> Kit</span></th><th scope="col">Walk-In<span> Kit</span></th></tr></thead>
+            <tbody data-compare>
+              <tr><th scope="row">Shelves covered</th><td>2</td><td>3</td><td>5</td><td>8</td></tr>
+              <tr><th scope="row">Barcode cameras</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+              <tr><th scope="row">Light strips</th><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+              <tr><th scope="row">Battery packs</th><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+              <tr><th scope="row">Price per shelf</th><td>$89.50</td><td>$66.33</td><td>$59.80</td><td>$62.38</td></tr>
+              <tr class="is-price"><th scope="row">Price</th><td>$179</td><td>$199</td><td>$299</td><td>$499</td></tr>
+            </tbody>
+            <tfoot><tr><td></td>
+              <td><button class="btn" type="button" data-add="starter"><span data-label>Add<i> to cart</i></span><span class="sr-only">: Starter Kit</span></button></td>
+              <td><button class="btn" type="button" data-add="standard"><span data-label>Add<i> to cart</i></span><span class="sr-only">: Standard Kit</span></button></td>
+              <td><button class="btn" type="button" data-add="family"><span data-label>Add<i> to cart</i></span><span class="sr-only">: Family Kit</span></button></td>
+              <td><button class="btn" type="button" data-add="walkin"><span data-label>Add<i> to cart</i></span><span class="sr-only">: Walk-In Kit</span></button></td>
+            </tr></tfoot>
+          </table>
+        </div>
+        <p class="fine">Every kit also has a hub, a door sensor, a <span class="nowrap">USB-C</span> cable, the free app and free shipping.</p>
+      </div>
+    </section>
+
+    <!-- PantryPal+ -->
+    <section class="plus" id="plus" aria-labelledby="plus-title">
+      <div class="wrap plus-in">
+        <div class="plus-copy">
+          <h2 id="plus-title">PantryPal+ plans the week</h2>
+          <p class="lead">The free app tracks your food, warns you early, writes the grocery list and suggests recipes. PantryPal+ adds two things.</p>
+          <dl>
+            <div><dt>Meal plans</dt><dd>A week of dinners built around what's on your shelves, starting with what needs using first.</dd></div>
+            <div><dt>Household sharing</dt><dd>One pantry and one grocery list for everyone at home, so nobody buys a second jar of the same thing.</dd></div>
+          </dl>
+          <div class="btn-row"><button class="btn btn-white" type="button" data-add="plus"><span data-label>Add PantryPal+</span></button><p><b data-price="plus">$3.99</b> a month. Optional, and you can cancel anytime.</p></div>
+        </div>
+        <div class="phone" data-screen="plan" role="img" aria-label="The Plan screen with a week of dinners: tomato basil pasta on Monday, black bean rice bowls on Tuesday, pasta and bean soup on Wednesday, tomato rice on Thursday and Friday free"></div>
+      </div>
+    </section>
+
+    <!-- What wasted food costs -->
+    <section class="savings" id="savings" data-savings aria-labelledby="savings-title">
+      <div class="wrap savings-in">
+        <div>
+          <h2 id="savings-title">What wasted food costs you</h2>
+          <p class="lead">The average American throws out $728 of food a year. See what cutting that back is worth in your house.</p>
+          <div class="field"><label for="people">People at home <output for="people" data-out="people">4</output></label><input type="range" id="people" min="1" max="6" step="1" value="4"></div>
+          <div class="field"><label for="less">Waste cut by <output for="less" data-out="less">7%</output></label><input type="range" id="less" min="1" max="20" step="1" value="7"></div>
+        </div>
+        <div class="savings-say">
+          <dl role="status">
+            <div><dt><span data-out="who">A family of four throws out</span></dt><dd><b data-out="waste">$2,912</b> a year</dd></div>
+            <div><dt>You'd keep</dt><dd><b data-out="keep">$204</b> a year</dd></div>
+          </dl>
+          <div class="savings-bar" aria-hidden="true"><i data-out-bar></i></div>
+          <p data-out="payback">At that rate a $179 Starter Kit pays for itself in about 11 months.</p>
+          <p class="fine">The $728 per person is an <a href="https://www.epa.gov/land-research/estimating-cost-food-waste-american-consumers" target="_blank" rel="noopener">EPA estimate<span class="sr-only"> (opens in a new tab)</span></a>. Our goal this year is to cut what customers waste by 5 to 7 percent. What you save depends on what you'd have thrown out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Film -->
+    <section class="film" id="film" data-nav="" aria-labelledby="film-title">
+      <div class="wrap">
+        <h2 id="film-title">See it in 30 seconds</h2>
+        <div class="film-frame" data-film>
+          <video controls playsinline preload="none" poster="assets/video/film-poster.webp" width="1920" height="1080" aria-label="A short film. A liner slides onto a shelf, groceries arrive, meals get cooked and the light turns amber when the tomato sauce needs using.">
+            <source src="assets/video/pantrypal-film.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/pantrypal-film.vtt" srclang="en" label="English">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews: hidden until js/store-data.js has real ones -->
+    <section class="reviews" data-reviews hidden aria-labelledby="reviews-title">
+      <div class="wrap">
+        <h2 id="reviews-title">What customers say</h2>
+        <ul class="reviews-list" data-review-list></ul>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about" data-nav="about" aria-labelledby="about-title">
+      <img class="about-pic" src="assets/img/along.webp" srcset="assets/img/along-1100.webp 1100w, assets/img/along.webp 2200w" sizes="100vw" width="2200" height="1000" loading="lazy" alt="Looking along a stocked shelf, with jars and cans standing on a row of glowing liners">
+      <div class="wrap">
+        <div class="about-who">
+          <h2 id="about-title">About us</h2>
+          <div>
+            <p class="lead">PantryPal is a smart-home company founded in October 2026 to help families know what's in their pantry and how to use it.</p>
+            <p>We're a <a href="https://veinternational.org/" target="_blank" rel="noopener">Virtual Enterprise<span class="sr-only"> (opens in a new tab)</span></a> firm at Saint Joseph High School in Metuchen, New Jersey. Twenty students run it, and every one of us has a job, from hardware and sales to legal and payroll. It started with one problem: your phone can track a package across the country, but you still can't tell if you're out of rice.</p>
+          </div>
+        </div>
+
+        <div class="about-values">
+          <h3>What we expect of each other</h3>
+          <ul>
+            <li><h4>Honesty</h4><p>We act ethically and own our work, including the parts that go wrong.</p></li>
+            <li><h4>Diligence</h4><p>We're careful and consistent, and we stick with a problem until it's solved.</p></li>
+            <li><h4>Respect</h4><p>We're courteous, and we make room for every opinion.</p></li>
+            <li><h4>Communication</h4><p>We keep it clear, we cooperate and we share what we know.</p></li>
+          </ul>
+        </div>
+
+        <div class="team" id="team">
+          <h3>The team</h3>
+          <div class="team-in">
+            <section><h4>Leadership</h4><ul><li><b>Joey Guadanino</b>Chief Executive Officer</li></ul></section>
+            <section><h4>Technology</h4><ul><li><b>Vetrivelan Ganesh</b>Chief Technology Officer</li><li><b>Holden Gasparro</b>App and Hardware Developer</li></ul></section>
+            <section><h4>Sales</h4><ul><li><b>Rudra Patel</b>Chief Business Officer</li><li><b>Richard Ping</b>Director of Sales</li><li><b>Raghav Madala</b>Sales Representative</li></ul></section>
+            <section><h4>Accounting</h4><ul><li><b>Rishab Koneti</b>Head of Accounting</li><li><b>Adhrit Gupta</b>Staff Accountant</li></ul></section>
+            <section><h4>Marketing</h4><ul><li><b>Khilen Parikh</b>Chief Marketing Officer</li><li><b>Nikhil Joseph</b>Head of Marketing</li><li><b>Dylan Patterson</b>Marketing Intern</li><li><b>Mason Barasch</b>Marketing Intern</li></ul></section>
+            <section><h4>Operations</h4><ul><li><b>Aarav Shah</b>Chief Operating Officer</li><li><b>Mahaveer Koduri</b>Head of HR</li><li><b>Jainil Patel</b>Legal Counsel, Contracts</li><li><b>Mark Smith</b>Legal Counsel, Compliance</li></ul></section>
+            <section><h4>Finance</h4><ul><li><b>Arjun Sudhakar</b>Chief Financial Officer</li><li><b>Lucas Bernasky</b>Head of Finance</li><li><b>Adrian Kapka</b>Financial Analyst</li><li><b>Syed Adam Haider</b>Payroll and Budget Analyst</li></ul></section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions, returns and privacy -->
+    <section class="faq" id="faq" data-nav="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-in">
+        <div class="faq-side">
+          <h2 id="faq-title">Questions and answers</h2>
+          <p>Can't find yours? <a href="#contact">Ask us</a>.</p>
+          <nav aria-label="Topics">
+            <a href="#buying">Before you buy</a>
+            <a href="#using">Using it</a>
+            <a href="#orders">Orders</a>
+            <a href="#returns">Returns</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#store">About this store</a>
+          </nav>
+        </div>
+        <div class="faq-main">
+          <section id="buying" aria-labelledby="buying-title"><h3 id="buying-title">Before you buy</h3>
+            <details><summary>Which kit do I need?</summary><p>Count your shelves. The Starter Kit covers 2, Standard covers 3, Family covers 5 and Walk-In covers 8. Between sizes? Go up one and keep the spare liner.</p></details>
+            <details><summary>Will it fit my shelf?</summary><p>Each liner is 24 inches wide, 14 inches deep and about an inch high. It lies flat, with nothing to drill or mount. <a href="#fit">Check your shelf size</a></p></details>
+            <details><summary>What comes in the box?</summary><p>Smart liners, barcode cameras, the hub, a light strip, a door sensor, a rechargeable battery pack and a <span class="nowrap">USB-C</span> cable. <a href="#compare">Compare exact counts</a></p></details>
+            <details><summary>What is it made from?</summary><p>The liner is made from recycled plastic.</p></details>
+            <details><summary>What is PantryPal+?</summary><p>An optional upgrade for <span data-price="plus">$3.99</span> a month. It adds weekly meal plans and one shared pantry for everyone at home. You can cancel anytime. The app itself is free with every kit.</p></details>
+          </section>
+          <section id="using" aria-labelledby="using-title"><h3 id="using-title">Using it</h3>
+            <details><summary>How does it know what I have?</summary><p>As you put something away, a camera in the front edge reads its barcode. Four weight sensors in the liner then track how much is left.</p></details>
+            <details><summary>What do the light colors mean?</summary><p>Green means nothing needs attention. Amber means something should be used this week, and the app says which one.</p></details>
+            <details><summary>Do I have to keep it plugged in?</summary><p>No. It runs on a rechargeable battery pack that charges over <span class="nowrap">USB-C</span>, and it talks to the hub without wires.</p></details>
+            <details><summary>What does the app do?</summary><p>It shows what you have and when it expires, warns you before food goes bad, writes your grocery list and suggests meals from what's already there.</p></details>
+          </section>
+          <section id="orders" aria-labelledby="orders-title"><h3 id="orders-title">Orders</h3>
+            <details><summary>How do I order?</summary><p>Add a kit to your cart and check out. You get an order number and a receipt you can print.</p></details>
+            <details><summary>What does shipping cost?</summary><p>Nothing. Every kit ships free.</p></details>
+            <details data-if-warranty hidden><summary>Is there a warranty?</summary><p data-warranty></p></details>
+          </section>
+          <section id="returns" aria-labelledby="returns-title"><h3 id="returns-title">Returns</h3>
+            <details><summary>How do I send a kit back?</summary><p>Email <a href="mailto:pantrypalvei@gmail.com?subject=Return">pantrypalvei@gmail.com</a> with your order number and what went wrong, and we'll set it up. Pack everything that came in the box: liners, cameras, hub, light strip, door sensor, battery pack and cable. <span data-return-window hidden></span></p></details>
+            <details><summary>What happens to returned kits?</summary><p>We inspect each kit, refurbish it and donate it to a local food pantry through our Pantry Partner Program.</p></details>
+            <details><summary>How do refunds work?</summary><p>Payment on this site is simulated, so there's no card to refund. If the kit you got isn't the kit you ordered, <a href="#contact">tell us</a> and we'll fix it.</p></details>
+          </section>
+          <section id="privacy" aria-labelledby="privacy-title"><h3 id="privacy-title">Privacy</h3>
+            <details><summary>Does the camera record my kitchen?</summary><p>No. It reads the barcode of whatever goes past the front edge and decodes it on the liner itself. No pictures leave your home.</p></details>
+            <details><summary>What does this website keep?</summary><div><p>Your cart, your last receipt and what you type at checkout are saved in your own browser so the page works. They aren't sent to us or anyone else. There are no ads, no tracking and no cookies here. The contact form opens your own email app, so we only get what you choose to send.</p><p><button class="btn btn-line" type="button" data-forget>Clear what's saved in this browser</button> <span role="status" data-forgot></span></p></div></details>
+            <details><summary>Will you ask for my card number?</summary><p>Never. If a page that says it's PantryPal asks for a card, bank or government ID number, close it and <a href="#contact">tell us</a>.</p></details>
+          </section>
+          <section id="store" aria-labelledby="store-title"><h3 id="store-title">About this store</h3>
+            <details><summary>Is this a real store?</summary><p>PantryPal is a Virtual Enterprise firm, a company run by students at Saint Joseph High School in Metuchen, New Jersey. Orders and payments are simulated, so no real money changes hands.</p></details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" data-nav="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-in">
+        <div>
+          <h2 id="contact-title">Contact us</h2>
+          <p class="lead">Fill this in and we'll open your email app with the message ready to send.</p>
+          <form data-contact novalidate>
+            <div class="field"><label for="topic">What's it about?</label><select class="input" id="topic" name="topic"><option>Question about a kit</option><option>Help with an order</option><option>Returns</option><option>Partnerships</option><option>Something else</option></select></div>
+            <div class="field"><label for="who">Your name</label><input class="input" type="text" id="who" name="who" autocomplete="name" required aria-describedby="who-error"><p class="error" id="who-error" hidden></p></div>
+            <div class="field" data-order-field hidden><label for="order-no">Order number <span class="hint">(if you have it)</span></label><input class="input" type="text" id="order-no" name="order" autocomplete="off"></div>
+            <div class="field"><label for="message">Message</label><textarea class="input" id="message" name="message" rows="5" required aria-describedby="message-error"></textarea><p class="error" id="message-error" hidden></p></div>
+            <button class="btn" type="submit">Open in my email app</button>
+          </form>
+          <div class="contact-done" data-done hidden tabindex="-1">
+            <p><b>Your email app should be open with the message ready.</b> If nothing happened, copy it and send it to <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</p>
+            <button class="btn btn-line" type="button" data-copy>Copy the message</button>
+          </div>
+          <noscript><p>The form needs JavaScript. You can always email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</p></noscript>
+        </div>
+        <dl class="contact-side">
+          <div><dt>Email</dt><dd><a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener">@pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a></dd></div>
+          <div><dt>Mail</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=237+Bridge+Street+Metuchen+NJ+08840" target="_blank" rel="noopener">237 Bridge Street<br>Metuchen, NJ 08840<span class="sr-only"> (opens a map in a new tab)</span></a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Checkout: shows up once there's something in the cart -->
+    <section class="checkout" id="checkout" data-nav="" data-checkout hidden aria-labelledby="check-title">
+      <div class="wrap">
+        <h2 id="check-title" tabindex="-1">Checkout</h2>
+        <div class="check-in" data-check-in>
+          <form class="check-form" data-form novalidate>
+            <fieldset>
+              <legend>Where should we send it?</legend>
+              <div class="field is-wide"><label for="email">Email</label><input class="input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error"><p class="error" id="email-error" hidden></p></div>
+              <div class="field is-wide"><label for="name">Full name</label><input class="input" type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="error" id="name-error" hidden></p></div>
+              <div class="field is-wide"><label for="firm">Firm or school <span class="hint">(optional)</span></label><input class="input" type="text" id="firm" name="firm" autocomplete="organization"></div>
+              <div class="field is-wide"><label for="street">Street address</label><input class="input" type="text" id="street" name="street" autocomplete="street-address" required aria-describedby="street-error"><p class="error" id="street-error" hidden></p></div>
+              <div class="field is-city"><label for="city">City</label><input class="input" type="text" id="city" name="city" autocomplete="address-level2" required aria-describedby="city-error"><p class="error" id="city-error" hidden></p></div>
+              <div class="field is-state"><label for="state">State</label><select class="input" id="state" name="state" autocomplete="address-level1" required aria-describedby="state-error"><option value="">Choose</option></select><p class="error" id="state-error" hidden></p></div>
+              <div class="field is-zip"><label for="zip">ZIP code</label><input class="input" type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required aria-describedby="zip-error"><p class="error" id="zip-error" hidden></p></div>
+            </fieldset>
+            <p class="error" data-blocked hidden role="alert">Your browser is blocking storage for this site, so we can't save a receipt. Allow it, then place the order again.</p>
+            <button class="btn btn-wide" type="submit"><span>Place order<span data-button-total></span></span></button>
+            <p class="fine">What you type stays in this browser. <a href="#privacy">How we handle privacy</a></p>
+          </form>
+          <aside class="check-side" aria-labelledby="side-title"><h3 id="side-title">Your order</h3><div data-summary></div></aside>
+        </div>
+        <div class="check-empty" data-empty hidden><p class="lead">Your cart is empty. Kits start at <span data-price="starter">$179</span> and ship free.</p><a class="btn" href="#shop">Shop kits</a></div>
+      </div>
+    </section>
+
+    <!-- Receipt -->
+    <section class="order" id="order" data-nav="" data-order hidden aria-labelledby="order-title">
+      <div class="wrap">
+        <h2 id="order-title" tabindex="-1">Thanks. Your order is in.</h2>
+        <p class="lead">Order <b data-o="number"></b>, placed <span data-o="date"></span>. Print this for your records.</p>
+        <div class="btn-row no-print"><button class="btn" type="button" data-print>Print receipt</button><button class="btn btn-line" type="button" data-again>Start a new order</button></div>
+        <div class="order-pay no-print" data-pay hidden><h3>Pay with your VE account</h3><p>Finish in the Virtual Enterprise portal. Each button opens in a new tab.</p><div class="btn-row" data-pay-links></div></div>
+        <div class="order-in">
+          <div class="receipt"><img src="assets/brand/logo.svg" width="150" height="34" alt="PantryPal"><p>Receipt for order <span data-o="number"></span></p><div data-o="lines"></div></div>
+          <div class="order-side">
+            <h3>Shipping to</h3><address data-o="address"></address>
+            <h3>When the box arrives</h3><p>Slide a liner onto each shelf, place the hub and door sensor, then put your groceries away with each barcode facing the camera.</p>
+            <h3>Need to change something?</h3><p>Email <a data-o="mail" href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a> with your order number.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-footer>
+    <div class="wrap">
+      <div class="footer-in">
+        <div class="footer-brand"><img src="assets/brand/logo-white.svg" width="170" height="38" alt="PantryPal"><p>The smart liner for the shelves you already own.</p><p><a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a><br><a href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener">@pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a></p></div>
+        <nav aria-label="Shop"><h2>Shop</h2><a href="#kit" data-pick="starter">Starter Kit</a><a href="#kit" data-pick="standard">Standard Kit</a><a href="#kit" data-pick="family">Family Kit</a><a href="#kit" data-pick="walkin">Walk-In Kit</a><a href="#plus">PantryPal+</a></nav>
+        <nav aria-label="Product"><h2>Product</h2><a href="#how-it-works">How it works</a><a href="#app">The app</a><a href="#box">What's in the box</a><a href="#inside">Inside a liner</a><a href="#compare">Compare kits</a></nav>
+        <nav aria-label="Company"><h2>Company</h2><a href="#about">About us</a><a href="#team">The team</a><a href="#film">The film</a></nav>
+        <nav aria-label="Help"><h2>Help</h2><a href="#faq">FAQ</a><a href="#returns">Returns</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
+      </div>
+      <p class="footer-legal">Disclaimer: This Virtual Enterprise online store is for educational purposes only (2026-2027 – PantryPal).</p>
+      <p class="footer-legal">PantryPal, 237 Bridge Street, Metuchen, NJ 08840</p>
+    </div>
+  </footer>
+</body>
+</html>

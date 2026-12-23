@@ -1,0 +1,10 @@
+node_modules/
+package-lock.json
+pictures/out/
+pictures/cache/
+pictures/prep.json
+film/frames/
+film/test/
+film/*.wav
+film/*.png
+film/out.mp4

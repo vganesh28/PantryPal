@@ -1,11 +1,11 @@
 /* Shows a folder at http://localhost:<port>, on this computer only. It isn't part of the website.
-   node .claude/preview.js pantrypal 8140 */
+   node .claude/preview.js pantrypal/pantrypal 8140 */
 
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const root = path.resolve(process.argv[2] || "pantrypal");
+const root = path.resolve(process.argv[2] || "pantrypal/pantrypal");
 const port = Number(process.argv[3]) || 8140;
 const TYPES = {
   ".html": "text/html; charset=utf-8",
