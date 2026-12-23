@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop PantryPal kits</title>
+  <meta name="description" content="Pick a PantryPal kit by counting your shelves. Starter, Standard, Family and Walk-In kits from $179 to $499, all with free shipping.">
+  <meta name="theme-color" content="#23272C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PantryPal">
+  <meta property="og:title" content="Shop PantryPal kits">
+  <meta property="og:description" content="Pick a PantryPal kit by counting your shelves. Starter, Standard, Family and Walk-In kits from $179 to $499, all with free shipping.">
+  <meta property="og:url" content="https://vganesh28.github.io/PantryPal/pantrypal/shop.html">
+  <meta property="og:image" content="https://vganesh28.github.io/PantryPal/pantrypal/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* The 3D pantry needs WebGL and its script files. Until it's ready, or if it can't run, the page shows pictures. */
+    (function (root) {
+      window.no3d = function () { root.className = "no-3d"; };
+      root.className = "wants-3d";
+      var waited = 0;
+      var timer = setInterval(function () {
+        if (!/wants-3d/.test(root.className) || /has-3d/.test(root.className)) clearInterval(timer);
+        else if (!document.hidden && ++waited > 12) no3d(); // seconds somebody has been looking, not seconds in a background tab
+      }, 1000);
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <script src="js/store-data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/shop.js" defer></script>
+  <script src="js/3d/three.min.js" defer onerror="no3d()"></script>
+  <script src="js/3d/stage.js" defer onerror="no3d()"></script>
+  <script src="js/3d/groceries.js" defer onerror="no3d()"></script>
+  <script src="js/3d/cabinet.js" defer onerror="no3d()"></script>
+  <script src="js/3d/parts.js" defer onerror="no3d()"></script>
+  <script src="js/3d/viewer.js" defer onerror="no3d()"></script>
+  <script src="js/3d/fit.js" defer onerror="no3d()"></script>
+  <script src="js/3d/start.js" defer onerror="no3d()"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stage-holder" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="wrap header-in">
+      <a class="logo" href="index.html"><img src="assets/brand/logo-white.svg" width="170" height="38" alt="PantryPal home"></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="shop.html" aria-current="page">Shop kits</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="icon-link" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener" aria-label="PantryPal on Instagram, opens in a new tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+        <a class="cart-link" href="checkout.html" data-open-cart>Cart <span class="cart-count" data-cart-count>0</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Pick a kit -->
+    <section class="shop" data-shop aria-labelledby="shop-title">
+      <!-- The kit itself: one lit shelf for every liner. js/3d/viewer.js draws it, a picture stands in until then. -->
+      <div class="show" data-show>
+        <div class="show-view" data-viewer data-shelves="2">
+          <img class="still" src="assets/img/kit-starter.webp" width="764" height="629" alt="Starter Kit: a cabinet with two stocked shelves, a PantryPal liner on each" data-kit-still>
+        </div>
+        <div class="show-tools">
+          <div class="show-turn">
+            <label for="turn">Turn it around</label>
+            <input type="range" id="turn" min="-180" max="180" step="5" value="-20" data-turn>
+          </div>
+          <div class="show-light" role="group" aria-label="Color of the light">
+            <button type="button" data-light="green" aria-pressed="true">All good</button>
+            <button type="button" data-light="amber" aria-pressed="false">Use it soon</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="buy">
+        <h1 id="shop-title">Find your kit</h1>
+        <p>Count your shelves. Every shelf gets its own liner.</p>
+
+        <fieldset class="picks">
+          <legend class="sr-only">Kit</legend>
+          <label class="pick">
+            <input type="radio" name="kit" id="kit-starter" value="starter" checked>
+            <span class="pick-name">Starter Kit</span>
+            <span class="pick-price" data-price="starter">$179</span>
+            <span class="pick-note">2 shelves, 1 camera</span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="kit" id="kit-standard" value="standard">
+            <span class="pick-name">Standard Kit</span>
+            <span class="pick-price" data-price="standard">$199</span>
+            <span class="pick-note">3 shelves, 2 cameras</span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="kit" id="kit-family" value="family">
+            <span class="pick-name">Family Kit</span>
+            <span class="pick-price" data-price="family">$299</span>
+            <span class="pick-note">5 shelves, 3 cameras</span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="kit" id="kit-walkin" value="walkin">
+            <span class="pick-name">Walk-In Kit</span>
+            <span class="pick-price" data-price="walkin">$499</span>
+            <span class="pick-note">8 shelves, 4 cameras</span>
+          </label>
+        </fieldset>
+
+        <p class="buy-about" data-about>For the two shelves you reach for most. A good fit for apartments and small pantries.</p>
+
+        <label class="buy-plus">
+          <input type="checkbox" data-plus>
+          <span><strong data-plus-label>Add PantryPal+ for <span data-price="plus">$3.99</span> a month</strong> Weekly meal plans and one pantry for the whole household. Optional.</span>
+        </label>
+
+        <div class="buy-go">
+          <div class="stepper" role="group" aria-label="Quantity">
+            <button type="button" data-step="-1" aria-label="One fewer" disabled>&minus;</button>
+            <output data-qty-out>1</output>
+            <button type="button" data-step="1" aria-label="One more">+</button>
+          </div>
+          <button class="btn" type="button" data-add="starter" data-main-add><span data-label>Add to cart</span><span class="buy-sum" data-sum>$179</span></button>
+        </div>
+        <p class="fine">Free shipping. Every kit comes with the free app. <a href="returns.html">How returns work</a></p>
+        <noscript><p class="fine">The cart needs JavaScript. Turn it on in your browser, or email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- Kit Facts and shelf check -->
+    <section class="details" aria-label="Kit details">
+      <div class="wrap details-in">
+        <div class="facts">
+          <h2>Kit Facts</h2>
+          <p class="facts-kit" data-fact="name">Starter Kit</p>
+          <p class="facts-size"><b>Liner size</b> <b>24 × 14 in</b></p>
+          <p class="facts-big"><span>Amount per kit<b>Price per shelf</b></span><strong data-fact="per">$89.50</strong></p>
+          <dl>
+            <div><dt>Smart liners</dt><dd data-fact="shelves">2</dd></div>
+            <div class="is-in"><dt>Weight sensors in each</dt><dd>4</dd></div>
+            <div><dt>Barcode cameras</dt><dd data-fact="cameras">1</dd></div>
+            <div><dt>PantryPal hub</dt><dd>1</dd></div>
+            <div><dt>Light strips</dt><dd data-fact="strips">1</dd></div>
+            <div><dt>Door sensor</dt><dd>1</dd></div>
+            <div><dt>Battery packs</dt><dd data-fact="batteries">1</dd></div>
+            <div><dt><span class="nowrap">USB-C</span> cable</dt><dd>1</dd></div>
+            <div class="is-thick"><dt>Holes to drill</dt><dd>0</dd></div>
+            <div><dt>Shipping</dt><dd>$0</dd></div>
+          </dl>
+          <p class="facts-end">Made from recycled plastic. Contains the free PantryPal app.</p>
+        </div>
+
+        <form class="fit" id="fit" data-fit>
+          <h2>Will it fit your shelf?</h2>
+          <p class="lead">Measure one shelf, left to right and front to back. A liner is 24 inches wide, 14 inches deep and about an inch high, and it lies flat.</p>
+          <div class="fit-in">
+            <div class="field">
+              <label for="shelf-w">Width in inches</label>
+              <input class="input" type="number" id="shelf-w" min="1" max="120" step="0.5" value="36" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="shelf-d">Depth in inches</label>
+              <input class="input" type="number" id="shelf-d" min="1" max="48" step="0.5" value="16" inputmode="decimal">
+            </div>
+          </div>
+          <p class="fit-say" role="status" data-fit-say>Yes. One liner fits, with 12 inches of width to spare.</p>
+          <div class="fit-view" data-fit-view aria-hidden="true"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Everything in the box, lined up on a shelf -->
+    <section class="boxed" aria-labelledby="parts-title">
+      <div class="room parts-room" data-bay="peach" data-inches="22.5" data-inches-small="27" data-deep="14" data-board="3.4" data-sun="0.4" data-from="0.1" data-from-small="0" data-stock="+pack +hub +door +battery +strip +cable" data-stock-small="+pack +hub +door">
+        <img class="still is-cut" src="assets/img/boxset-2000.webp" width="2000" height="1200" loading="lazy" alt="The black PantryPal box beside two liners, the hub, a battery pack, a door sensor, a light strip and a USB-C cable">
+        <div class="room-words" data-wall>
+          <h2 id="parts-title">One box. No tools.</h2>
+          <p>The hub, door sensor, battery pack, light strip and <span class="nowrap">USB-C</span> cable come with your liners and cameras. <a href="how-it-works.html">See how it goes together</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="section compare-in" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <h2 id="compare-title">Compare the kits</h2>
+        <table class="compare">
+          <caption class="sr-only">What each PantryPal kit includes and costs</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Starter<span> Kit</span></th>
+              <th scope="col">Standard<span> Kit</span></th>
+              <th scope="col">Family<span> Kit</span></th>
+              <th scope="col">Walk-In<span> Kit</span></th>
+            </tr>
+          </thead>
+          <tbody data-compare>
+            <tr><th scope="row">Shelves covered</th><td>2</td><td>3</td><td>5</td><td>8</td></tr>
+            <tr><th scope="row">Barcode cameras</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+            <tr><th scope="row">Light strips</th><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+            <tr><th scope="row">Battery packs</th><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+            <tr><th scope="row">Price per shelf</th><td>$89.50</td><td>$66.33</td><td>$59.80</td><td>$62.38</td></tr>
+            <tr><th scope="row">Price</th><td>$179</td><td>$199</td><td>$299</td><td>$499</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              <td><button class="btn" type="button" data-add="starter"><span data-label>Add<i> to cart</i></span><span class="sr-only">: Starter Kit</span></button></td>
+              <td><button class="btn" type="button" data-add="standard"><span data-label>Add<i> to cart</i></span><span class="sr-only">: Standard Kit</span></button></td>
+              <td><button class="btn" type="button" data-add="family"><span data-label>Add<i> to cart</i></span><span class="sr-only">: Family Kit</span></button></td>
+              <td><button class="btn" type="button" data-add="walkin"><span data-label>Add<i> to cart</i></span><span class="sr-only">: Walk-In Kit</span></button></td>
+            </tr>
+          </tfoot>
+        </table>
+        <p class="compare-note">Every kit also has a hub, a door sensor, a <span class="nowrap">USB-C</span> cable, the free app and free shipping.</p>
+      </div>
+    </section>
+
+    <!-- PantryPal+ -->
+    <section class="plus on-pine" id="plus" aria-labelledby="plus-title">
+      <div class="wrap plus-in">
+        <div class="plus-copy">
+          <h2 id="plus-title">PantryPal+ plans the week.</h2>
+          <p class="lead">The free app already tracks your food, warns you early, writes the grocery list and suggests recipes. PantryPal+ adds two things.</p>
+          <ul>
+            <li><h3>Meal plans</h3><p>A week of dinners built around what's on your shelves, starting with what needs using first.</p></li>
+            <li><h3>Household sharing</h3><p>One pantry and one grocery list for everyone at home, so nobody buys a second jar of the same thing.</p></li>
+          </ul>
+          <div class="btn-row">
+            <button class="btn" type="button" data-add="plus"><span data-label>Add PantryPal+</span></button>
+            <p><strong data-price="plus">$3.99</strong> a month. Optional, and you can cancel anytime.</p>
+          </div>
+        </div>
+        <div class="phone" role="img" aria-label="The app showing a week of dinner plans: tomato basil pasta on Monday, black bean rice bowls on Tuesday, pasta and bean soup on Wednesday and tomato rice on Thursday">
+          <div class="phone-top"><h3>This week</h3><p>4 dinners planned, 3 people sharing</p></div>
+          <div class="phone-body">
+            <div class="phone-row"><b>Monday</b><span>20 min</span><span>Tomato basil pasta</span><em class="is-soon">Uses up the tomato sauce</em></div>
+            <div class="phone-row"><b>Tuesday</b><span>25 min</span><span>Black bean rice bowls</span></div>
+            <div class="phone-row"><b>Wednesday</b><span>35 min</span><span>Pasta and bean soup</span></div>
+            <div class="phone-row"><b>Thursday</b><span>30 min</span><span>Tomato rice</span></div>
+            <div class="phone-row"><b>Friday</b><span></span><span>Nothing planned yet</span></div>
+          </div>
+          <div class="phone-tabs"><span>Pantry</span><span>Grocery</span><span class="is-now">Meals</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stays in reach on phones once the main button scrolls away -->
+    <div class="buy-bar" data-buy-bar hidden>
+      <p><b data-bar-name>Starter Kit</b><span data-bar-sum>$179</span></p>
+      <button class="btn" type="button" data-add="starter" data-bar-add><span data-label>Add to cart</span></button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-in">
+        <div class="footer-about">
+          <a href="index.html"><img class="footer-logo" src="assets/brand/logo-white-stacked.svg" width="150" height="98" alt="PantryPal home"></a>
+          <p>The smart liner for the shelves you already own. Know what you have. Cook what you love!</p>
+          <a class="footer-social" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg> @pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a>
+        </div>
+        <nav aria-labelledby="foot-shop">
+          <h2 id="foot-shop">Shop</h2>
+          <ul>
+            <li><a href="shop.html?kit=starter">Starter Kit</a></li>
+            <li><a href="shop.html?kit=standard">Standard Kit</a></li>
+            <li><a href="shop.html?kit=family">Family Kit</a></li>
+            <li><a href="shop.html?kit=walkin">Walk-In Kit</a></li>
+            <li><a href="shop.html#plus">PantryPal+</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-company">
+          <h2 id="foot-company">Company</h2>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html#team">Our team</a></li>
+            <li><a href="about.html#giving-back">Giving back</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-help">
+          <h2 id="foot-help">Help</h2>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="returns.html">Returns</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-end">
+        <p>Disclaimer: This Virtual Enterprise online store is for educational purposes only (<span class="nowrap">2026-2027 – PantryPal</span>).</p>
+        <address>PantryPal, 237 Bridge Street, Metuchen, NJ 08840. Email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</address>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

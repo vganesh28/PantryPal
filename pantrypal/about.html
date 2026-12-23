@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About PantryPal</title>
+  <meta name="description" content="PantryPal is a student-run smart-home company working to end food waste, one pantry at a time. Meet the team and see how we give back.">
+  <meta name="theme-color" content="#23272C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PantryPal">
+  <meta property="og:title" content="About PantryPal">
+  <meta property="og:description" content="PantryPal is a student-run smart-home company working to end food waste, one pantry at a time. Meet the team and see how we give back.">
+  <meta property="og:url" content="https://vganesh28.github.io/PantryPal/pantrypal/about.html">
+  <meta property="og:image" content="https://vganesh28.github.io/PantryPal/pantrypal/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* The 3D pantry needs WebGL and its script files. Until it's ready, or if it can't run, the page shows pictures. */
+    (function (root) {
+      window.no3d = function () { root.className = "no-3d"; };
+      root.className = "wants-3d";
+      var waited = 0;
+      var timer = setInterval(function () {
+        if (!/wants-3d/.test(root.className) || /has-3d/.test(root.className)) clearInterval(timer);
+        else if (!document.hidden && ++waited > 12) no3d(); // seconds somebody has been looking, not seconds in a background tab
+      }, 1000);
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/store-data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/3d/three.min.js" defer onerror="no3d()"></script>
+  <script src="js/3d/stage.js" defer onerror="no3d()"></script>
+  <script src="js/3d/groceries.js" defer onerror="no3d()"></script>
+  <script src="js/3d/cabinet.js" defer onerror="no3d()"></script>
+  <script src="js/3d/parts.js" defer onerror="no3d()"></script>
+  <script src="js/3d/team.js" defer onerror="no3d()"></script>
+  <script src="js/3d/start.js" defer onerror="no3d()"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stage-holder" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="wrap header-in">
+      <a class="logo" href="index.html"><img src="assets/brand/logo-white.svg" width="170" height="38" alt="PantryPal home"></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="shop.html">Shop kits</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html" aria-current="page">About us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="icon-link" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener" aria-label="PantryPal on Instagram, opens in a new tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+        <a class="cart-link" href="checkout.html" data-open-cart>Cart <span class="cart-count" data-cart-count>0</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The whole company, one labeled jar each, under what we're here to do -->
+    <section class="crew on-dark" aria-labelledby="about-title">
+      <div class="crew-room" data-team>
+        <div class="wrap crew-words" data-wall>
+          <h1 id="about-title">Our mission is to eliminate food waste by making sure no one has to wonder what's in their kitchen, one pantry at a time.</h1>
+        </div>
+        <div class="crew-shelves wrap" id="team">
+          <h2 class="sr-only">Meet the team</h2>
+          <section class="dept" data-fill="peas" style="--n: 1" aria-labelledby="dept-leadership">
+            <h3 id="dept-leadership">Leadership</h3>
+            <ul>
+              <li><div class="jar" data-jar><p><b>Joey Guadanino</b> Chief Executive Officer</p></div></li>
+            </ul>
+          </section>
+          <section class="dept" data-fill="penne" style="--n: 3" aria-labelledby="dept-sales">
+            <h3 id="dept-sales">Sales</h3>
+            <ul>
+              <li><div class="jar" data-jar><p><b>Rudra Patel</b> Chief Business Officer</p></div></li>
+              <li><div class="jar" data-jar><p><b>Richard Ping</b> Director of Sales</p></div></li>
+              <li><div class="jar" data-jar><p><b>Raghav Madala</b> Sales Representative</p></div></li>
+            </ul>
+          </section>
+          <section class="dept" data-fill="lentils" style="--n: 2" aria-labelledby="dept-technology">
+            <h3 id="dept-technology">Technology</h3>
+            <ul>
+              <li><div class="jar" data-jar><p><b>Vetrivelan Ganesh</b> Chief Technology Officer</p></div></li>
+              <li><div class="jar" data-jar><p><b>Holden Gasparro</b> App and Hardware Developer</p></div></li>
+            </ul>
+          </section>
+          <section class="dept" data-fill="oats" style="--n: 2" aria-labelledby="dept-accounting">
+            <h3 id="dept-accounting">Accounting</h3>
+            <ul>
+              <li><div class="jar" data-jar><p><b>Rishab Koneti</b> Head of Accounting</p></div></li>
+              <li><div class="jar" data-jar><p><b>Adhrit Gupta</b> Staff Accountant</p></div></li>
+            </ul>
+          </section>
+          <section class="dept" data-fill="tomato" style="--n: 4" aria-labelledby="dept-marketing">
+            <h3 id="dept-marketing">Marketing</h3>
+            <ul>
+              <li><div class="jar" data-jar><p><b>Khilen Parikh</b> Chief Marketing Officer</p></div></li>
+              <li><div class="jar" data-jar><p><b>Nikhil Joseph</b> Head of Marketing</p></div></li>
+              <li><div class="jar" data-jar><p><b>Dylan Patterson</b> Marketing Intern</p></div></li>
+              <li><div class="jar" data-jar><p><b>Mason Barasch</b> Marketing Intern</p></div></li>
+            </ul>
+          </section>
+          <section class="dept" data-fill="rice" style="--n: 4" aria-labelledby="dept-operations">
+            <h3 id="dept-operations">Operations</h3>
+            <ul>
+              <li><div class="jar" data-jar><p><b>Aarav Shah</b> Chief Operating Officer</p></div></li>
+              <li><div class="jar" data-jar><p><b>Mahaveer Koduri</b> Head of HR</p></div></li>
+              <li><div class="jar" data-jar><p><b>Jainil Patel</b> Legal Counsel, Contracts</p></div></li>
+              <li><div class="jar" data-jar><p><b>Mark Smith</b> Legal Counsel, Compliance</p></div></li>
+            </ul>
+          </section>
+          <section class="dept" data-fill="beans" style="--n: 4" aria-labelledby="dept-finance">
+            <h3 id="dept-finance">Finance</h3>
+            <ul>
+              <li><div class="jar" data-jar><p><b>Arjun Sudhakar</b> Chief Financial Officer</p></div></li>
+              <li><div class="jar" data-jar><p><b>Lucas Bernasky</b> Head of Finance</p></div></li>
+              <li><div class="jar" data-jar><p><b>Adrian Kapka</b> Financial Analyst</p></div></li>
+              <li><div class="jar" data-jar><p><b>Syed Adam Haider</b> Payroll and Budget Analyst</p></div></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who we are -->
+    <section class="section" aria-labelledby="who-title">
+      <div class="wrap who">
+        <h2 id="who-title">Twenty students, one company</h2>
+        <div>
+          <p class="lead">PantryPal is a smart-home company founded in October 2026 to help families know what's in their pantry and how to use it.</p>
+          <p>We're a <a href="https://veinternational.org/" target="_blank" rel="noopener">Virtual Enterprise<span class="sr-only"> (opens in a new tab)</span></a> firm at Saint Joseph High School in Metuchen, New Jersey. Every one of us has a job here, from hardware and sales to legal and payroll. It started with one thing that bugged us: your phone can track a package across the country, but you still can't tell if you're out of rice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Giving back -->
+    <section class="give" id="giving-back" aria-labelledby="give-title">
+      <div class="room give-room" data-bay="amber" data-inches="19.5" data-inches-small="27" data-deep="13" data-board="3" data-sun="0.62" data-from="0.36" data-from-small="0" data-stock="+pack soup tomatoes corn rice jarPeanut beans chickpeas loops" data-stock-small="+pack soup jarPeanut">
+        <img class="still is-cut" src="assets/img/hero-1700.webp" width="2400" height="1340" loading="lazy" alt="">
+        <div class="room-words" data-wall>
+          <h2 id="give-title">Giving back</h2>
+          <p class="lead">Less food in the trash is the point of the product, so it's how we run the company too.</p>
+        </div>
+      </div>
+      <div class="give-list on-amber">
+        <div class="wrap">
+          <ul>
+            <li><h3>Returned kits go to food pantries</h3><p>Through our Pantry Partner Program, we inspect and refurbish kits that come back, then donate them to local food pantries.</p></li>
+            <li><h3>Our customers waste less</h3><p>Our goal this year is to cut the food our customers throw out by 5 to 7 percent. <a href="index.html#savings">See what that's worth at your house</a></p></li>
+            <li><h3>All of us show up</h3><p>Everyone at PantryPal joins at least two company volunteer events a year, like food drives and pantry support.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values, as notes stuck to the pantry door -->
+    <section class="asks" aria-labelledby="values-title">
+      <div class="wrap">
+        <h2 id="values-title">What we expect of each other</h2>
+        <dl class="asks-notes is-four">
+          <div><dt>Honesty</dt><dd>We act ethically and own our work, including the parts that go wrong.</dd></div>
+          <div><dt>Diligence</dt><dd>We're careful and consistent, and we stick with a problem until it's solved.</dd></div>
+          <div><dt>Respect</dt><dd>We're courteous, and we make room for every opinion.</dd></div>
+          <div><dt>Communication</dt><dd>We keep it clear, we cooperate and we share what we know.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section class="next on-green" aria-labelledby="meet-title">
+      <div class="wrap next-in">
+        <h2 id="meet-title">Come see it at a trade show</h2>
+        <p>We bring PantryPal to Virtual Enterprise trade shows during the school year. Dates go up on Instagram first.</p>
+        <div class="btn-row">
+          <a class="btn" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener">Follow @pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a>
+          <a href="contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-in">
+        <div class="footer-about">
+          <a href="index.html"><img class="footer-logo" src="assets/brand/logo-white-stacked.svg" width="150" height="98" alt="PantryPal home"></a>
+          <p>The smart liner for the shelves you already own. Know what you have. Cook what you love!</p>
+          <a class="footer-social" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg> @pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a>
+        </div>
+        <nav aria-labelledby="foot-shop">
+          <h2 id="foot-shop">Shop</h2>
+          <ul>
+            <li><a href="shop.html?kit=starter">Starter Kit</a></li>
+            <li><a href="shop.html?kit=standard">Standard Kit</a></li>
+            <li><a href="shop.html?kit=family">Family Kit</a></li>
+            <li><a href="shop.html?kit=walkin">Walk-In Kit</a></li>
+            <li><a href="shop.html#plus">PantryPal+</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-company">
+          <h2 id="foot-company">Company</h2>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html#team">Our team</a></li>
+            <li><a href="about.html#giving-back">Giving back</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-help">
+          <h2 id="foot-help">Help</h2>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="returns.html">Returns</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-end">
+        <p>Disclaimer: This Virtual Enterprise online store is for educational purposes only (<span class="nowrap">2026-2027 – PantryPal</span>).</p>
+        <address>PantryPal, 237 Bridge Street, Metuchen, NJ 08840. Email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</address>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

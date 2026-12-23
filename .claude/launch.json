@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pantrypal",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [".claude/preview.js", "pantrypal", "8140"],
+      "port": 8140
+    }
+  ]
+}

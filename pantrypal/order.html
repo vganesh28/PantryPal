@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your PantryPal order</title>
+  <meta name="description" content="Your order number and receipt.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#23272C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PantryPal">
+  <meta property="og:title" content="Your PantryPal order">
+  <meta property="og:description" content="Your order number and receipt.">
+  <meta property="og:url" content="https://vganesh28.github.io/PantryPal/pantrypal/order.html">
+  <meta property="og:image" content="https://vganesh28.github.io/PantryPal/pantrypal/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* The 3D pantry needs WebGL and its script files. Until it's ready, or if it can't run, the page shows pictures. */
+    (function (root) {
+      window.no3d = function () { root.className = "no-3d"; };
+      root.className = "wants-3d";
+      var waited = 0;
+      var timer = setInterval(function () {
+        if (!/wants-3d/.test(root.className) || /has-3d/.test(root.className)) clearInterval(timer);
+        else if (!document.hidden && ++waited > 12) no3d(); // seconds somebody has been looking, not seconds in a background tab
+      }, 1000);
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script src="js/store-data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/order.js" defer></script>
+  <script src="js/3d/three.min.js" defer onerror="no3d()"></script>
+  <script src="js/3d/stage.js" defer onerror="no3d()"></script>
+  <script src="js/3d/groceries.js" defer onerror="no3d()"></script>
+  <script src="js/3d/cabinet.js" defer onerror="no3d()"></script>
+  <script src="js/3d/parts.js" defer onerror="no3d()"></script>
+  <script src="js/3d/viewer.js" defer onerror="no3d()"></script>
+  <script src="js/3d/steps.js" defer onerror="no3d()"></script>
+  <script src="js/3d/start.js" defer onerror="no3d()"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stage-holder" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="wrap header-in">
+      <a class="logo" href="index.html"><img src="assets/brand/logo-white.svg" width="170" height="38" alt="PantryPal home"></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="shop.html">Shop kits</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="icon-link" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener" aria-label="PantryPal on Instagram, opens in a new tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+        <a class="cart-link" href="checkout.html" data-open-cart>Cart <span class="cart-count" data-cart-count>0</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="order" data-order hidden>
+      <section class="order-top" aria-labelledby="order-title">
+        <div class="order-room" data-viewer data-shelves="2">
+          <div class="room-words" data-wall>
+            <h1 id="order-title" tabindex="-1">Thanks. Your order is in.</h1>
+            <p class="lead">Order <strong data-o="number"></strong>, placed <span data-o="date"></span>. Keep this page or print it for your records.</p>
+            <div class="btn-row no-print">
+              <button class="btn" type="button" data-print>Print receipt</button>
+              <a href="index.html">Back to the home page</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section order-pay no-print" data-pay hidden aria-labelledby="pay-title">
+        <div class="wrap">
+          <h2 id="pay-title">Pay with your VE account</h2>
+          <p class="lead">Finish in the Virtual Enterprise portal. Each button opens in a new tab.</p>
+          <div class="btn-row" data-pay-links></div>
+        </div>
+      </section>
+
+      <section class="receipt" aria-label="Receipt">
+        <div class="wrap order-in">
+          <div class="printer">
+            <div class="shelf no-print" aria-hidden="true"></div>
+            <div class="slip-hold">
+              <div class="slip">
+                <img class="slip-logo" src="assets/brand/logo.svg" width="170" height="38" alt="PantryPal">
+                <h2>Receipt</h2>
+                <p class="slip-no">Order <span data-o="number"></span></p>
+                <div data-o="lines"></div>
+              </div>
+            </div>
+          </div>
+          <div class="order-side">
+            <h2>Shipping to</h2>
+            <address data-o="address"></address>
+            <h2>Need to change something?</h2>
+            <p>Email <a data-o="mail" href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a> with your order number and we'll sort it out.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="setup no-print" aria-labelledby="next-title">
+        <h2 class="setup-title wrap" id="next-title">When the box arrives</h2>
+        <ol class="steps3" data-steps>
+          <li class="step3" data-does="slide" data-paint="mint"><h3>1. Slide the liners onto your shelves</h3><p>They lie flat, so there's nothing to drill.</p></li>
+          <li class="step3" data-does="fill" data-paint="peach"><h3>2. Put the groceries away</h3><p>Pass each barcode in front of the camera as you go.</p></li>
+          <li class="step3 on-dark" data-does="amber" data-paint="charcoal"><h3>3. Watch for amber</h3><p>Green is good. Amber means use something this week.</p></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="check-empty" data-no-order hidden>
+      <div class="room empty-room" data-bay="mint" data-inches="17" data-inches-small="21" data-deep="13" data-board="3.2" data-sun="0.36" data-stock="potato" data-from="0.56" data-to="0.94" data-from-small="0.3" data-to-small="1">
+        <img class="still" src="assets/img/still-potato.webp" width="1600" height="860" loading="lazy" alt="">
+        <div class="room-words" data-wall>
+          <h1>No order here yet.</h1>
+          <p class="lead">Just a potato. Receipts show up on this page after you check out in this browser.</p>
+          <a class="btn" href="shop.html">Shop kits</a>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="wrap check-empty">Receipts need JavaScript. Turn it on in your browser, or email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-in">
+        <div class="footer-about">
+          <a href="index.html"><img class="footer-logo" src="assets/brand/logo-white-stacked.svg" width="150" height="98" alt="PantryPal home"></a>
+          <p>The smart liner for the shelves you already own. Know what you have. Cook what you love!</p>
+          <a class="footer-social" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg> @pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a>
+        </div>
+        <nav aria-labelledby="foot-shop">
+          <h2 id="foot-shop">Shop</h2>
+          <ul>
+            <li><a href="shop.html?kit=starter">Starter Kit</a></li>
+            <li><a href="shop.html?kit=standard">Standard Kit</a></li>
+            <li><a href="shop.html?kit=family">Family Kit</a></li>
+            <li><a href="shop.html?kit=walkin">Walk-In Kit</a></li>
+            <li><a href="shop.html#plus">PantryPal+</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-company">
+          <h2 id="foot-company">Company</h2>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html#team">Our team</a></li>
+            <li><a href="about.html#giving-back">Giving back</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-help">
+          <h2 id="foot-help">Help</h2>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="returns.html">Returns</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-end">
+        <p>Disclaimer: This Virtual Enterprise online store is for educational purposes only (<span class="nowrap">2026-2027 – PantryPal</span>).</p>
+        <address>PantryPal, 237 Bridge Street, Metuchen, NJ 08840. Email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</address>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

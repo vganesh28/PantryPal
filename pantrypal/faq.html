@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PantryPal questions and answers</title>
+  <meta name="description" content="Answers about fit, setup, the light, the app, privacy, ordering and returns.">
+  <meta name="theme-color" content="#23272C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PantryPal">
+  <meta property="og:title" content="PantryPal questions and answers">
+  <meta property="og:description" content="Answers about fit, setup, the light, the app, privacy, ordering and returns.">
+  <meta property="og:url" content="https://vganesh28.github.io/PantryPal/pantrypal/faq.html">
+  <meta property="og:image" content="https://vganesh28.github.io/PantryPal/pantrypal/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* The 3D pantry needs WebGL and its script files. Until it's ready, or if it can't run, the page shows pictures. */
+    (function (root) {
+      window.no3d = function () { root.className = "no-3d"; };
+      root.className = "wants-3d";
+      var waited = 0;
+      var timer = setInterval(function () {
+        if (!/wants-3d/.test(root.className) || /has-3d/.test(root.className)) clearInterval(timer);
+        else if (!document.hidden && ++waited > 12) no3d(); // seconds somebody has been looking, not seconds in a background tab
+      }, 1000);
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/store-data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/3d/three.min.js" defer onerror="no3d()"></script>
+  <script src="js/3d/stage.js" defer onerror="no3d()"></script>
+  <script src="js/3d/groceries.js" defer onerror="no3d()"></script>
+  <script src="js/3d/cabinet.js" defer onerror="no3d()"></script>
+  <script src="js/3d/parts.js" defer onerror="no3d()"></script>
+  <script src="js/3d/start.js" defer onerror="no3d()"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stage-holder" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="wrap header-in">
+      <a class="logo" href="index.html"><img src="assets/brand/logo-white.svg" width="170" height="38" alt="PantryPal home"></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="shop.html">Shop kits</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="faq.html" aria-current="page">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="icon-link" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener" aria-label="PantryPal on Instagram, opens in a new tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+        <a class="cart-link" href="checkout.html" data-open-cart>Cart <span class="cart-count" data-cart-count>0</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The potato has heard every question -->
+    <section class="faq-top" aria-labelledby="faq-title">
+      <div class="room faq-room" data-bay="mint" data-inches="18.5" data-inches-small="25" data-deep="13" data-board="3.2" data-sun="0.4" data-from="0.5" data-from-small="0" data-stock="jarPasta potato soup jarOats tomatoes jarPeanut oil" data-stock-small="jarPasta potato soup">
+        <img class="still is-cut" src="assets/img/hero-1700.webp" width="2400" height="1340" alt="">
+        <div class="room-words" data-wall>
+          <h1 id="faq-title">Go on, ask.</h1>
+          <p class="lead">Every question we've heard so far, with a straight answer. Yours isn't here? <a href="contact.html">Ask us</a></p>
+          <nav class="faq-topics" aria-label="Topics">
+            <a href="#buying">Before you buy</a>
+            <a href="#shelf">On the shelf</a>
+            <a href="#app">The app</a>
+            <a href="#orders">Orders and returns</a>
+            <a href="#store">About this store</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <div class="asks faq-main">
+      <div class="wrap">
+        <section class="faq-topic" id="buying" aria-labelledby="buying-title">
+          <h2 id="buying-title">Before you buy</h2>
+          <dl class="asks-notes">
+            <div><dt>Which kit do I need?</dt><dd>Count your shelves. The Starter Kit covers 2, Standard covers 3, Family covers 5 and Walk-In covers 8. Between sizes? Go up one and keep the spare liner. <a href="shop.html">Find your kit</a></dd></div>
+            <div><dt>Will it fit my shelf?</dt><dd>Each liner is 24 inches wide, 14 inches deep and about an inch high. It lies flat, with nothing to drill or mount. <a href="shop.html#fit">Check your shelf size</a></dd></div>
+            <div><dt>What comes in the box?</dt><dd>Smart liners, barcode cameras, the hub, a light strip, a door sensor, a rechargeable battery pack and a <span class="nowrap">USB-C</span> cable. <a href="shop.html#compare">Compare exact counts</a></dd></div>
+            <div><dt>What is it made from?</dt><dd>The liner is made from recycled plastic.</dd></div>
+          </dl>
+        </section>
+
+        <section class="faq-topic" id="shelf" aria-labelledby="shelf-title">
+          <h2 id="shelf-title">On the shelf</h2>
+          <dl class="asks-notes">
+            <div><dt>How does it know what I have?</dt><dd>As you put something away, a camera in the front edge reads its barcode. Four weight sensors in the liner then track how much is left.</dd></div>
+            <div><dt>What do the light colors mean?</dt><dd>Green means nothing needs attention. Amber means something should be used this week, and the app says which one.</dd></div>
+            <div><dt>Do I have to keep it plugged in?</dt><dd>No. It runs on a rechargeable battery pack that charges over <span class="nowrap">USB-C</span>, and it talks to the hub without wires.</dd></div>
+            <div><dt>Does the camera record my kitchen?</dt><dd>No. It reads barcodes on the liner itself, and no pictures leave your home. <a href="privacy.html">More on privacy</a></dd></div>
+          </dl>
+        </section>
+
+        <section class="faq-topic" id="app" aria-labelledby="app-title">
+          <h2 id="app-title">The app</h2>
+          <dl class="asks-notes">
+            <div><dt>What does the app do?</dt><dd>It shows what you have and when it expires, warns you before food goes bad, writes your grocery list and suggests meals from what's already there.</dd></div>
+            <div><dt>Does it cost anything?</dt><dd>No. The app is free with every kit.</dd></div>
+            <div><dt>What is PantryPal+?</dt><dd>An optional upgrade for <span data-price="plus">$3.99</span> a month. It adds weekly meal plans and one shared pantry for everyone at home. You can cancel anytime.</dd></div>
+          </dl>
+        </section>
+
+        <section class="faq-topic" id="orders" aria-labelledby="orders-title">
+          <h2 id="orders-title">Orders and returns</h2>
+          <dl class="asks-notes">
+            <div><dt>How do I order?</dt><dd>Add a kit to your cart and check out. You get an order number and a receipt you can print.</dd></div>
+            <div><dt>What does shipping cost?</dt><dd>Nothing. Every kit ships free.</dd></div>
+            <div><dt>Can I send it back?</dt><dd>Yes. Email us with your order number and we'll set it up. <span data-return-window hidden></span> <a href="returns.html">How returns work</a></dd></div>
+            <div><dt>What happens to returned kits?</dt><dd>We inspect and refurbish them, then donate them to local food pantries. <a href="about.html#giving-back">See how we give back</a></dd></div>
+            <div data-if-warranty hidden><dt>Is there a warranty?</dt><dd data-warranty></dd></div>
+          </dl>
+        </section>
+
+        <section class="faq-topic" id="store" aria-labelledby="store-title">
+          <h2 id="store-title">About this store</h2>
+          <dl class="asks-notes">
+            <div><dt>Is this a real store?</dt><dd>PantryPal is a <a href="https://veinternational.org/" target="_blank" rel="noopener">Virtual Enterprise<span class="sr-only"> (opens in a new tab)</span></a> firm, a company run by students at Saint Joseph High School in Metuchen, New Jersey. Orders and payments are simulated, so no real money changes hands. <a href="about.html">Meet the team</a></dd></div>
+            <div><dt>Will you ask for my card number?</dt><dd>Never. If a page that says it's PantryPal asks for a card or bank number, close it and <a href="contact.html">tell us</a>.</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-in">
+        <div class="footer-about">
+          <a href="index.html"><img class="footer-logo" src="assets/brand/logo-white-stacked.svg" width="150" height="98" alt="PantryPal home"></a>
+          <p>The smart liner for the shelves you already own. Know what you have. Cook what you love!</p>
+          <a class="footer-social" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg> @pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a>
+        </div>
+        <nav aria-labelledby="foot-shop">
+          <h2 id="foot-shop">Shop</h2>
+          <ul>
+            <li><a href="shop.html?kit=starter">Starter Kit</a></li>
+            <li><a href="shop.html?kit=standard">Standard Kit</a></li>
+            <li><a href="shop.html?kit=family">Family Kit</a></li>
+            <li><a href="shop.html?kit=walkin">Walk-In Kit</a></li>
+            <li><a href="shop.html#plus">PantryPal+</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-company">
+          <h2 id="foot-company">Company</h2>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html#team">Our team</a></li>
+            <li><a href="about.html#giving-back">Giving back</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-help">
+          <h2 id="foot-help">Help</h2>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="returns.html">Returns</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-end">
+        <p>Disclaimer: This Virtual Enterprise online store is for educational purposes only (<span class="nowrap">2026-2027 – PantryPal</span>).</p>
+        <address>PantryPal, 237 Bridge Street, Metuchen, NJ 08840. Email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</address>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

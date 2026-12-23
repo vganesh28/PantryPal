@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PantryPal: know what you have, cook what you love</title>
+  <meta name="description" content="PantryPal is a smart liner for the shelves you already own. It keeps track of your food, tells you what to use first and writes the grocery list. Kits from $179 with free shipping.">
+  <meta name="theme-color" content="#23272C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PantryPal">
+  <meta property="og:title" content="PantryPal: know what you have, cook what you love">
+  <meta property="og:description" content="PantryPal is a smart liner for the shelves you already own. It keeps track of your food, tells you what to use first and writes the grocery list. Kits from $179 with free shipping.">
+  <meta property="og:url" content="https://vganesh28.github.io/PantryPal/pantrypal/">
+  <meta property="og:image" content="https://vganesh28.github.io/PantryPal/pantrypal/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* The 3D pantry needs WebGL and its script files. Until it's ready, or if it can't run, the page shows pictures. */
+    (function (root) {
+      window.no3d = function () { root.className = "no-3d"; };
+      root.className = "wants-3d";
+      try {
+        if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("pantrypal.lights")) root.className += " is-dark";
+      } catch (e) {}
+      var waited = 0;
+      var timer = setInterval(function () {
+        if (!/wants-3d/.test(root.className) || /has-3d/.test(root.className)) clearInterval(timer);
+        else if (!document.hidden && ++waited > 12) no3d(); // seconds somebody has been looking, not seconds in a background tab
+      }, 1000);
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/store-data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/film.js" defer></script>
+  <script src="js/3d/three.min.js" defer onerror="no3d()"></script>
+  <script src="js/3d/stage.js" defer onerror="no3d()"></script>
+  <script src="js/3d/groceries.js" defer onerror="no3d()"></script>
+  <script src="js/3d/cabinet.js" defer onerror="no3d()"></script>
+  <script src="js/3d/parts.js" defer onerror="no3d()"></script>
+  <script src="js/3d/matter.min.js" defer onerror="no3d()"></script>
+  <script src="js/3d/opening.js" defer onerror="no3d()"></script>
+  <script src="js/3d/shelf.js" defer onerror="no3d()"></script>
+  <script src="js/3d/pile.js" defer onerror="no3d()"></script>
+  <script src="js/3d/doors.js" defer onerror="no3d()"></script>
+  <script src="js/3d/kits.js" defer onerror="no3d()"></script>
+  <script src="js/3d/cubbies.js" defer onerror="no3d()"></script>
+  <script src="js/3d/night.js" defer onerror="no3d()"></script>
+  <script src="js/3d/start.js" defer onerror="no3d()"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stage-holder" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="wrap header-in">
+      <a class="logo" href="index.html"><img src="assets/brand/logo-white.svg" width="170" height="38" alt="PantryPal home"></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="shop.html">Shop kits</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="icon-link" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener" aria-label="PantryPal on Instagram, opens in a new tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+        <a class="cart-link" href="checkout.html" data-open-cart>Cart <span class="cart-count" data-cart-count>0</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The opening: a dark pantry, a flashlight and some missing rice -->
+    <section class="open" data-open aria-labelledby="open-title">
+      <div class="open-scene" data-opening>
+        <picture><source media="(max-width: 760px)" srcset="assets/img/still-opening-phone.webp"><img class="still" src="assets/img/still-opening.webp" width="1600" height="730" alt="A tidy pantry with the PantryPal name glowing green on the top shelf, and jars, cans and boxes standing on smart liners below" fetchpriority="high"></picture>
+        <p class="open-tag" data-tag aria-hidden="true"></p>
+        <div class="note" data-note aria-hidden="true">
+          <img src="assets/brand/favicon.svg" width="40" height="40" alt="">
+          <p><b>You're low on rice</b>Half a cup left. It's on your list.</p>
+        </div>
+      </div>
+      <div class="open-board">
+        <div class="wrap open-in">
+          <div class="open-lit">
+            <h1 id="open-title"><span>Know what you have.</span> <span>Cook what you love!</span></h1>
+            <div class="open-buy" data-lit>
+              <p>PantryPal is a smart liner for the shelves you already own. It keeps track of your food, tells you what to use first and writes the grocery list.</p>
+              <p class="open-price"><a class="btn" href="shop.html">Shop kits</a> <span>From <strong data-price="starter">$179</strong> with free shipping</span></p>
+            </div>
+          </div>
+          <div class="open-dark" data-dark aria-hidden="true">
+            <p class="open-ask" data-ask>Find the rice.</p>
+            <p class="open-why" data-why>Your phone can track a package across the country, but you still can't tell if you're out of rice.</p>
+          </div>
+          <button class="switch" type="button" data-switch>
+            <span class="switch-plate" aria-hidden="true"><i></i></span>
+            <span class="switch-say" data-switch-say>Turn off the lights</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The shelf that keeps count: plays as you scroll, then it's yours to try -->
+    <section class="story" id="how" aria-labelledby="how-title">
+      <div class="story-stage" data-shelf>
+        <img class="still" src="assets/img/still-shelf.webp" width="1600" height="920" loading="lazy" alt="Five jars of food standing on a white liner with a green light along its front edge">
+        <div class="story-copy" data-wall>
+          <h2 id="how-title" class="is-on" data-step="0">Give your shelf a memory.</h2>
+          <ol class="story-steps">
+            <li data-step="1"><h3>Slide it onto a shelf.</h3><p>The liner lies flat on the shelf you already have. There's nothing to drill and nothing to mount.</p></li>
+            <li data-step="2"><h3>Put the groceries away.</h3><p>A camera in the front edge reads each barcode on the way in, so there's nothing to type.</p></li>
+            <li data-step="3"><h3>Cook like you normally do.</h3><p>Four weight sensors feel every scoop and pour, so the app always knows how much is left.</p></li>
+            <li data-step="4"><h3>Amber means use it soon.</h3><p>Green means you're good. When something gets close to its date, the light changes and the app finds a meal for it.</p></li>
+            <li data-step="5" id="try"><h3>Now you try. Tap a jar.</h3><p>Use things up, cook a meal or skip ahead, and watch the shelf and the app keep up.</p>
+              <div class="story-do"><button class="btn" type="button" data-app-skip>Skip ahead 5 days</button><button class="btn btn-plain" type="button" data-app-restock>Restock the shelf</button></div></li>
+          </ol>
+        </div>
+        <div class="story-hits" data-hits>
+          <button type="button" data-use="pasta">Use some pasta</button>
+          <button type="button" data-use="tomato">Use some tomato sauce</button>
+          <button type="button" data-use="oats">Use some oats</button>
+          <button type="button" data-use="beans">Use some black beans</button>
+          <button type="button" data-use="rice">Use some rice</button>
+        </div>
+        <div class="phone" data-phone role="group" aria-label="The PantryPal app">
+          <div class="phone-top"><p class="phone-day">Day 1</p><h3>Pantry</h3><p>You're good. Nothing needs using up.</p></div>
+          <div class="phone-body">
+            <div class="phone-row"><b>Pasta</b><span>100%</span><span>16 oz</span><div class="phone-bar"><i style="transform: scaleX(1)"></i></div></div>
+            <div class="phone-row"><b>Tomato sauce</b><span>100%</span><span>24 oz</span><div class="phone-bar"><i style="transform: scaleX(1)"></i></div></div>
+            <div class="phone-row"><b>Oats</b><span>80%</span><span>42 oz</span><div class="phone-bar"><i style="transform: scaleX(0.8)"></i></div></div>
+            <div class="phone-row"><b>Black beans</b><span>60%</span><span>1 lb</span><div class="phone-bar"><i style="transform: scaleX(0.6)"></i></div></div>
+            <div class="phone-row"><b>Rice</b><span>40%</span><span>2 lb</span><div class="phone-bar"><i style="transform: scaleX(0.4)"></i></div></div>
+          </div>
+          <div class="phone-tabs"><button type="button" aria-pressed="true">Pantry</button><button type="button" aria-pressed="false">Grocery</button><button type="button" aria-pressed="false">Meals</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What a year of wasted food looks like: every item in the pile is $100 of groceries -->
+    <section class="pile" id="savings" aria-labelledby="savings-title">
+      <div class="pile-room" data-pile>
+        <img class="still" src="assets/img/still-pile.webp" width="1600" height="690" loading="lazy" alt="">
+        <div class="pile-words" data-wall>
+          <h2 id="savings-title"><span data-out="who">A family of four throws out</span> this much food in a year.</h2>
+          <p class="pile-sum" data-out="waste">$2,912</p>
+        </div>
+      </div>
+      <div class="pile-board">
+        <div class="wrap pile-in" data-savings>
+          <div class="field">
+            <label for="people">People at home: <output for="people" data-out="people">4</output></label>
+            <input type="range" id="people" min="1" max="6" step="1" value="4">
+          </div>
+          <div class="field">
+            <label for="less">Waste cut by: <output for="less" data-out="less">7%</output></label>
+            <input type="range" id="less" min="1" max="20" step="1" value="7">
+          </div>
+          <div class="pile-keep" role="status">
+            <p class="pile-big">You'd keep <span data-out="keep">$204</span> a year.</p>
+            <p data-out="payback">At that rate a $179 Starter Kit pays for itself in about 11 months.</p>
+          </div>
+          <p class="pile-fine">Each item is $100 of food. The <a href="https://www.epa.gov/land-research/estimating-cost-food-waste-american-consumers" target="_blank" rel="noopener">EPA's figure<span class="sr-only"> (opens in a new tab)</span></a> is $728 a person every year. Our goal this year is to cut what customers waste by 5 to 7 percent. What you save depends on what you'd have thrown out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find your kit: open as many doors as you have shelves -->
+    <section class="doors" id="shelves" aria-labelledby="doors-title">
+      <div class="doors-face" data-doors>
+        <div class="wrap doors-head">
+          <h2 id="doors-title">How many shelves do you have?</h2>
+          <p class="lead">Open that many doors.</p>
+        </div>
+        <div class="wrap doors-row" role="radiogroup" aria-labelledby="doors-title">
+          <label class="door" data-door><input class="sr-only" type="radio" name="shelves" value="1"><span>1</span></label>
+          <label class="door" data-door><input class="sr-only" type="radio" name="shelves" value="2" checked><span>2</span></label>
+          <label class="door" data-door><input class="sr-only" type="radio" name="shelves" value="3"><span>3</span></label>
+          <label class="door" data-door><input class="sr-only" type="radio" name="shelves" value="4"><span>4</span></label>
+          <label class="door" data-door><input class="sr-only" type="radio" name="shelves" value="5"><span>5</span></label>
+          <label class="door" data-door><input class="sr-only" type="radio" name="shelves" value="6"><span>6</span></label>
+          <label class="door" data-door><input class="sr-only" type="radio" name="shelves" value="7"><span>7</span></label>
+          <label class="door" data-door><input class="sr-only" type="radio" name="shelves" value="8"><span>8</span></label>
+        </div>
+      </div>
+      <div class="doors-board">
+        <div class="wrap doors-fit">
+          <div role="status">
+            <p class="fit-name"><span data-fit="name">Starter Kit</span>, <span data-fit="price">$179</span></p>
+            <p data-fit="why">A liner for each of your 2 shelves, plus 1 camera and free shipping.</p>
+          </div>
+          <button class="btn" type="button" data-add="starter" data-fit="add"><span data-label>Add to cart</span><span class="sr-only">: <span data-fit="add-name">Starter Kit</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- All four kits, as pantries with 2, 3, 5 and 8 shelves -->
+    <section class="kits" id="kits" aria-labelledby="kits-title">
+      <div class="kits-room" data-kits>
+        <div class="kits-words" data-wall>
+          <h2 id="kits-title">Or pick one off the shelf.</h2>
+          <p>Every kit includes the hub, door sensor, light strip, battery pack, <span class="nowrap">USB-C</span> cable and the free app. Shipping is free. <a href="shop.html#compare">Compare the kits</a></p>
+        </div>
+        <article class="kit" data-kit="starter" style="--n: 2">
+          <a class="tower" data-tower="starter" data-shelves="2" href="shop.html?kit=starter" tabindex="-1" aria-hidden="true"></a>
+          <div class="kit-rail">
+            <div class="tag">
+              <h3><a href="shop.html?kit=starter">Starter Kit</a></h3>
+              <p class="tag-what"><span>2 shelves,</span> <span>1 camera</span></p>
+              <p class="tag-price" data-price="starter">$179</p>
+              <p class="tag-each"><span data-each="starter">$89.50</span> a shelf</p>
+              <button class="btn" type="button" data-add="starter"><span data-label>Add to cart</span><span class="sr-only">: Starter Kit</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="kit" data-kit="standard" style="--n: 3">
+          <a class="tower" data-tower="standard" data-shelves="3" href="shop.html?kit=standard" tabindex="-1" aria-hidden="true"></a>
+          <div class="kit-rail">
+            <div class="tag">
+              <h3><a href="shop.html?kit=standard">Standard Kit</a></h3>
+              <p class="tag-what"><span>3 shelves,</span> <span>2 cameras</span></p>
+              <p class="tag-price" data-price="standard">$199</p>
+              <p class="tag-each"><span data-each="standard">$66.33</span> a shelf</p>
+              <button class="btn" type="button" data-add="standard"><span data-label>Add to cart</span><span class="sr-only">: Standard Kit</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="kit" data-kit="family" style="--n: 5">
+          <a class="tower" data-tower="family" data-shelves="5" href="shop.html?kit=family" tabindex="-1" aria-hidden="true"></a>
+          <div class="kit-rail">
+            <div class="tag">
+              <h3><a href="shop.html?kit=family">Family Kit</a></h3>
+              <p class="tag-what"><span>5 shelves,</span> <span>3 cameras</span></p>
+              <p class="tag-price" data-price="family">$299</p>
+              <p class="tag-each"><span data-each="family">$59.80</span> a shelf</p>
+              <button class="btn" type="button" data-add="family"><span data-label>Add to cart</span><span class="sr-only">: Family Kit</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="kit" data-kit="walkin" style="--n: 8">
+          <a class="tower" data-tower="walkin" data-shelves="8" href="shop.html?kit=walkin" tabindex="-1" aria-hidden="true"></a>
+          <div class="kit-rail">
+            <div class="tag">
+              <h3><a href="shop.html?kit=walkin"><span class="nowrap">Walk-In</span> Kit</a></h3>
+              <p class="tag-what"><span>8 shelves,</span> <span>4 cameras</span></p>
+              <p class="tag-price" data-price="walkin">$499</p>
+              <p class="tag-each"><span data-each="walkin">$62.38</span> a shelf</p>
+              <button class="btn" type="button" data-add="walkin"><span data-label>Add to cart</span><span class="sr-only">: Walk-In Kit</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- In the box: every part of a kit in its own cubby -->
+    <section class="box" id="box" aria-labelledby="box-title">
+      <div class="cubbies" data-cubbies>
+        <div class="cubby cubby-head" data-cubby="pack" data-paint="white"><picture><source media="(max-width: 640px)" srcset="assets/img/cubby-pack-phone.webp"><img class="still" src="assets/img/cubby-pack.webp" width="1393" height="747" loading="lazy" alt=""></picture><h2 id="box-title">What's in the box</h2>
+          <p>Every kit has all of these parts. Bigger kits add more liners and cameras, and the <span class="nowrap">Walk-In</span> Kit doubles the light strips and battery packs.</p>
+        </div>
+        <div class="cubby cubby-wide" data-cubby="liners" data-paint="mint"><img class="still" src="assets/img/cubby-liners.webp" width="1393" height="747" loading="lazy" alt=""><h3>Smart liners</h3><p>24 by 14 inches and about an inch high. They snap together.</p></div>
+        <div class="cubby" data-cubby="hub" data-paint="peach"><img class="still" src="assets/img/cubby-hub.webp" width="540" height="594" loading="lazy" alt=""><h3>Hub</h3><p>Links your liners to the app without wires</p></div>
+        <div class="cubby on-dark" data-cubby="strip" data-paint="charcoal"><img class="still" src="assets/img/cubby-strip.webp" width="540" height="594" loading="lazy" alt=""><h3>Light strip</h3><p>Green or amber at a glance</p></div>
+        <div class="cubby" data-cubby="door" data-paint="amber"><img class="still" src="assets/img/cubby-door.webp" width="540" height="594" loading="lazy" alt=""><h3>Door sensor</h3><p>Notices when the pantry opens</p></div>
+        <div class="cubby on-dark" data-cubby="battery" data-paint="pine"><img class="still" src="assets/img/cubby-battery.webp" width="540" height="594" loading="lazy" alt=""><h3>Battery pack</h3><p>Recharges over <span class="nowrap">USB-C</span></p></div>
+        <div class="cubby" data-cubby="cable" data-paint="green"><img class="still" src="assets/img/cubby-cable.webp" width="540" height="594" loading="lazy" alt=""><h3><span class="nowrap">USB-C</span> cable</h3><p>Charges the battery pack</p></div>
+      </div>
+    </section>
+
+    <!-- Film -->
+    <section class="film on-charcoal" id="film" aria-labelledby="film-title">
+      <div class="film-frame" data-film>
+        <h2 id="film-title">From lost rice to dinner <span>in 30 seconds.</span></h2>
+        <video controls playsinline preload="none" poster="assets/video/film-poster.webp" width="1920" height="1080" aria-label="A 30-second film. Someone looks for rice in a dark, messy pantry and finds three bags of it. The lights come on, everything puts itself away, and a PantryPal liner keeps track until dinner is made.">
+          <source src="assets/video/pantrypal-film.mp4" type="video/mp4">
+          <track kind="captions" src="assets/video/pantrypal-film.vtt" srclang="en" label="English">
+        </video>
+      </div>
+    </section>
+
+    <!-- Reviews: hidden until js/store-data.js has real ones -->
+    <section class="reviews section" data-reviews hidden aria-labelledby="reviews-title">
+      <div class="wrap">
+        <h2 id="reviews-title">What customers say</h2>
+        <ul class="reviews-list" data-review-list></ul>
+      </div>
+    </section>
+
+    <!-- Questions, as notes stuck to the pantry door -->
+    <section class="asks" aria-labelledby="asks-title">
+      <div class="wrap">
+        <div class="asks-head">
+          <h2 id="asks-title">Good questions</h2>
+          <p><a href="faq.html">Read all the answers</a> or <a href="contact.html">ask your own</a>.</p>
+        </div>
+        <dl class="asks-notes">
+          <div><dt>Will it fit my shelf?</dt><dd>Each liner is 24 by 14 inches and lies flat, so it fits most pantry shelves with nothing to drill or mount.</dd></div>
+          <div><dt>Does the camera record my kitchen?</dt><dd>No. It reads barcodes on the device itself, and no images leave your home.</dd></div>
+          <div><dt>Do I have to keep it plugged in?</dt><dd>No. It runs on a rechargeable battery pack that tops up over <span class="nowrap">USB-C</span>.</dd></div>
+          <div><dt>Do I need PantryPal+?</dt><dd>No. The liners and the free app work without it. PantryPal+ adds meal plans and household sharing for <span data-price="plus">$3.99</span> a month.</dd></div>
+          <div><dt>What if I send it back?</dt><dd>Email us and we'll set up the return. Returned kits are refurbished and donated to local food pantries.</dd></div>
+          <div><dt>Is this a real store?</dt><dd>It's a <a href="https://veinternational.org/" target="_blank" rel="noopener">Virtual Enterprise<span class="sr-only"> (opens in a new tab)</span></a> firm run by students at Saint Joseph High School. No real money changes hands.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Mission, and one last light switch -->
+    <section class="last on-dark" aria-labelledby="mission-title" data-last>
+      <div class="last-room" data-night data-bay="pine" data-inches="23" data-inches-small="31" data-deep="15" data-stock="soup potato jarBeans tomatoes jarPeas jarTomato jarOats oil jarPasta crackers rice corn jarPeanut syrup">
+        <img class="still" src="assets/img/still-last.webp" width="1600" height="820" loading="lazy" alt="">
+        <div class="wrap last-in">
+          <div class="last-words">
+            <h2 id="mission-title">No one should have to wonder what's in their kitchen.</h2>
+            <p>Our mission is to eliminate food waste, one pantry at a time. When a kit comes back to us, we inspect it, refurbish it and donate it to a local food pantry.</p>
+            <a class="btn btn-plain" href="about.html">Meet the team</a>
+          </div>
+          <button class="switch" type="button" data-night-switch aria-pressed="false">
+            <span class="switch-plate" aria-hidden="true"><i></i></span>
+            <span class="switch-say">Last one out gets the lights</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-in">
+        <div class="footer-about">
+          <a href="index.html"><img class="footer-logo" src="assets/brand/logo-white-stacked.svg" width="150" height="98" alt="PantryPal home"></a>
+          <p>The smart liner for the shelves you already own. Know what you have. Cook what you love!</p>
+          <a class="footer-social" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg> @pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a>
+        </div>
+        <nav aria-labelledby="foot-shop">
+          <h2 id="foot-shop">Shop</h2>
+          <ul>
+            <li><a href="shop.html?kit=starter">Starter Kit</a></li>
+            <li><a href="shop.html?kit=standard">Standard Kit</a></li>
+            <li><a href="shop.html?kit=family">Family Kit</a></li>
+            <li><a href="shop.html?kit=walkin">Walk-In Kit</a></li>
+            <li><a href="shop.html#plus">PantryPal+</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-company">
+          <h2 id="foot-company">Company</h2>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html#team">Our team</a></li>
+            <li><a href="about.html#giving-back">Giving back</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-help">
+          <h2 id="foot-help">Help</h2>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="returns.html">Returns</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-end">
+        <p>Disclaimer: This Virtual Enterprise online store is for educational purposes only (<span class="nowrap">2026-2027 – PantryPal</span>).</p>
+        <address>PantryPal, 237 Bridge Street, Metuchen, NJ 08840. Email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</address>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>film</title><link rel="stylesheet" href="/site/css/base.css"><style>body{margin:0;background:#000}canvas{display:block;width:960px}</style><body>
+<script src="lib/three.js"></script><script src="lib/stage.js"></script><script src="lib/groceries.js"></script><script src="lib/cabinet.js"></script><script src="lib/parts.js"></script><script src="camera.js"></script><script src="scenes.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), w = +q.get("w") || 1920, h = Math.round((w * 9) / 16); Pantry.pause = async () => {};
+  await Promise.all(["600", "700", "800"].map((k) => document.fonts.load(k + " 40px Poppins"))); await document.fonts.load("600 40px Inter");
+  const cam = new FilmCamera(w, h), r = cam.renderer; await Pantry.stock(r, false);
+  const holder = { scene: new THREE.Scene(), renderer: r }; await Pantry.Stage.prototype.reflections.call(holder);
+  const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d"), b = g.createRadialGradient(256, 256, 0, 256, 256, 256); [[0, 1], [0.16, 0.96], [0.3, 0.7], [0.42, 0.52], [0.5, 0.6], [0.56, 0.44], [0.76, 0.2], [0.93, 0.05], [1, 0]].forEach(([at, v]) => b.addColorStop(at, `rgb(${v * 255},${v * 250},${v * 236})`)); g.fillStyle = b; g.fillRect(0, 0, 512, 512);
+  const map = new THREE.CanvasTexture(c); map.env = holder.scene.environment; const look = Film.build(map);
+  window.shoot = async (t, n, shutter) => { await cam.frame(t, look, n, shutter); const blob = await new Promise((go) => cam.canvas.toBlob(go, "image/jpeg", 0.97)); await fetch("/save", { method: "POST", body: blob, headers: { "x-name": String(t) } }); return r.info.render.triangles; };
+  window.ready = true;
+})().catch((e) => { document.title = "failed"; console.error(e.stack || e); });
+</script>
