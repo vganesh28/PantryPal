@@ -1,5 +1,5 @@
 /* Getting around the page, and the smaller things on it
-   1 Moving around   2 Phone menu   3 Prices and policies   4 Reviews   5 Savings   6 Film   7 Privacy */
+   1 Moving around   2 Phone menu   3 Prices and policies   4 Reviews   5 Savings   6 Film   7 Sharing   8 Privacy */
 
 (function () {
   "use strict";
@@ -84,9 +84,10 @@
     }
   }
 
-  /* The menu underlines the part of the page you're in */
+  /* The menu underlines the part of the page you're in. So does the bar about the kits. */
   const places = $$("[data-nav]");
   const links = Object.fromEntries($$(".nav a").map((a) => [a.hash.slice(1), a]));
+  const barLinks = $$("[data-bar-nav] a"), barPlaces = barLinks.map((a) => $(a.hash));
   let current = null, waiting = false;
   function spy() {
     waiting = false;
@@ -95,6 +96,8 @@
     places.forEach((el) => {
       if (el.offsetParent !== null && el.getBoundingClientRect().top <= line) here = el.dataset.nav;
     });
+    const at = here === "shop" ? barPlaces.findLastIndex((el) => el.getBoundingClientRect().top <= line) : -1;
+    barLinks.forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
     if (here === current) return;
     if (links[current]) links[current].removeAttribute("aria-current");
     if (links[here]) links[here].setAttribute("aria-current", "true");
@@ -256,7 +259,21 @@
     });
   }
 
-  /* 7 Privacy: one button that clears everything this page saved ------------------------------------ */
+  /* 7 Sharing: the phone's own share sheet, or a copied address ------------------------------------------ */
+
+  const share = $("[data-share]"), shared = $("[data-shared]");
+  share.addEventListener("click", async () => {
+    const url = $('link[rel="canonical"]').href;
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) return await navigator.share({ title: "PantryPal", text: "Know what you have. Cook what you love!", url });
+      await navigator.clipboard.writeText(url);
+      shared.textContent = "Link copied. Paste it anywhere.";
+    } catch (e) {
+      if (e.name !== "AbortError") shared.textContent = `Copy this address: ${url}`;
+    }
+  });
+
+  /* 8 Privacy: one button that clears everything this page saved ------------------------------------ */
 
   $("[data-forget]").addEventListener("click", () => {
     PP.cart.clear();

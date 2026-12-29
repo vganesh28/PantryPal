@@ -203,6 +203,15 @@
 .contact .lead { margin-top: 8px; }
 .contact form .btn { justify-self: start; }
 .contact-done { display: grid; gap: 14px; justify-items: start; max-width: 620px; margin-top: 22px; padding: 18px 20px; border-radius: var(--corner); background: var(--mist); }
-.contact-side { display: grid; gap: 22px; align-content: start; padding-top: 6px; }
+.contact-side { display: grid; gap: 32px; align-content: start; padding-top: 6px; }
+.contact-side dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 22px 28px; }
+.follow { padding-top: 26px; border-top: 1px solid var(--line); }
+.follow-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 16px 0 18px; }
+.follow-pics img { width: 100%; border-radius: 3px; }
+@media (min-width: 761px) { .follow-pics img { aspect-ratio: 5 / 4; object-fit: cover; } }
+.follow .btn-row { gap: 10px 12px; }
+.follow .btn { flex: 1 1 12.6rem; padding-inline: 1rem; }
+.follow .fine:not(:empty) { margin-top: 10px; }
+@media (min-width: 521px) and (max-width: 760px) { .follow-pics { grid-template-columns: repeat(4, 1fr); } }
 .contact-side dt { font: 600 1.1rem/1.4 var(--display); }
 @media (max-width: 760px) { .contact-in { grid-template-columns: minmax(0, 1fr); } .contact form .btn { justify-self: stretch; } }

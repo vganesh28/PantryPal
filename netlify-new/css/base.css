@@ -218,6 +218,8 @@ a:hover { text-decoration-thickness: 2px; }
 .nav a:hover::after { opacity: 0.3; }
 .nav a[aria-current]::after { opacity: 1; }
 
+.nav .nav-sub { display: none; }
+
 .header-tools { display: flex; align-items: center; gap: 6px; }
 .icon-link { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--corner); }
 .icon-link:hover { background: var(--mist); }
@@ -262,6 +264,7 @@ a:hover { text-decoration-thickness: 2px; }
   }
   .nav.is-open { display: flex; }
   .nav a { display: block; padding: 0.95rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+  .nav .nav-sub { display: block; padding: 0.7rem 0 0.7rem 1.1rem; font-size: 1rem; }
   .nav a:last-child { border: 0; }
   .nav a::after { display: none; }
   .nav a[aria-current] { font-weight: 650; }

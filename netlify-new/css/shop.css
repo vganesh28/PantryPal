@@ -1,5 +1,5 @@
 /* The store
-   1 Kits   2 One kit up close   3 What's in the box   4 Compare   5 PantryPal+ */
+   1 Kits   2 One kit up close   3 The bar that follows along   4 What's in the box   5 Compare   6 PantryPal+ */
 
 /* 1 Kits ------------------------------------------------------------------------- */
 
@@ -47,7 +47,7 @@
 .detail { padding-block: clamp(20px, 2.4vw, 36px) var(--section); }
 .detail-in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 36px clamp(32px, 5vw, 80px); align-items: start; }
 
-.spin { position: sticky; top: calc(var(--header) + 20px); border-radius: 3px; background: var(--studio); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
+.spin { position: sticky; top: calc(var(--header) + 20px); border-radius: 3px; background: var(--studio); overflow: hidden; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .spin.is-held { cursor: grabbing; }
 .spin img, .spin canvas { width: 100%; height: min(calc(100vh - var(--header) - 40px), 62vw); object-fit: cover; }
 .spin canvas { position: absolute; inset: 0; }
@@ -134,7 +134,38 @@
   .spin-turn { position: static; padding: 6px 0 10px; }
 }
 
-/* 3 What's in the box ------------------------------------------------------------------ */
+/* 3 The bar that follows along ---------------------------------------------------------- */
+
+/* It sticks under the menu for as long as the page is about the kits. On phones it sticks to the bottom of the screen. */
+.tour { --tourbar: 60px; }
+.kitbar { position: sticky; z-index: 30; top: var(--header); border-block: 1px solid var(--line); background: var(--white); }
+.kitbar-in { display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); height: var(--tourbar); }
+.kitbar-kit { display: flex; align-items: center; gap: 12px; min-width: 10.4rem; line-height: 1.3; text-decoration: none; }
+.kitbar-kit img { width: 38px; height: 46px; border-radius: 3px; background: var(--studio); object-fit: cover; }
+.kitbar-kit b { display: block; font: 600 1rem/1.3 var(--display); letter-spacing: -0.01em; }
+.kitbar-kit:hover b { text-decoration: underline 1px; text-underline-offset: 0.2em; }
+.kitbar-kit > span > span:not(.sr-only) { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.kitbar nav { display: flex; align-self: stretch; gap: clamp(16px, 2vw, 32px); margin-inline: auto; }
+.kitbar nav a { position: relative; display: grid; place-items: center; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
+.kitbar nav a::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: currentColor; opacity: 0; transition: opacity 0.2s; }
+.kitbar nav a:hover::after { opacity: 0.3; }
+.kitbar nav a[aria-current]::after { opacity: 1; }
+.kitbar .btn { min-height: 42px; padding: 0.4rem 1.2rem; font-size: 0.98rem; white-space: nowrap; }
+/* 58.75em is 940px, and less room when the browser's text is set larger */
+@media (min-width: 58.8125em) { .tour > section { scroll-margin-top: calc(var(--tourbar) + 1px); } }
+@media (max-width: 58.75em) {
+  .tour { display: flex; flex-direction: column; }
+  .kitbar { order: 1; top: auto; bottom: 0; border-bottom: 0; }
+  .kitbar nav { display: none; }
+  .kitbar-in { gap: 12px; }
+  .kitbar-kit { min-width: 0; margin-right: auto; }
+}
+@media (max-width: 379px) { .kitbar .btn { padding-inline: 0.9rem; } }
+@media (max-width: 339px) { .kitbar-kit img { display: none; } }
+/* No room to spare in windows this low, or with text this large */
+@media (max-height: 480px), (max-width: 18em) { .kitbar { position: static; } }
+
+/* 4 What's in the box ------------------------------------------------------------------ */
 
 .box { background: linear-gradient(90deg, #c6ccc1, #aab3a7); }
 .box-view { position: relative; max-width: 1800px; margin-inline: auto; }
@@ -158,7 +189,7 @@
 }
 @media (max-width: 560px) { .box-parts { grid-template-columns: 1fr 1fr; } }
 
-/* 4 Compare ------------------------------------------------------------------------------- */
+/* 5 Compare ------------------------------------------------------------------------------- */
 
 .compare { padding-block: var(--section); }
 .compare h2 { margin-bottom: clamp(18px, 2vw, 28px); }
@@ -169,6 +200,7 @@
 .compare thead td { border-bottom: 2px solid var(--charcoal); }
 .compare tbody th { color: var(--muted); font-weight: 400; }
 .compare tbody td { font-size: 1.0625rem; }
+.compare .is-for td { line-height: 1.35; }
 .compare .is-price th { color: inherit; font-weight: 600; }
 .compare .is-price td { font: 600 1.2rem/1.3 var(--display); }
 .compare tfoot td { padding-block: 20px 8px; border: 0; }
@@ -181,6 +213,7 @@
   .compare thead th { font-size: clamp(0.7rem, 3.1vw, 1.05rem); letter-spacing: -0.03em; white-space: nowrap; }
   .compare thead span, .compare tfoot i { display: none; }
   .compare tbody td { font-size: clamp(0.88rem, 3.9vw, 1rem); }
+  .compare .is-for td { font-size: clamp(0.72rem, 3.2vw, 1rem); }
   .compare .is-price td { font-size: 1.05rem; }
   .compare tfoot .btn { min-height: 44px; padding: 0.4rem 0; }
 }
@@ -196,7 +229,7 @@
   .compare thead td, .compare tfoot td:first-child { display: none; }
 }
 
-/* 5 PantryPal+ ------------------------------------------------------------------------------- */
+/* 6 PantryPal+ ------------------------------------------------------------------------------- */
 
 .plus { background: var(--charcoal); color: var(--white); --focus: #ffffff; overflow: hidden; }
 .plus-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px clamp(40px, 9vw, 150px); align-items: center; }

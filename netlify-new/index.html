@@ -15,6 +15,45 @@
   <meta property="og:image" content="https://pantrypalvei.netlify.app/assets/img/share.jpg">
   <meta property="og:image:alt" content="A pantry at night, with a green light along every shelf">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- What search engines read about the firm and the film -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://pantrypalvei.netlify.app/#firm",
+        "name": "PantryPal",
+        "description": "A Virtual Enterprise firm run by students at Saint Joseph High School in Metuchen, New Jersey. It makes a smart liner for pantry shelves.",
+        "slogan": "Know what you have. Cook what you love!",
+        "url": "https://pantrypalvei.netlify.app/",
+        "logo": "https://pantrypalvei.netlify.app/assets/brand/apple-touch-icon.png",
+        "email": "pantrypalvei@gmail.com",
+        "foundingDate": "2026-10",
+        "address": { "@type": "PostalAddress", "streetAddress": "237 Bridge Street", "addressLocality": "Metuchen", "addressRegion": "NJ", "postalCode": "08840", "addressCountry": "US" },
+        "award": ["Top 10%, 2026-27 National Elevator Pitch Competition", "Gold ranking, VEI Circles of Excellence, November 2026"],
+        "sameAs": ["https://www.instagram.com/pantrypal.vei/"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "PantryPal",
+        "url": "https://pantrypalvei.netlify.app/",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://pantrypalvei.netlify.app/#firm" }
+      },
+      {
+        "@type": "VideoObject",
+        "name": "PantryPal in 30 seconds",
+        "description": "A liner slides onto a shelf, groceries arrive, meals get cooked and the light turns amber when the tomato sauce needs using.",
+        "thumbnailUrl": "https://pantrypalvei.netlify.app/assets/video/film-poster.webp",
+        "contentUrl": "https://pantrypalvei.netlify.app/assets/video/pantrypal-film.mp4",
+        "uploadDate": "2026-12-28",
+        "duration": "PT28S",
+        "publisher": { "@id": "https://pantrypalvei.netlify.app/#firm" }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -53,6 +92,11 @@
         <a href="#how-it-works">How it works</a>
         <a href="#app">App</a>
         <a href="#shop">Shop</a>
+        <!-- These four only show in the phone menu. On wider screens the bar under the menu has them. -->
+        <a class="nav-sub" href="#box">What's in the box</a>
+        <a class="nav-sub" href="#compare">Compare the kits</a>
+        <a class="nav-sub" href="#plus">PantryPal+</a>
+        <a class="nav-sub" href="#film">The film</a>
         <a href="#about">About</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
@@ -114,7 +158,8 @@
     <!-- What people can count on -->
     <section class="proof" aria-label="Good to know">
       <ul class="wrap">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.6-1.4 7.2 4.8-2.6 4.8 2.6-1.4-7.2"/></svg><p><b>Ranked in the top 10%</b> <a href="https://veinternational.org/competition-results/" target="_blank" rel="noopener">2026-27 National Elevator Pitch Competition<span class="sr-only"> (opens the results in a new tab)</span></a></p></li>
+        <li class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.6-1.4 7.2 4.8-2.6 4.8 2.6-1.4-7.2"/></svg><p><b>Ranked in the top 10%</b> <a href="https://veinternational.org/competition-results/" target="_blank" rel="noopener">2026-27 National Elevator Pitch Competition<span class="sr-only"> (opens the results in a new tab)</span></a></p></li>
+        <li class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 5.5H3.8v1.2A3.6 3.6 0 0 0 7.3 10.3M17 5.5h3.2v1.2a3.6 3.6 0 0 1-3.5 3.6M12 14v3.5M8 20.5c0-1.7 1.8-3 4-3s4 1.3 4 3Z"/></svg><p><b>Gold ranking</b> <a href="https://veinternational.org/circles-of-excellence/" target="_blank" rel="noopener">VEI Circles of Excellence, November&nbsp;2026<span class="sr-only"> (opens the ranking in a new tab)</span></a></p></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 10h4.2l3.8 3.6v2.9h-8z"/><circle cx="7" cy="17.6" r="2"/><circle cx="17.2" cy="17.6" r="2"/></svg><p><b>Free shipping</b> <span>On every kit</span></p></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4.5L8 14"/></svg><p><b>30-day returns</b> <span>From the day it arrives</span></p></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 5.8v5.4c0 4.6 3.1 7.9 7.5 9.6 4.4-1.7 7.5-5 7.5-9.6V5.8L12 3Z"/><path d="m8.7 11.9 2.4 2.4 4.3-4.6"/></svg><p><b>1-year warranty</b> <span>Against defects</span></p></li>
@@ -292,6 +337,23 @@
       </div>
     </section>
 
+    <!-- Everything about the kits. The bar at its top stays in view with the kit people picked, on phones at the bottom of the screen. js/shop.js fills it in. -->
+    <div class="tour">
+    <div class="kitbar no-print" data-bar>
+      <div class="wrap kitbar-in">
+        <a class="kitbar-kit" href="#kit"><img src="assets/img/kit-starter-small.webp" width="200" height="240" loading="lazy" alt="" data-bar-pic><span><b data-bar-name>Starter Kit</b> <span data-bar-price>$299</span><span class="sr-only">. Go back to change it</span></span></a>
+        <nav aria-label="About the kits" data-bar-nav>
+          <a href="#box">In the box</a>
+          <a href="#inside">Inside a liner</a>
+          <a href="#light">Food guide</a>
+          <a href="#compare">Compare</a>
+          <a href="#plus">PantryPal+</a>
+          <a href="#savings">Savings</a>
+        </nav>
+        <button class="btn" type="button" data-add="starter" data-bar-add><span data-label>Add to cart</span><span class="sr-only" data-bar-say>: Starter Kit</span></button>
+      </div>
+    </div>
+
     <!-- What's in the box -->
     <section class="box" id="box" aria-labelledby="box-title">
       <div class="box-view">
@@ -455,6 +517,8 @@
       </form>
     </section>
 
+    </div>
+
     <!-- Film -->
     <section class="film" id="film" data-nav="" aria-labelledby="film-title">
       <div class="wrap">
@@ -492,7 +556,7 @@
             <div><dt>Home</dt><dd>Metuchen, New Jersey</dd></div>
             <div><dt>School</dt><dd>Saint Joseph High School</dd></div>
             <div><dt>Team</dt><dd>20 students in 7 departments</dd></div>
-            <div><dt>Recognition</dt><dd><a href="https://veinternational.org/competition-results/" target="_blank" rel="noopener">Top 10% in the 2026-27 National Elevator Pitch Competition<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+            <div><dt>Recognition</dt><dd><a href="https://veinternational.org/competition-results/" target="_blank" rel="noopener">Top 10% in the 2026-27 National Elevator Pitch Competition<span class="sr-only"> (opens in a new tab)</span></a><br><a href="https://veinternational.org/circles-of-excellence/" target="_blank" rel="noopener">Gold ranking in VEI's Circles of Excellence, November&nbsp;2026<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
           </dl>
         </div>
 
@@ -541,6 +605,7 @@
             <details><summary>Which kit do I need?</summary><p>Count your shelves. The Starter Kit covers 2, Standard covers 3, Family covers 5 and Walk-In covers 8. Between sizes? Go up one and keep the spare liner.</p></details>
             <details><summary>Will it fit my shelf?</summary><p>Each liner is 24 inches wide, 14 inches deep and about an inch high. It lies flat, with nothing to drill or mount. <a href="#fit">Check your shelf size</a></p></details>
             <details><summary>What comes in the box?</summary><p>Smart liners, a built-in camera, at least one wireless clip-on camera, the hub, a light strip, a door sensor, a rechargeable battery pack and a <span class="nowrap">USB-C</span> cable. <a href="#compare">Compare exact counts</a></p></details>
+            <details><summary>How is it different from a grocery list app?</summary><p>A list app only knows what you type into it. PantryPal reads the barcode as you put food away and weighs what's left, so the list keeps itself up to date.</p></details>
             <details><summary>What is it made from?</summary><p>The liner is made from recycled plastic.</p></details>
             <details><summary>What is PantryPal+?</summary><p>An optional upgrade. It's free for the first 6 months, then <span data-price="plus">$4.99</span> a month. It adds weekly meal plans and one shared pantry for everyone at home. You can cancel anytime. The app itself is free with every kit.</p></details>
           </section>
@@ -595,11 +660,22 @@
           </div>
           <noscript><p>The form needs JavaScript. You can always email <a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a>.</p></noscript>
         </div>
-        <dl class="contact-side">
+        <div class="contact-side">
+        <dl>
           <div><dt>Email</dt><dd><a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a></dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener">@pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a></dd></div>
           <div><dt>Mail</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=237+Bridge+Street+Metuchen+NJ+08840" target="_blank" rel="noopener">237 Bridge Street<br>Metuchen, NJ 08840<span class="sr-only"> (opens a map in a new tab)</span></a></dd></div>
         </dl>
+        <div class="follow">
+          <h3>PantryPal on Instagram</h3>
+          <p>Pictures and news from the team.</p>
+          <a class="follow-pics" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/follow-1.webp" width="480" height="480" loading="lazy" alt=""><img src="assets/img/follow-2.webp" width="480" height="480" loading="lazy" alt=""><img src="assets/img/follow-3.webp" width="480" height="480" loading="lazy" alt=""><img src="assets/img/follow-4.webp" width="480" height="480" loading="lazy" alt=""></a>
+          <div class="btn-row">
+            <a class="btn" href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener">Follow @pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a>
+            <button class="btn btn-line" type="button" data-share>Share this page</button>
+          </div>
+          <p class="fine" role="status" data-shared></p>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -659,7 +735,7 @@
       <div class="footer-in">
         <div class="footer-brand"><img src="assets/brand/logo-white.svg" width="170" height="38" alt="PantryPal"><p>The smart liner for the shelves you already own.</p><p><a href="mailto:pantrypalvei@gmail.com">pantrypalvei@gmail.com</a><br><a href="https://www.instagram.com/pantrypal.vei/" target="_blank" rel="noopener">@pantrypal.vei<span class="sr-only"> on Instagram, opens in a new tab</span></a></p></div>
         <nav aria-label="Shop"><h2>Shop</h2><a href="#kit" data-pick="starter">Starter Kit</a><a href="#kit" data-pick="standard">Standard Kit</a><a href="#kit" data-pick="family">Family Kit</a><a href="#kit" data-pick="walkin">Walk-In Kit</a><a href="#plus">PantryPal+</a></nav>
-        <nav aria-label="Product"><h2>Product</h2><a href="#how-it-works">How it works</a><a href="#app">The app</a><a href="#box">What's in the box</a><a href="#inside">Inside a liner</a><a href="#compare">Compare kits</a></nav>
+        <nav aria-label="Product"><h2>Product</h2><a href="#how-it-works">How it works</a><a href="#app">The app</a><a href="#box">What's in the box</a><a href="#inside">Inside a liner</a><a href="#light">How long food keeps</a><a href="#compare">Compare kits</a></nav>
         <nav aria-label="Company"><h2>Company</h2><a href="#about">About us</a><a href="#team">The team</a><a href="#film">The film</a></nav>
         <nav aria-label="Help"><h2>Help</h2><a href="#faq">FAQ</a><a href="#returns">Returns</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
       </div>

@@ -42,6 +42,9 @@ Everything about products and policies is in [`js/store-data.js`](js/store-data.
 | Free months of PantryPal+ | `freeMonths` on `plus` | The shop, cart and receipt update. A few sentences in `index.html` say 6 months and have to be changed by hand. |
 | Return window | `returnWindowDays` | Shows in the questions about returns. "30-day returns" near the top and the "Shipping and returns" note are changed by hand. |
 | Warranty | `warrantyYears` | Adds a question about the warranty |
+| Who a kit is for | `bestFor` | Shows in "Compare the kits" |
+| Awards | `index.html`, search for "Circles of Excellence" | Three places: under the opening, in About, and in the search data at the top of the file. The ranking changes during the year, so check it at the end of each period. |
+| Instagram pictures | `assets/img/follow-1.webp` to `follow-4.webp` | The four squares in Contact. Any square pictures work. |
 | Customer reviews | `reviews` | The reviews section appears. Add only reviews real customers wrote. |
 
 Pictures and fonts stay in a visitor's browser for up to a week. If you replace a picture, give the new file a new name so everybody sees it right away.
@@ -52,7 +55,7 @@ Pictures and fonts stay in a visitor's browser for up to a week. If you replace 
 | --- | --- |
 | `index.html` | The whole page, top to bottom in the order you scroll |
 | `css/` | `base.css` has the colors, type, buttons, header, footer and cart. `opening.css` is the pantry at the top, `story.css` the scrolling shelf, and `app.css` the phone and everything on its screen. `shop.css`, `sections.css` and `checkout.css` match their parts of the page. |
-| `js/` | `store-data.js` is the settings. `opening.js` lights the pantry, `story.js` plays the scrolling shelf, `keeps.js` is "How long does it keep once it's open?", and `ar.js` is "See it on your shelf". `shop.js` is the kit chooser and `cart.js` the cart. `pay.js` moves the cart to the VE portal and `checkout.js` does the rest of checkout and the receipt. `contact.js` and `poll.js` do what they say. `site.js` has the menu and smaller things. `app-screens.js` draws the app, and `app.js` makes it work. |
+| `js/` | `store-data.js` is the settings. `opening.js` lights the pantry, `story.js` plays the scrolling shelf, `keeps.js` is "How long does it keep once it's open?", and `ar.js` is "See it on your shelf". `shop.js` is the kit chooser and the bar that follows along with the chosen kit, and `cart.js` the cart. `pay.js` moves the cart to the VE portal and `checkout.js` does the rest of checkout and the receipt. `contact.js` and `poll.js` do what they say. `site.js` has the menu and smaller things. `app-screens.js` draws the app, and `app.js` makes it work. |
 | `assets/img`, `assets/video` | Still pictures and the film |
 | `assets/story`, `assets/shelf` | The pictures behind the scrolling shelf, and the same shelf at every fill level |
 | `assets/spin` | Each kit from 21 angles, for "Drag to look around" |
@@ -85,3 +88,4 @@ The products, pictures, film and music were made for this site. They show the co
 - Cost of food waste: [EPA, Estimating the Cost of Food Waste to American Consumers](https://www.epa.gov/land-research/estimating-cost-food-waste-american-consumers)
 - How long food keeps: [North Dakota State University Extension, Food Storage Guide Answers the Question](https://www.ndsu.edu/agriculture/extension/publications/food-storage-guide-answers-question)
 - Competition result: [Virtual Enterprises International, competition results](https://veinternational.org/competition-results/)
+- Gold ranking, period 2 (November 2026): [Virtual Enterprises International, Circles of Excellence](https://veinternational.org/circles-of-excellence/)

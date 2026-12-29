@@ -248,7 +248,7 @@
 
   /* A line at the bottom for what just happened, or a banner at the top when food needs using */
   function note({ kind, title, text, banner }) {
-    const [first, more] = text.split(/(?<=\.) /); // small phones have room for one sentence
+    const [first, more] = text.replace(". ", ".\n").split("\n"); // small phones have room for one sentence
     if (banner) return `<button class="banner" type="button" data-tab="recipes" data-key="${title} ${text}"><img src="assets/brand/favicon.svg" width="36" height="36" alt=""><span><b>${title}</b>${text}</span><small>now</small></button>`;
     return `<p class="toast is-${kind}" data-key="${title} ${text}"><i>${icon(kind)}</i><span><b>${title}</b>${first}${more ? `<span class="more"> ${more}</span>` : ""}</span></p>`;
   }

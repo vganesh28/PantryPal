@@ -165,24 +165,28 @@
 /* 6 What people can count on ------------------------------------------------------------------ */
 
 .proof { padding-block: 22px; }
-.proof ul { display: grid; grid-template-columns: 1.55fr 1fr 1.15fr 1fr; gap: 16px clamp(20px, 3vw, 48px); }
+.proof ul { display: grid; grid-template-columns: 1.4fr 1.4fr 0.9fr 1.05fr 0.95fr; gap: 16px clamp(16px, 2vw, 36px); }
 .proof li { display: grid; grid-template-columns: auto 1fr; gap: 13px; align-items: center; }
 .proof svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .proof p { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 .proof b { display: block; color: var(--charcoal); font: 600 1.02rem/1.35 var(--display); }
-@media (max-width: 1000px) { .proof ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1220px) {
+  .proof ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 24px; }
+  .proof li { grid-column: span 2; }
+  .proof .award { grid-column: span 3; }
+}
 @media (max-width: 560px) {
   .proof { padding-block: 18px 20px; }
-  .proof ul { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 18px 10px; }
-  .proof li:first-child { grid-column: 1 / -1; }
-  .proof li + li { grid-template-columns: auto; justify-items: center; gap: 4px; text-align: center; }
-  .proof li + li b { font-size: clamp(0.78rem, 3.55vw, 0.92rem); white-space: nowrap; }
-  .proof li + li span { display: none; }
+  .proof ul { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px 10px; }
+  .proof .award { grid-column: 1 / -1; }
+  .proof li:not(.award) { grid-column: auto; grid-template-columns: auto; justify-items: center; gap: 4px; margin-top: 4px; text-align: center; }
+  .proof li:not(.award) b { font-size: clamp(0.78rem, 3.55vw, 0.92rem); white-space: nowrap; }
+  .proof li:not(.award) span { display: none; }
 }
 /* Very narrow windows, or very large text */
 @media (max-width: 21.6em) {
   .proof ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .proof li + li b { white-space: normal; }
+  .proof li:not(.award) b { white-space: normal; }
 }
 @media (max-width: 14em) { .proof ul { grid-template-columns: minmax(0, 1fr); } }
 

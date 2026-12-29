@@ -1,4 +1,4 @@
-/* The store: counting shelves, choosing a kit, looking around it, checking that it fits, comparing */
+/* The store: counting shelves, choosing a kit, looking around it, the bar that follows along, checking that it fits, comparing */
 
 (function () {
   "use strict";
@@ -69,6 +69,14 @@
     const now = $("[data-buy-now]", detail);
     now.hidden = !kit.veBuyButton;
     now.href = `${kit.veBuyButton}?qty=${qty}`;
+
+    /* The bar that follows along adds the same things as the big button */
+    const bar = $("[data-bar]"), barAdd = $("[data-bar-add]", bar), many = qty > 1 ? `${qty} ${kit.name}s` : kit.name;
+    $("[data-bar-pic]", bar).src = kit.thumb;
+    $("[data-bar-name]", bar).textContent = many;
+    $("[data-bar-price]", bar).textContent = $("[data-sum]", detail).textContent;
+    $("[data-bar-say]", bar).textContent = `: ${many}`;
+    ["add", "qty", "with"].forEach((key) => (add.dataset[key] ? (barAdd.dataset[key] = add.dataset[key]) : delete barAdd.dataset[key]));
   }
   /* Straight to the VE cart with this kit. The receipt will show it once it's paid. */
   $("[data-buy-now]", detail).addEventListener("click", () => PP.pay.note(kit.id, qty));
@@ -253,6 +261,7 @@
   /* Compare: the numbers come from store-data.js -------------------------------------------- */
 
   $("[data-compare]").innerHTML = [
+    ["Best for", (p) => p.bestFor, "is-for"],
     ["Shelves covered", (p) => p.shelves],
     ["Built-in cameras", (p) => p.cameras],
     ["Clip-on cameras", (p) => p.clipOns],
