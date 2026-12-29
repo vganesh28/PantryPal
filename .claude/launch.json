@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": [".claude/preview.js", "pantrypal/pantrypal", "8140"],
       "port": 8140
+    },
+    {
+      "name": "netlify-new",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [".claude/preview.js", "netlify-new", "8151"],
+      "port": 8151
     }
   ]
 }

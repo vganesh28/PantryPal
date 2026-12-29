@@ -1,0 +1,197 @@
+/* The opening: a pantry at night
+   1 The picture   2 The lights   3 The label   4 Words and buttons   5 Kit links   6 What people can count on   7 The film, over the page */
+
+/* On very wide windows these three spread out with the picture, so the words stay on the wall */
+:root { --wide: max(1320px, 62vw); }
+.header .wrap, .hero-copy, .range .wrap { width: min(var(--wide), 100% - 2 * var(--side)); }
+
+/* 1 The picture ------------------------------------------------------------------ */
+
+.hero { --focus: #ffffff; margin-top: calc(-1 * var(--header)); background: var(--night); color: var(--white); }
+.hero-view {
+  container-type: size;
+  position: relative;
+  height: max(520px, 100vh - var(--bar) - 93px); /* the kit links fit under it in the first window */
+  height: max(520px, 100svh - var(--bar) - 93px);
+  overflow: hidden;
+}
+/* As small as it can be while covering the space. --w is its width. On narrow windows most of what gets cut off is on the right,
+   so the wall behind the words stays. */
+.scene {
+  --w: max(100cqw, 100cqh * 16 / 9);
+  position: absolute;
+  top: calc((100cqh - var(--w) * 9 / 16) * 0.55);
+  left: max(100cqw - var(--w), var(--w) * -0.03);
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+}
+.scene picture, .scene picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Keeps the menu readable over the jars */
+.hero-view::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(rgb(7 17 13 / 0.78), rgb(7 17 13 / 0.5) 45%, transparent); pointer-events: none; }
+
+/* 2 The lights --------------------------------------------------------------------- */
+
+/* They come on from the far end of the shelves to the near end */
+@property --on { syntax: "<percentage>"; inherits: false; initial-value: 130%; }
+.scene-lit { --on: 24%; -webkit-mask: linear-gradient(90deg, #000 calc(var(--on) - 18%), transparent var(--on)); mask: linear-gradient(90deg, #000 calc(var(--on) - 18%), transparent var(--on)); }
+.is-lit .scene-lit { --on: 130%; transition: --on 2s cubic-bezier(0.45, 0.05, 0.35, 1); }
+.is-settled .scene-lit { -webkit-mask: none; mask: none; }
+/* Only the part of the picture that turns amber */
+.scene .scene-amber {
+  inset: 71.481% auto auto 59.514%;
+  width: 37.5%;
+  height: 28.519%;
+  opacity: 0;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 5% 96%, transparent), linear-gradient(transparent, #000 5% 94%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 5% 96%, transparent), linear-gradient(transparent, #000 5% 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  transition: opacity 0.7s;
+}
+.is-amber .scene-amber { opacity: 1; }
+
+/* 3 The label ------------------------------------------------------------------------ */
+
+/* The frame glides from one thing to the next, the way a camera picks things out */
+.spot { --c: var(--white); position: absolute; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.spot.is-on { opacity: 1; transition: opacity 0.3s, top 0.55s var(--ease), left 0.55s var(--ease), width 0.55s var(--ease), height 0.55s var(--ease); }
+.spot.is-soon { --c: var(--amber); }
+.spot i {
+  position: absolute;
+  inset: 0;
+  --h: linear-gradient(var(--c) 0 0);
+  background:
+    var(--h) 0 0 / 16px 2px, var(--h) 0 0 / 2px 16px, var(--h) 100% 0 / 16px 2px, var(--h) 100% 0 / 2px 16px,
+    var(--h) 0 100% / 16px 2px, var(--h) 0 100% / 2px 16px, var(--h) 100% 100% / 16px 2px, var(--h) 100% 100% / 2px 16px;
+  background-repeat: no-repeat;
+}
+.spot p { position: absolute; bottom: calc(100% + 10px); left: 0; width: max-content; padding: 7px 12px 8px; border-left: 3px solid var(--c); border-radius: 2px; background: #f3efe6; color: var(--charcoal); font-size: 0.875rem; line-height: 1.35; }
+.spot.is-end p { right: 0; left: auto; }
+.spot b { display: block; font: 600 1rem/1.3 var(--display); }
+
+/* 4 Words and buttons ------------------------------------------------------------------- */
+
+.hero-copy { position: absolute; z-index: 1; inset: var(--header) 0 0; display: grid; align-content: center; justify-items: start; gap: clamp(16px, 2.4cqh, 26px); margin-inline: auto; padding-bottom: 5cqh; pointer-events: none; }
+.hero-copy > * { pointer-events: auto; }
+.hero-copy h1 { font-size: clamp(2.2rem, min(4.7vw, 9.6svh), 5.1rem); line-height: 1.03; letter-spacing: -0.035em; }
+.hero-copy h1 span { display: block; max-width: 6em; }
+.hero-copy > p { width: min(23.5em, 33vw); min-width: 19em; color: rgb(255 255 255 / 0.88); font-size: clamp(1rem, 1.2vw, 1.15rem); }
+.btn-ghost { border-color: rgb(255 255 255 / 0.7); background: rgb(7 17 13 / 0.35); color: var(--white); }
+.btn-ghost:hover { border-color: var(--white); background: var(--white); color: var(--charcoal); }
+.btn-ghost:active { background: #dfe3e0; color: var(--charcoal); }
+.hero-hint { position: absolute; bottom: 20px; left: max(var(--side), (100cqw - var(--wide)) / 2); color: rgb(255 255 255 / 0.8); font-size: 0.9rem; opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+.is-ready .hero-hint { opacity: 1; }
+.has-pointed .hero-hint { opacity: 0; }
+.for-touch { display: none; }
+@media (hover: none) { .for-touch { display: inline; } .for-mouse { display: none; } }
+
+/* Tall windows and phones have their own picture: words on the wall, shelves below. js/opening.js checks for the same shape. */
+@media (max-aspect-ratio: 11/10) {
+  .hero-view { height: max(540px, 100vh - var(--bar) - 44px); height: max(540px, 100svh - var(--bar) - 44px); }
+  .hero-more { display: var(--more, inline); }
+  .scene { --w: max(100cqw, 100cqh * 0.6 * 1.2); top: max(100cqh - var(--w) / 0.6, var(--w) / 0.6 * var(--lift, 0)); left: calc(100cqw - var(--w)); aspect-ratio: 3 / 5; }
+  .scene .scene-amber { inset: 68.359% auto auto 58.632%; width: 41.368%; height: 17.282%; }
+  .scene-lit { --on: 6%; }
+  .hero-copy { align-content: start; gap: clamp(10px, 1.7svh, 18px); padding: clamp(6px, 2.4svh, 30px) 0 0; }
+  .hero-copy h1 { font-size: clamp(2rem, min(11.6vw, 5.7svh), 4.6rem); }
+  .hero-copy > p { width: min(24em, 100%); min-width: 0; font-size: clamp(0.98rem, 2vw, 1.15rem); line-height: 1.5; }
+  .hero-hint { bottom: 12px; padding: 4px 9px; border-radius: 3px; background: rgb(7 17 13 / 0.66); color: var(--white); }
+}
+@media (max-aspect-ratio: 11/10) and (min-width: 700px) { .scene { --lift: -0.1; } }
+@media (max-aspect-ratio: 11/10) and (max-height: 720px) { .hero-copy { --more: none; } }
+/* Squarish windows, such as half a laptop screen: two lines of headline, and the picture moves up to keep the amber light in view */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 11/10) and (min-width: 560px) {
+  .hero-view { height: max(100vh - var(--bar) - 44px, 88vw); height: max(100svh - var(--bar) - 44px, 88vw); }
+  .scene { top: max(100cqh - var(--w) / 0.6, min(var(--w) / 0.6 * var(--lift, 0), 100cqh - var(--w) / 0.6 * 0.79)); }
+  .hero-copy h1 { font-size: min(8.2vw, 7svh, 4.6rem); }
+  .hero-copy h1 span { max-width: none; }
+  .hero-copy > p { width: min(35em, 100%); }
+}
+/* A phone held sideways */
+@media (max-height: 480px) and (min-aspect-ratio: 11/10) {
+  .hero-view { height: max(300px, 100svh - var(--bar)); }
+  .hero-copy { gap: 10px; padding-bottom: 0; }
+  .hero-copy h1 { font-size: 1.75rem; }
+  .hero-copy > p { width: 34vw; min-width: 0; font-size: 0.92rem; line-height: 1.4; }
+  .hero-copy .btn { min-height: 42px; padding: 0.3rem 0.9rem; font-size: 0.92rem; }
+  .hero-hint { display: none; }
+}
+/* A page zoomed in to 400% */
+@media (max-height: 480px) and (max-width: 460px) and (min-aspect-ratio: 11/10) {
+  .hero-view { height: 25rem; }
+  .hero-copy > p { width: 100%; }
+}
+
+/* 5 Kit links ------------------------------------------------------------------------------ */
+
+.range { position: relative; border-top: 1px solid rgb(255 255 255 / 0.13); }
+.range ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.range li + li { border-left: 1px solid rgb(255 255 255 / 0.13); }
+.range a { display: grid; grid-template-columns: 58px 1fr auto; gap: 14px; align-items: center; height: 100%; padding: 13px clamp(12px, 1.6vw, 24px); text-decoration: none; }
+.range li:first-child a { padding-left: 0; }
+.range li:last-child a { padding-right: 0; }
+.range img { width: 58px; height: 66px; border-radius: 3px; background: var(--studio); object-fit: cover; }
+.range b { display: block; font: 600 1.02rem/1.35 var(--display); }
+.range small { color: rgb(255 255 255 / 0.72); font-size: 0.9rem; }
+.range i { font: 500 1.02rem/1.35 var(--display); font-variant-numeric: tabular-nums; }
+.range a:hover b { text-decoration: underline 1px; text-underline-offset: 0.2em; }
+
+@media (max-width: 1100px) {
+  .range ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .range li:nth-child(odd) { border-left: 0; }
+  .range li:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / 0.13); }
+  .range li:nth-child(odd) a { padding-left: 0; }
+  .range li:nth-child(even) a { padding-right: 0; }
+}
+@media (max-width: 560px) {
+  .range a { grid-template-columns: 46px 1fr; gap: 2px 10px; padding-inline: 12px; }
+  .range b { font-size: 0.97rem; }
+  .range img { grid-row: span 2; width: 46px; height: 58px; }
+  .range span { align-self: end; line-height: 1.3; }
+  .range i { align-self: start; }
+}
+@media (max-width: 400px) {
+  .hero-copy .btn-row { gap: 10px; }
+  .hero-copy .btn { padding-inline: 1.15rem; }
+}
+@media (max-width: 21.2em) {
+  .range ul { grid-template-columns: minmax(0, 1fr); }
+  .range a { grid-template-columns: 52px minmax(0, 1fr) auto; padding: 10px 0; }
+  .range li + li { border-top: 1px solid rgb(255 255 255 / 0.13); border-left: 0; }
+  .range span, .range i { align-self: center; }
+}
+
+/* 6 What people can count on ------------------------------------------------------------------ */
+
+.proof { padding-block: 22px; }
+.proof ul { display: grid; grid-template-columns: 1.55fr 1fr 1.15fr 1fr; gap: 16px clamp(20px, 3vw, 48px); }
+.proof li { display: grid; grid-template-columns: auto 1fr; gap: 13px; align-items: center; }
+.proof svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.proof p { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+.proof b { display: block; color: var(--charcoal); font: 600 1.02rem/1.35 var(--display); }
+@media (max-width: 1000px) { .proof ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .proof { padding-block: 18px 20px; }
+  .proof ul { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 18px 10px; }
+  .proof li:first-child { grid-column: 1 / -1; }
+  .proof li + li { grid-template-columns: auto; justify-items: center; gap: 4px; text-align: center; }
+  .proof li + li b { font-size: clamp(0.78rem, 3.55vw, 0.92rem); white-space: nowrap; }
+  .proof li + li span { display: none; }
+}
+/* Very narrow windows, or very large text */
+@media (max-width: 21.6em) {
+  .proof ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .proof li + li b { white-space: normal; }
+}
+@media (max-width: 14em) { .proof ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* 7 The film, over the page ------------------------------------------------------------------------ */
+
+.cinema { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(4 9 7 / 0.96); color: var(--white); --focus: #ffffff; }
+.cinema[open] { display: grid; place-items: center; animation: cinema-in 0.3s; }
+.cinema::backdrop { background: none; }
+@keyframes cinema-in { from { opacity: 0; } }
+.cinema video { width: min(100vw, (100dvh - 128px) * 16 / 9, 1500px); aspect-ratio: 16 / 9; background: #000; }
+.cinema .close-btn { position: absolute; top: 12px; right: 12px; z-index: 1; color: var(--white); }
+.cinema .close-btn:hover { background: rgb(255 255 255 / 0.14); }

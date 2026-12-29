@@ -1,0 +1,208 @@
+/* Everything else on the page
+   1 Inside a liner   2 How long food keeps   3 Savings   4 Film   5 Reviews
+   6 About            7 Questions   8 Contact */
+
+/* 1 Inside a liner ------------------------------------------------------------------ */
+
+.inside { background: #d3d5d2; overflow: hidden; }
+.inside-head { position: relative; z-index: 1; padding-top: var(--section); }
+.inside-head h2 { margin-bottom: 10px; }
+.inside-head .lead { color: var(--charcoal); }
+.inside-view { position: relative; width: min(1500px, 100%); margin: clamp(-56px, -3vw, 0px) auto 0; }
+/* The photo fades into the section on every side */
+.inside-view img {
+  width: 100%;
+  -webkit-mask: linear-gradient(transparent, #000 9% 90%, transparent), linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+  mask: linear-gradient(transparent, #000 9% 90%, transparent), linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.inside-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.inside-lines path { fill: none; stroke: var(--charcoal); vector-effect: non-scaling-stroke; }
+.inside-lines .is-light { stroke: var(--white); }
+.inside-lines circle { fill: var(--charcoal); stroke: var(--white); stroke-width: 1.5; }
+.inside-parts h3 { font-size: 1.1rem; }
+.inside-parts p { color: #454c49; font-size: 0.98rem; line-height: 1.5; }
+@media (min-width: 1181px) {
+  /* The labels keep to the same side margins as the heading */
+  .inside-parts li { --edge: max(var(--side), (100% - 1320px) / 2); position: absolute; top: calc(var(--ly) * 1%); transform: translateY(-0.75em); }
+  .inside-parts .is-left { left: var(--edge); width: calc(18.4% - var(--edge)); }
+  .inside-parts .is-right { left: 81.5%; width: calc(18.5% - var(--edge)); }
+}
+@media (max-width: 1180px) {
+  .inside-lines { display: none; }
+  .inside-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 24px; width: calc(100% - 2 * var(--side)); margin: 0 auto; padding-bottom: 44px; }
+}
+@media (max-width: 640px) {
+  .inside-view img { aspect-ratio: 1.1; object-fit: cover; }
+  .inside-parts { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+}
+
+/* 2 How long food keeps -------------------------------------------------------------------- */
+
+.keeps { --focus: #ffffff; padding-block: var(--section) clamp(44px, 5vw, 72px); background: var(--night); color: var(--white); overflow: hidden; }
+.keeps-head { position: relative; z-index: 1; }
+.keeps-head .lead { margin-top: 10px; color: rgb(255 255 255 / 0.8); }
+/* The whole shelf when there's room for it. Smaller windows slide along it. */
+.keeps-view { margin-top: clamp(-86px, -4.6vw, -20px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.keeps-view::-webkit-scrollbar { display: none; }
+.keeps-shelf { position: relative; width: max(100%, 73.75rem); }
+.keeps-shelf img { width: 100%; }
+.keeps-shelf > picture:first-child img { -webkit-mask: linear-gradient(transparent, #000 34% 90%, transparent); mask: linear-gradient(transparent, #000 34% 90%, transparent); }
+.keeps-amber {
+  position: absolute;
+  opacity: 0;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 3% 97%, transparent), linear-gradient(transparent, #000 8% 76%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 3% 97%, transparent), linear-gradient(transparent, #000 8% 76%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  transition: opacity 0.5s;
+}
+.keeps-amber.is-left { top: 64.728%; left: 4.722%; width: 47.5%; }
+.keeps-amber.is-right { top: 63.884%; left: 47.847%; width: 48.056%; }
+.amber-left .is-left, .amber-right .is-right { opacity: 1; }
+.keeps-foods label { position: absolute; top: calc(var(--t) * 1%); left: calc(var(--l) * 1%); width: calc((var(--r) - var(--l)) * 1%); height: calc((88.6 - var(--t)) * 1%); cursor: pointer; }
+.keeps-foods input { position: absolute; top: 30%; left: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; }
+/* The times sit on the edge of the shelf, like price tags in a store */
+.keeps .tag { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); transition: background-color 0.2s; }
+.keeps-foods label:hover .tag { background: #f3efe6; }
+.keeps-foods input:checked ~ .tag { background: var(--white); color: var(--charcoal); }
+.keeps-foods label:has(:focus-visible) { outline: 2px solid var(--white); outline-offset: 6px; border-radius: 3px; }
+
+.keeps-tool { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 96px); align-items: center; margin-top: clamp(4px, 1vw, 16px); }
+.keeps-when label { display: block; margin-bottom: 12px; font: 600 clamp(1.15rem, 1.6vw, 1.4rem)/1.3 var(--display); letter-spacing: -0.012em; }
+.keeps input[type="range"] { --track: linear-gradient(90deg, var(--green) calc(12px + (100% - 24px) * var(--soon, 0.7)), var(--amber) 0 calc(12px + (100% - 24px) * var(--past, 0.87)), #6f5526 0); --track-size: 6px; --thumb: var(--white); }
+.keeps-ends { display: flex; justify-content: space-between; margin-top: 6px; color: rgb(255 255 255 / 0.72); font-size: 0.9rem; }
+.keeps-say { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; }
+.keeps-say b { display: block; font: 600 clamp(1.3rem, 2vw, 1.75rem)/1.25 var(--display); letter-spacing: -0.018em; }
+.keeps-say span { display: block; margin-top: 4px; color: rgb(255 255 255 / 0.8); }
+.lamp { width: 7px; height: 100%; min-height: 60px; border-radius: 4px; background: var(--green); box-shadow: 0 0 18px 1px rgb(55 202 144 / 0.55); transition: background-color 0.4s, box-shadow 0.4s; }
+.is-soon .lamp { background: var(--amber); box-shadow: 0 0 18px 1px rgb(244 158 11 / 0.55); }
+.keeps-source { margin-top: clamp(26px, 3vw, 40px); color: rgb(255 255 255 / 0.72); }
+@media (max-width: 760px) {
+  .keeps-view { margin-top: -6px; }
+  .keeps-tool { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 8px; }
+  .keeps-say { min-height: 6.6em; }
+}
+
+/* 3 Savings ------------------------------------------------------------------------------- */
+
+.savings { padding-block: var(--section); background: var(--mist); }
+.savings-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(40px, 7vw, 110px); align-items: center; }
+.savings .lead { margin: 10px 0 28px; }
+.savings .field + .field { margin-top: 18px; }
+.savings .field label { display: flex; justify-content: space-between; }
+.savings .field output { font-family: var(--display); font-variant-numeric: tabular-nums; }
+.savings-say dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; align-items: end; }
+.savings-say dt { color: var(--muted); }
+.savings-say dd b { font: 600 clamp(1.8rem, 3vw, 2.6rem)/1.25 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.savings-bar { height: 12px; margin: 14px 0 18px; border-radius: 2px; background: var(--green); overflow: hidden; }
+.savings-bar i { display: block; height: 100%; border-right: 2px solid var(--mist); background: var(--charcoal); transition: width 0.3s; }
+.savings-say .fine { margin-top: 12px; }
+.poll { margin-top: clamp(40px, 5vw, 64px); }
+.poll .picks { padding-top: 28px; border-top: 1px solid var(--field); }
+.poll legend { float: left; width: 100%; margin-bottom: 14px; font: 600 1.2rem/1.35 var(--display); letter-spacing: -0.01em; }
+.poll .picks-in { clear: both; }
+.poll .picks label { display: grid; }
+.poll .picks span { padding-block: 14px; background: var(--white); font-size: 1rem; font-weight: 500; }
+.poll .picks :checked + span { background: var(--white); }
+.poll-say { min-height: 1.7em; margin-top: 16px; }
+@media (max-width: 860px) { .savings-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 339px) { .savings-say dd b { display: block; } }
+
+/* 4 Film ------------------------------------------------------------------------------------- */
+
+.film { --focus: #ffffff; padding-block: var(--section); background: var(--night); color: var(--white); }
+.film h2 { margin-bottom: clamp(18px, 2vw, 28px); }
+.film-frame { position: relative; border-radius: 3px; background: var(--pine); overflow: hidden; }
+.film video { width: 100%; aspect-ratio: 16 / 9; }
+.film-play { position: absolute; inset: 0; display: grid; place-items: start; width: 100%; padding: clamp(14px, 3vw, 40px); border: 0; background: none; }
+.film-play .btn { pointer-events: none; }
+.film-play:hover .btn { background: #dfe3e0; }
+.film-play:focus-visible { outline: 3px solid var(--white); outline-offset: -8px; }
+@media (max-width: 560px) {
+  .film-play { padding: 10px; }
+  .film-play .btn { min-height: 42px; padding: 0.25rem 0.8rem; font-size: 0.92rem; }
+}
+
+/* 5 Reviews ------------------------------------------------------------------------------------ */
+
+.reviews { padding-block: 0 var(--section); }
+.reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px clamp(24px, 3vw, 48px); margin-top: 24px; }
+.reviews blockquote { margin: 4px 0 10px; font-size: 1.1rem; }
+.reviews li > :last-child { color: var(--muted); }
+
+/* 6 About ---------------------------------------------------------------------------------------- */
+
+.about-pic { width: 100%; height: clamp(240px, 38vw, 620px); background: #a9b6a4; object-fit: cover; object-position: 60% 60%; }
+.about > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(44px, 5vw, 76px); padding-block: clamp(44px, 5vw, 76px) var(--section); }
+.about-who { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px clamp(32px, 7vw, 120px); align-items: start; }
+.about-who h2 { margin-bottom: 14px; }
+.about-who .lead { margin-bottom: 14px; color: inherit; }
+.about-who p + p { margin-top: 12px; }
+.about-facts div { display: grid; grid-template-columns: 8.2em minmax(0, 1fr); gap: 4px 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.about-facts div:last-child { border-bottom: 1px solid var(--line); }
+.about-facts dt { color: var(--muted); }
+.about-facts dd { font-weight: 500; }
+.about-values h3, .team h3 { padding-bottom: 14px; border-bottom: 2px solid var(--charcoal); font-size: clamp(1.3rem, 1.9vw, 1.7rem); }
+.about-values ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 44px); padding-top: 22px; }
+.about-values p { margin-top: 4px; color: var(--muted); }
+
+/* One row for each department */
+.team h3 { border: 0; }
+.team section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4.4fr); gap: 6px clamp(24px, 3vw, 44px); padding: 17px 0 18px; border-top: 1px solid var(--line); }
+.team section:first-child { border-top: 2px solid var(--charcoal); }
+.team h4 { font-size: 1.1rem; }
+.team ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px clamp(16px, 2vw, 28px); }
+.team li { color: var(--muted); font-size: 0.98rem; line-height: 1.4; }
+.team li b { display: block; color: var(--charcoal); font-weight: 600; }
+@media (max-width: 1000px) { .team ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about-values ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .about-who { grid-template-columns: minmax(0, 1fr); }
+  .about-values ul { gap: 18px; }
+  .team section { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) { .team li { font-size: 0.93rem; } .about-values ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 21.2em) { .about-facts div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* 7 Questions --------------------------------------------------------------------------------------- */
+
+.faq { padding-block: var(--section); background: var(--mist); }
+.faq-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 32px clamp(36px, 6vw, 100px); align-items: start; }
+.faq-side { position: sticky; top: calc(var(--header) + 32px); display: grid; gap: 12px; }
+.faq-side nav { display: grid; justify-items: start; margin-top: 10px; }
+.faq-side nav a { padding: 6px 0; text-decoration: none; }
+.faq-side nav a:hover { text-decoration: underline; }
+.faq-main { display: grid; gap: 40px; }
+.faq-main section { scroll-margin-top: 28px; }
+.faq h3 { padding-bottom: 10px; border-bottom: 2px solid var(--charcoal); }
+.faq details { border-bottom: 1px solid #cfd4d0; }
+.faq details > :not(summary) { max-width: 44em; padding: 0 40px 20px 0; }
+/* Each question is a jar. The picture has the glass and a minus. The two moving parts are drawn here:
+   the oak lid, which tips open, and the bar that makes the minus a plus. */
+.faq summary { padding-right: 56px; background: url("../assets/img/jar.svg") no-repeat right 4px center / 26px 34px; }
+.faq summary::before, .faq summary::after { content: ""; position: absolute; top: 50%; right: 17px; background: var(--charcoal); transition: transform 0.28s var(--ease); }
+.faq summary::before { width: 18px; height: 5px; margin: -14px -9px 0 0; border-radius: 1.5px; background: #96693d; transform-origin: 0 100%; }
+.faq summary::after { width: 11px; height: 2px; margin: 4px -5.5px 0 0; border-radius: 1px; transform: rotate(90deg); }
+.faq summary:hover::before { transform: translateY(-1.5px); }
+.faq [open] summary::before { transform: translate(-1px, -1px) rotate(-24deg); }
+.faq [open] summary::after { transform: none; }
+.faq details div p + p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+@media (max-width: 860px) {
+  .faq-in { grid-template-columns: minmax(0, 1fr); }
+  .faq-side { position: static; }
+  .faq-side nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .faq details > :not(summary) { padding-right: 0; }
+}
+
+/* 8 Contact ------------------------------------------------------------------------------------------- */
+
+.contact { padding-block: var(--section); }
+.contact-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(40px, 8vw, 130px); }
+.contact form { display: grid; gap: 18px; max-width: 620px; margin-top: 24px; }
+.contact .lead { margin-top: 8px; }
+.contact form .btn { justify-self: start; }
+.contact-done { display: grid; gap: 14px; justify-items: start; max-width: 620px; margin-top: 22px; padding: 18px 20px; border-radius: var(--corner); background: var(--mist); }
+.contact-side { display: grid; gap: 22px; align-content: start; padding-top: 6px; }
+.contact-side dt { font: 600 1.1rem/1.4 var(--display); }
+@media (max-width: 760px) { .contact-in { grid-template-columns: minmax(0, 1fr); } .contact form .btn { justify-self: stretch; } }

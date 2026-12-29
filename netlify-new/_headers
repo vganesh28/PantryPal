@@ -1,0 +1,10 @@
+# Netlify reads this file. Pictures, fonts and the film can stay in a visitor's browser for a week; pages, styles and scripts are checked every time.
+/assets/*
+  Cache-Control: public, max-age=604800
+/assets/ar/liner.usdz
+  Content-Type: model/vnd.usdz+zip
+/assets/ar/liner.glb
+  Content-Type: model/gltf-binary
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

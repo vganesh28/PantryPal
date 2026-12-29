@@ -1,0 +1,62 @@
+/* Checkout and the receipt */
+
+.checkout, .order { padding-block: var(--section); border-top: 1px solid var(--line); }
+.checkout h2:focus, .order h2:focus { outline: none; }
+.check-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 36px clamp(36px, 6vw, 96px); align-items: start; margin-top: clamp(20px, 2.4vw, 32px); }
+
+.check-pay { display: grid; justify-items: start; gap: 18px; }
+.check-pay h3 { font-size: 1.35rem; }
+/* The three steps are a sequence, so they're numbered */
+.check-pay ol { display: grid; gap: 10px; margin: 0; padding: 0; counter-reset: step; list-style: none; }
+.check-pay li { position: relative; }
+.check-pay ol li { padding-left: 40px; counter-increment: step; }
+.check-pay ol li::before { content: counter(step); position: absolute; top: 0.05em; left: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--mist); font: 600 0.9rem/1 var(--display); }
+.check-pay > .btn-wide { min-height: 58px; font-size: 1.0625rem; }
+.check-pay .btn:disabled { background: #3c434a; cursor: default; }
+.check-pay .buy-sum:empty { display: none; }
+.check-pay .fold { width: 100%; margin-top: 6px; border-bottom: 1px solid var(--line); }
+.check-pay form { display: grid; justify-items: start; gap: 16px; }
+.check-pay form .field { width: min(340px, 100%); }
+.pay-now { display: grid; gap: 14px; width: 100%; }
+.pay-now:not(:has(li, p)) { display: none; }
+.pay-now li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 0 10px 28px; border-bottom: 1px solid var(--line); }
+.pay-now li::before { content: ""; position: absolute; top: 1.05rem; left: 2px; width: 14px; height: 14px; border: 2px solid var(--field); border-radius: 50%; }
+.pay-now li.is-moving::before { border-color: var(--line); border-top-color: var(--charcoal); animation: turn 0.8s linear infinite; }
+.pay-now li.is-there::before { top: 1.02rem; left: 4px; width: 8px; height: 14px; border: solid var(--focus); border-width: 0 2.5px 2.5px 0; border-radius: 0; transform: rotate(42deg); }
+.pay-now span { color: var(--muted); }
+.pay-now p + p { margin-top: 10px; }
+.pay-now .link-btn { font-size: inherit; }
+@keyframes turn { to { transform: rotate(1turn); } }
+
+.check-side { position: sticky; top: calc(var(--header) + 20px); padding: 22px clamp(18px, 2vw, 28px) 26px; border-radius: var(--corner); background: var(--mist); }
+.check-side .totals { margin-top: 18px; }
+.check-side .line-pic { background: #e2e4e0; }
+.check-empty { display: grid; justify-items: start; gap: 18px; margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .check-in { grid-template-columns: minmax(0, 1fr); }
+  .check-side { position: static; order: -1; }
+}
+/* Receipt */
+.order .lead { margin: 10px 0 20px; color: inherit; }
+.order-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px clamp(36px, 6vw, 96px); margin-top: 32px; }
+.receipt { padding: 24px clamp(18px, 2.4vw, 32px) 28px; border: 1px solid var(--line); border-radius: var(--corner); }
+.receipt > img { width: auto; height: 30px; margin-bottom: 12px; }
+.receipt > p { color: var(--muted); }
+.receipt .line-pic { grid-row: auto; }
+.receipt .totals { margin-top: 18px; }
+.order-side { display: grid; gap: 22px; align-content: start; }
+.order-in:has(> [hidden]) { grid-template-columns: minmax(0, 44rem); }
+.order-side address { white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .order-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 379px) { .receipt .line-pic { grid-row: span 2; } }
+
+@media print {
+  .order { padding: 0; border: 0; }
+  .order-in { display: block; margin-top: 16px; }
+  .receipt { padding: 0; border: 0; }
+  .receipt .line { grid-template-columns: 60px 1fr auto; padding-block: 10px; }
+  .receipt .line-pic { height: 66px; }
+  .order-side { columns: 2; margin-top: 20px; }
+  .order-side h3 { font-size: 1rem; }
+}
